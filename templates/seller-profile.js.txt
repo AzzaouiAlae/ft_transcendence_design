@@ -1,0 +1,69 @@
+      // Your own page: the header's Seller profile link (the third page link) is the current page.
+      window.onTabSelect = (tab, tabsRoot) => {
+        const own = ["own", "own-empty"].includes(tab.dataset.tab);
+        tabsRoot.querySelectorAll(".nav-links .nav-link:nth-child(3)").forEach((link) => {
+          link.classList.toggle("active", own);
+          if (own) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      };
+
+      // Your own page: the ⋮ button opens and closes its menu; a row closes it.
+      // "Import products" opens the import dialog (demo only: a native <dialog>; the app uses its dialog host).
+      const closeMoreMenus = () => {
+        document.querySelectorAll("[data-more-menu]").forEach((button) => {
+          button.parentElement.querySelector(".app-menu-panel").hidden = true;
+          button.setAttribute("aria-expanded", "false");
+        });
+      };
+      const importDialog = document.querySelector("[data-import-dialog]");
+      let importOpener = null;
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".app-menu")) closeMoreMenus();
+      });
+
+      window.onDesignClick = (target) => {
+        if (target.matches("[data-more-menu]")) {
+          const menu = target.parentElement.querySelector(".app-menu-panel");
+          const open = menu.hidden;
+          closeMoreMenus();
+          menu.hidden = !open;
+          target.setAttribute("aria-expanded", String(open));
+          return;
+        }
+        if (target.matches(".menu-row")) {
+          const button = target.closest(".app-menu").querySelector("[data-more-menu]");
+          closeMoreMenus();
+          if (target.matches("[data-open-import]") && importDialog) {
+            importOpener = button;
+            importDialog.showModal();
+            importDialog.querySelector("[data-import-input]").focus();
+          }
+          return;
+        }
+        if (target.matches("[data-close-dialog], [data-import-submit]")) {
+          importDialog.close();
+        }
+      };
+
+      // The focus goes back to ⋮ when the dialog closes.
+      importDialog?.addEventListener("close", () => importOpener?.focus());
+
+      // The chosen file: its name and its size. Import is enabled once a file is chosen.
+      importDialog?.querySelector("[data-import-input]").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        const line = importDialog.querySelector("[data-import-name]");
+        if (!file) return;
+        delete line.dataset.ar;
+        delete line.dataset.en;
+        line.className = "import-file-name";
+        line.replaceChildren();
+        const name = document.createElement("bdi");
+        name.textContent = file.name;
+        const size = document.createElement("span");
+        size.className = "import-file-size";
+        size.textContent = `${(file.size / 1024 / 1024).toFixed(1)} MB`;
+        line.append(name, size);
+        importDialog.querySelector("[data-import-submit]").disabled = false;
+      });

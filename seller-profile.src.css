@@ -1,0 +1,149 @@
+/* Source of seller-profile.css. Don't edit seller-profile.css: run `node build.mjs` (see README.md).
+   The page also loads profile.css (avatar, Foundations 21, the dialog card, form field), auth.css (alert,
+   field error, button spinner), shop.css (grid, pages, empty state, skeleton) and admin.css (menu rows).
+   This file has only the page's own parts. */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./seller-profile.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant max-sm {
+  @container page (width < 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region seller-profile.css */
+  /* The person, then their products. gap-10: two groups, far apart (Foundations 13) */
+  .seller-profile {
+    @apply flex flex-col gap-10;
+  }
+
+  /* Avatar 80 (.avatar.lg, Foundations 21), the name and one line of facts.
+     Own profile: the buttons at the end. Phones: they go to their own line, full width */
+  .profile-head {
+    @apply flex flex-wrap items-center gap-x-5 gap-y-4;
+  }
+
+  /* The avatar 80 and, while the seller is online, the dot (.online-dot, home.css) on its corner.
+     end-1 bottom-1: the dot sits on the circle's edge. The ring is the page color */
+  .profile-avatar {
+    @apply relative shrink-0;
+
+    > .online-dot {
+      @apply end-1 bottom-1 border-surface;
+    }
+  }
+
+  .profile-head-text {
+    @apply flex min-w-0 flex-1 flex-col gap-1;
+  }
+
+  /* A long name wraps; it never pushes the page sideways */
+  .profile-name {
+    @apply text-2xl font-bold tracking-tight wrap-break-word sm:text-3xl;
+  }
+
+  .profile-meta {
+    @apply text-sm text-muted;
+  }
+
+  /* Own page: Edit profile (outlined), New product (filled), then the ⋮ menu (Export, Import).
+     Phones: the two buttons share the line, full width; the 40px ⋮ keeps its size at the end.
+     items-center: the 40px icon button sits in the middle of the 44px buttons.
+     relative: anchors .export-status below without shifting buttons or products */
+  .profile-actions {
+    @apply relative flex items-center gap-2 max-sm:w-full;
+
+    & > .btn {
+      @apply max-sm:flex-1;
+    }
+  }
+
+  /* A visitor: Follow or Following. One width for both words, so the head does not jump */
+  .follow-btn {
+    @apply sm:min-w-36;
+  }
+
+  /* The products: the shop's grid, cards and pages (shop.css), under a title */
+  .profile-products {
+    @apply flex flex-col gap-6;
+  }
+
+  .profile-products-title {
+    @apply text-xl font-bold tracking-tight;
+  }
+  /* #endregion */
+
+  /* #region import-export.css */
+  /* Download progress below the action buttons while exporting;
+     absolute so the buttons never jump horizontally and the products never jump vertically */
+  .export-status {
+    @apply pointer-events-none absolute top-full inset-e-0 pt-1.5 text-xs text-muted tabular-nums whitespace-nowrap;
+  }
+
+  /* The import dialog (the app's dialog card, profile.css): what the ZIP must hold, as a short list */
+  .import-help {
+    @apply flex list-disc flex-col gap-1 ps-5 text-sm;
+  }
+
+  /* The file: the "Choose a ZIP file" button, then the chosen file's name and size */
+  .import-file {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-2;
+  }
+
+  /* The label is the shared outlined button; the file input inside it is sr-only.
+     The input has the focus, so the label shows the shared focus ring */
+  .import-pick {
+    &:has(:focus-visible) {
+      @apply outline-2 outline-offset-2 outline-primary;
+    }
+
+    &:has(:disabled) {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  /* A long name ends with "…"; the size never wraps */
+  .import-file-name {
+    @apply flex min-w-0 flex-1 items-baseline gap-2 text-sm;
+
+    > bdi {
+      @apply min-w-0 truncate font-medium;
+    }
+  }
+
+  .import-file-size {
+    @apply shrink-0 text-muted tabular-nums;
+  }
+
+  /* No file yet */
+  .import-file-none {
+    @apply text-sm text-muted;
+  }
+  /* #endregion */
+}
+

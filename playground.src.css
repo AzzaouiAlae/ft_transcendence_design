@@ -1,0 +1,222 @@
+/* Source of playground.css. Don't edit playground.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./playground.html";
+
+/* ---- Layout of the demo page itself ---- */
+@layer components {
+  .page {
+    @apply mx-auto flex max-w-6xl flex-col gap-16 px-4 py-10;
+  }
+
+  .demo-section {
+    @apply flex flex-col gap-4;
+  }
+
+  .demo-title {
+    @apply text-2xl font-bold;
+  }
+
+  .demo-lead {
+    @apply max-w-prose text-muted;
+  }
+
+  .demo-grid {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .demo-example {
+    @apply flex min-w-0 flex-col gap-3 rounded-lg border border-outline-variant p-4;
+  }
+
+  .demo-wide {
+    @apply md:col-span-2 lg:col-span-3;
+  }
+
+  .demo-label {
+    @apply text-xs font-bold tracking-wide uppercase;
+  }
+
+  .demo-good {
+    @apply text-success;
+  }
+
+  .demo-bad {
+    @apply text-error;
+  }
+
+  .demo-caption {
+    @apply font-mono text-xs wrap-break-word text-muted;
+  }
+
+  .demo-read {
+    @apply w-fit text-xs text-primary underline;
+  }
+
+  /* Buttons, like 03-BUTTON.md */
+  .btn {
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border
+    border-outline px-4 text-sm font-medium whitespace-nowrap
+    hover:bg-on-surface/8 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-filled {
+    @apply border-transparent bg-primary text-on-primary hover:bg-primary/90;
+  }
+
+  .image-placeholder {
+    @apply flex aspect-square w-full items-center justify-center rounded-md bg-on-surface/8 text-xs text-muted;
+  }
+
+  /* Icons: the SVG is the mask, the text color is the paint */
+  .icon {
+    @apply inline-block size-(--icon-size,1.5rem) shrink-0 bg-current mask-contain mask-center mask-no-repeat;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-full
+    hover:bg-on-surface/8 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Section 18: the vocabulary table */
+  .icon-table {
+    @apply w-full min-w-xl text-start text-sm;
+
+    th, td {
+      @apply border-b border-outline-variant px-3 py-2 text-start;
+    }
+
+    thead th {
+      @apply text-xs font-bold tracking-wide text-muted uppercase;
+    }
+
+    code {
+      @apply text-xs text-muted;
+    }
+  }
+
+  .icon-group th {
+    @apply bg-on-surface/5 pt-4 text-xs font-bold;
+  }
+
+  .icon-cell {
+    @apply me-3 inline-flex gap-1 align-middle;
+  }
+
+  /* Section 18: a header link, like .nav-link on the home page */
+  .nav-demo {
+    @apply inline-flex items-center gap-2 rounded-md px-3 py-2 hover:bg-on-surface/8;
+  }
+
+  .icon-cmd {
+    @apply overflow-x-auto rounded-md bg-on-surface/5 p-3 font-mono text-xs;
+  }
+
+  .icon-size-row {
+    @apply grid grid-cols-[3rem_2rem_1fr] items-center gap-2;
+  }
+
+  /* #region confirmation-dialog.css */
+  /* A dialog floats, so it is rounded-xl with shadow-xl (Foundations 14).
+     28rem wide, or the screen minus 1rem on each side on a small phone */
+  .confirmation-dialog-card {
+    @apply flex w-[min(28rem,calc(100vw-2rem))] flex-col gap-4 rounded-xl border border-outline-variant
+    bg-surface-container p-6 shadow-xl;
+
+    /* Danger: the icon tile turns red */
+    &.danger .confirmation-dialog-icon {
+      @apply bg-error/10 text-error;
+    }
+  }
+
+  /* The icon at the start, the text beside it. Not on its own row:
+     alone it leaves an empty space on its end side and lines up with nothing */
+  .confirmation-dialog-body {
+    @apply flex items-start gap-4;
+  }
+
+  /* Icon 24 on a soft tile (like .api-key-icon). Only when the request gives an icon */
+  .confirmation-dialog-icon {
+    @apply flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary;
+  }
+
+  /* Title and message are one group: closer to each other than to the buttons */
+  .confirmation-dialog-text {
+    @apply flex min-w-0 flex-col gap-1 pt-1.5;
+  }
+
+  .confirmation-dialog-title {
+    @apply text-lg font-bold;
+  }
+
+  /* Muted text color, not opacity (Foundations 05) */
+  .confirmation-dialog-message {
+    @apply text-sm text-muted;
+  }
+
+  /* Cancel first, the action at the end. In Arabic flex flips the order by itself.
+     Phones: the two buttons share the width */
+  .confirmation-dialog-actions {
+    @apply mt-2 flex justify-end gap-2;
+
+    > button {
+      @apply max-sm:flex-1;
+    }
+  }
+  /* #endregion */
+
+  /* #region item-list.css */
+  /* The list only stacks its rows. The padding comes from where it sits:
+     the menu panel (p-1) or the filter section */
+  .item-list {
+    @apply flex flex-col;
+  }
+  /* #endregion */
+
+  /* #region list-option.css */
+  /* One row for every list: the mark at the start (checkbox or check),
+     the words after it. Same row in a menu, a dialog and the sidebar */
+  .option {
+    @apply relative flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3
+    text-base font-medium hover:bg-on-surface/8;
+
+    /* The input is hidden (radio) or small (checkbox):
+       the keyboard ring goes on the whole row (Foundations 16) */
+    &:has(input:focus-visible) {
+      @apply outline-2 -outline-offset-2 outline-primary;
+    }
+
+    &:has(input:disabled) {
+      @apply cursor-not-allowed opacity-50 hover:bg-transparent;
+    }
+
+    /* Choose one: no circle. The chosen row has a check AND the tint,
+       so it is not shown by color alone (WCAG 1.4.1) */
+    &:has(input[type="radio"]) {
+      input {
+        @apply sr-only;
+      }
+
+      &:has(input:checked) {
+        @apply bg-primary/10 text-primary;
+      }
+
+      /* The check keeps its place on every row, so the words line up */
+      &:not(:has(input:checked)) .option-check {
+        @apply invisible;
+      }
+    }
+  }
+
+  /* Icon 20 (Foundations 15) */
+  .option-check {
+    @apply [--icon-size:1.25rem];
+  }
+
+  /* Long words wrap instead of widening the menu */
+  .option-label {
+    @apply min-w-0 flex-1 py-2;
+  }
+  /* #endregion */
+}

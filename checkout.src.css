@@ -1,0 +1,478 @@
+/* Source of checkout.css. Don't edit checkout.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./checkout.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region checkout-page.css */
+  .checkout-title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  /* The step or the cart, and the summary beside it that stays in view */
+  .checkout-layout {
+    @apply mt-6 grid items-start gap-6 lg:grid-cols-[1fr_22rem] lg:gap-8;
+  }
+
+  .checkout-main {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  .checkout-aside {
+    @apply flex flex-col gap-4 lg:sticky lg:top-24;
+  }
+
+  /* One step's content */
+  .step-card {
+    @apply flex flex-col gap-5 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+  }
+
+  .step-title {
+    @apply text-lg font-bold;
+  }
+
+  /* Back at the start, Next at the end */
+  .step-actions {
+    @apply flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant pt-5;
+  }
+
+  /* Checkout header: the logo, "Secure checkout" and the way back to the cart. No shop links:
+     nothing to click away to while paying */
+  .checkout-header {
+    @apply border-b border-outline-variant bg-surface;
+  }
+
+  .checkout-header-content {
+    @apply mx-auto flex h-16 max-w-screen-xl items-center gap-4 px-4;
+  }
+
+  .secure-label {
+    --icon-size: 1.25rem;
+    @apply flex items-center gap-1.5 text-sm font-medium text-muted;
+  }
+  /* #endregion */
+
+  /* #region stepper.css */
+  /* Four steps on one line, like the orders timeline. Done: filled primary circle with a check,
+     a click goes back. Current: primary ring and halo, bold word, aria-current="step" (the most
+     visible step). Later: grey, can't be clicked yet. The line after a step turns primary only when
+     that step is done, so step 1 shows no progress */
+  .stepper {
+    @apply grid grid-cols-4;
+  }
+
+  .step {
+    --icon-size: 1rem;
+    @apply relative flex w-full min-w-0 flex-col items-center gap-1.5 text-center text-xs font-medium text-muted sm:text-sm;
+
+    /* The line to the next step, from this circle's middle to the next one's */
+    &::after {
+      @apply absolute start-1/2 top-2.75 h-0.5 w-full bg-outline-variant content-[''];
+    }
+
+    li:last-child > &::after {
+      @apply hidden;
+    }
+
+    &[aria-current="step"] {
+      @apply font-bold text-on-surface;
+    }
+
+    &.done {
+      @apply cursor-pointer text-on-surface;
+
+      &::after {
+        @apply bg-primary;
+      }
+
+      &:hover .step-word {
+        @apply underline underline-offset-2;
+      }
+    }
+  }
+
+  .step-circle {
+    @apply relative z-10 flex size-6 items-center justify-center rounded-full border-2 border-outline-variant bg-surface text-xs font-bold text-muted;
+
+    [aria-current="step"] > & {
+      @apply border-primary text-primary ring-4 ring-primary/20;
+    }
+
+    .done > & {
+      @apply border-primary bg-primary text-on-primary;
+    }
+  }
+
+  /* Phones: only the current step's word shows, so the four fit with no scroll.
+     The other words stay for screen readers */
+  .step-word {
+    @apply sr-only sm:not-sr-only;
+
+    [aria-current="step"] > & {
+      @apply not-sr-only;
+    }
+  }
+  /* #endregion */
+
+  /* #region cart.css */
+  /* The cart groups items by seller: each group ships as one package */
+  .cart-group {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+  }
+
+  .cart-group-head {
+    @apply flex items-center gap-2 text-sm text-muted;
+
+    b {
+      @apply text-on-surface;
+    }
+  }
+
+  .cart-items {
+    @apply flex flex-col divide-y divide-outline-variant;
+  }
+
+  /* Photo, name and price, then quantity and remove. Phone: two lines */
+  .cart-item {
+    @apply grid grid-cols-[4rem_1fr_auto] items-center gap-x-4 gap-y-3 py-4 first:pt-0 last:pb-0
+    sm:grid-cols-[5rem_1fr_auto_auto_auto];
+  }
+
+  .cart-photo {
+    @apply row-span-2 flex aspect-square items-center justify-center overflow-hidden rounded-md bg-on-surface/5 sm:row-span-1;
+  }
+
+  .cart-name {
+    @apply flex min-w-0 flex-col gap-0.5;
+
+    a {
+      @apply line-clamp-2 text-sm font-medium hover:underline;
+    }
+
+    span {
+      @apply text-xs text-muted tabular-nums;
+    }
+  }
+
+  .cart-line-total {
+    @apply justify-self-end text-sm font-bold tabular-nums sm:order-last;
+  }
+
+  .cart-qty {
+    @apply col-span-2 col-start-2 flex items-center gap-2 sm:col-span-1 sm:col-start-auto;
+  }
+  /* #endregion */
+
+  /* #region coupon.css */
+  /* A code, then Apply. Once applied: its name, what it saves, and Remove */
+  .coupon-form {
+    @apply flex gap-2;
+
+    .app-input {
+      @apply min-w-0 flex-1 uppercase placeholder:normal-case;
+    }
+  }
+
+  .coupon-applied {
+    --icon-size: 1.25rem;
+    @apply flex items-center gap-2 rounded-md bg-success/10 py-1 ps-3 pe-1 text-sm text-success;
+
+    span {
+      @apply flex-1 font-medium;
+    }
+  }
+  /* #endregion */
+
+  /* #region delivery-options.css */
+  /* Each option is a big radio card: the whole card is the target */
+  .delivery-options {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+
+  .delivery-option {
+    @apply flex cursor-pointer items-start gap-3 rounded-lg border border-outline-variant p-4 hover:border-outline;
+
+    &:has(input:checked) {
+      @apply border-primary bg-primary/5 ring-1 ring-primary;
+    }
+
+    &:has(input:focus-visible) {
+      @apply outline-2 outline-offset-2 outline-primary;
+    }
+
+    input {
+      @apply mt-0.5 size-4 accent-primary focus:outline-hidden;
+    }
+  }
+
+  .delivery-body {
+    @apply flex flex-1 flex-col gap-0.5 text-sm;
+  }
+
+  .delivery-name {
+    @apply font-medium;
+  }
+
+  .delivery-price {
+    @apply text-sm font-bold tabular-nums;
+  }
+  /* #endregion */
+
+  /* #region review.css */
+  /* The last step: each block says what you chose, with "Change" to go back to its step */
+  .review-block {
+    --icon-size: 1.25rem;
+    @apply flex items-start gap-3 border-b border-outline-variant pb-4 text-sm last:border-b-0 last:pb-0;
+
+    > .icon {
+      @apply mt-0.5 text-muted;
+    }
+  }
+
+  .review-body {
+    @apply flex min-w-0 flex-1 flex-col gap-0.5;
+  }
+
+  .review-label {
+    @apply font-medium;
+  }
+
+  .review-text {
+    @apply text-muted;
+  }
+
+  /* A button: it opens another step on the same page, it goes to no other address */
+  .change-link {
+    @apply cursor-pointer rounded-sm text-sm font-medium text-primary hover:underline;
+  }
+
+  /* "Pay $170.00": the total is on the button, so nobody pays a surprise */
+  .pay-btn {
+    @apply h-12 w-full text-base sm:w-auto sm:min-w-56;
+  }
+  /* #endregion */
+
+  /* #region stripe-elements.css */
+  /* Stripe draws the address and card fields in its own frames. Our CSS can't reach inside,
+     so the Appearance API gets our theme's values (section 05). This is only the box around it */
+  .stripe-box {
+    @apply min-h-24;
+  }
+  /* #endregion */
+
+  /* #region success.css */
+  .success {
+    @apply mx-auto flex max-w-xl flex-col items-center gap-6 py-8 text-center sm:py-12;
+  }
+
+  /* The logo's arch, as on the error pages, but in the success color */
+  .success-art {
+    --icon-size: 3rem;
+    @apply flex h-36 w-32 items-center justify-center rounded-t-full bg-success/10 text-success;
+  }
+
+  .success-title {
+    @apply text-3xl font-extrabold tracking-tight text-balance;
+  }
+
+  .success-lead {
+    @apply text-base text-pretty text-muted;
+  }
+
+  /* What happens next, in order */
+  .next-steps {
+    --icon-size: 1.25rem;
+    @apply flex w-full flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-4 text-start text-sm sm:p-6;
+
+    li {
+      @apply flex items-start gap-3;
+    }
+
+    .icon {
+      @apply mt-0.5 text-primary;
+    }
+  }
+  /* #endregion */
+}
+
+/* The same classes as other pages (Product page: qty-stepper; Orders: summary-card;
+   Log in and Register: alert, btn-spinner). Repeated here because each demo page has its own CSS file */
+@layer components {
+  /* Same as the product page's .qty-stepper: one size everywhere */
+  .qty-stepper {
+    --icon-size: 1.25rem;
+    @apply inline-flex h-11 shrink-0 items-center rounded-md border border-outline;
+
+    input {
+      @apply h-full w-10 [appearance:textfield] bg-transparent text-center font-medium tabular-nums focus:outline-hidden;
+    }
+
+    .icon-btn {
+      @apply disabled:cursor-not-allowed disabled:opacity-40;
+    }
+  }
+
+  .summary-card {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+  }
+
+  .summary-title {
+    @apply text-base font-bold;
+  }
+
+  .summary-lines {
+    @apply flex flex-col gap-2 text-sm;
+
+    div {
+      @apply flex justify-between gap-4;
+    }
+
+    dt {
+      @apply text-muted;
+    }
+
+    dd {
+      @apply tabular-nums;
+    }
+  }
+
+  .summary-total {
+    @apply border-t border-outline-variant pt-3 text-base font-bold;
+
+    dt {
+      @apply text-on-surface;
+    }
+  }
+
+  .summary-discount {
+    @apply text-success;
+
+    dt {
+      @apply text-success;
+    }
+  }
+
+  .alert {
+    --icon-size: 1.25rem;
+    @apply flex items-start gap-3 rounded-md border-s-4 px-4 py-3 text-sm;
+  }
+
+  .alert-error {
+    @apply border-error bg-error/10;
+
+    .icon {
+      @apply text-error;
+    }
+  }
+
+  .alert-info {
+    @apply border-primary bg-primary/5;
+
+    .icon {
+      @apply text-primary;
+    }
+  }
+
+  .btn-spinner {
+    @apply size-4 shrink-0 rounded-full border-2 border-current border-e-transparent motion-safe:animate-spin;
+  }
+
+  .field-error {
+    --icon-size: 1rem;
+    @apply flex items-start gap-1 text-xs text-error;
+  }
+
+  .form-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply text-sm font-medium;
+  }
+
+  .form-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .form-wide {
+    @apply sm:col-span-2;
+  }
+
+  .thumb {
+    @apply flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-on-surface/5;
+  }
+
+  .empty-box {
+    --icon-size: 2rem;
+    @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center;
+
+    > .icon {
+      @apply text-muted;
+    }
+  }
+}
+
+/* Demo only */
+@layer components {
+  .demo-tabs {
+    @apply flex w-fit flex-wrap gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  .cart-photo .art,
+  .thumb .art {
+    @apply w-3/4;
+  }
+
+  /* A drawing of Stripe's fields, with our theme passed through the Appearance API */
+  .stripe-mock {
+    @apply flex flex-col gap-3 rounded-md border border-dashed border-outline-variant p-3;
+  }
+
+  .stripe-tag {
+    @apply w-fit rounded-sm bg-on-surface/8 px-1.5 py-0.5 font-mono text-xs text-muted;
+  }
+
+  .stripe-input {
+    @apply flex h-11 items-center gap-2 rounded-md border border-outline px-3 text-sm;
+
+    &.focus {
+      @apply border-primary ring-2 ring-primary/20;
+    }
+  }
+
+  .stripe-label {
+    @apply text-sm font-medium;
+  }
+}

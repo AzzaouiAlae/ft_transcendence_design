@@ -1,0 +1,245 @@
+/* Source of auth.css. Don't edit auth.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./auth.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region auth-page.css */
+  /* The page: one card in the middle of page-content. Phones: the card is the page, no frame */
+  .auth-page {
+    @apply flex justify-center sm:py-8;
+  }
+
+  /* A card sits on the page, so it gets a border, not a shadow (Foundations 14) */
+  .auth-card {
+    @apply flex w-full max-w-md flex-col gap-6 sm:rounded-lg sm:border sm:border-outline-variant sm:bg-surface-container sm:p-8;
+  }
+
+  .auth-head {
+    @apply flex flex-col gap-1.5 text-center;
+  }
+
+  .auth-title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  .auth-lead {
+    @apply text-sm text-muted;
+  }
+
+  /* The way to the other page: a sentence and a link, not a second button */
+  .auth-switch {
+    @apply text-center text-sm text-muted;
+
+    /* A link, or a button that changes the card (the code step's "Use a recovery code") */
+    a,
+    button {
+      @apply cursor-pointer rounded-sm font-medium text-primary hover:underline;
+    }
+  }
+  /* #endregion */
+
+  /* #region auth-form.css */
+  /* Shared with the profile page: move these to styles.css (see section 13) */
+  .form-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .form-wide {
+    @apply sm:col-span-2;
+  }
+
+  .form-stack {
+    @apply flex flex-col gap-4;
+  }
+
+  .form-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply text-sm font-medium;
+  }
+
+  /* The error under a field: icon 16 + the reason, in the error color */
+  .field-error {
+    --icon-size: 1rem;
+    @apply flex items-start gap-1 text-xs text-error;
+  }
+
+  /* The field's border turns red with its message (aria-invalid, not only the color) */
+  .app-input[aria-invalid="true"] {
+    @apply border-error focus:border-error;
+  }
+
+  /* The show / hide button sits inside the input's end edge */
+  .password-field {
+    @apply relative;
+
+    .app-input {
+      @apply pe-12;
+    }
+  }
+
+  .password-toggle {
+    @apply absolute end-1 top-1/2 -translate-y-1/2;
+  }
+
+  /* The page's one filled button: full width, so it is the obvious next step */
+  .auth-submit {
+    @apply w-full;
+  }
+  /* #endregion */
+
+  /* #region auth-divider.css */
+  /* "or" between Google and the email form: two lines and a word, instead of a half-width <hr> */
+  .auth-divider {
+    @apply flex items-center gap-3 text-xs text-muted uppercase;
+
+    &::before,
+    &::after {
+      @apply h-px flex-1 bg-outline-variant content-[''];
+    }
+  }
+
+  /* Outlined, full width, the Google mark at the start. Same height as the submit button */
+  .oauth-btn {
+    --icon-size: 1.25rem;
+    @apply w-full;
+  }
+  /* #endregion */
+
+  /* #region alert.css */
+  /* A message for the whole form. The tint is light (/10), so the text stays on-surface and readable.
+     border-s, not border-l: the bar moves to the right in Arabic */
+  .alert {
+    --icon-size: 1.25rem;
+    @apply flex items-start gap-3 rounded-md border-s-4 px-4 py-3 text-sm;
+  }
+
+  .alert-error {
+    @apply border-error bg-error/10;
+
+    .icon {
+      @apply text-error;
+    }
+  }
+
+  .alert-success {
+    @apply border-success bg-success/10;
+
+    .icon {
+      @apply text-success;
+    }
+  }
+  /* #endregion */
+
+  /* #region password-rules.css */
+  /* Register only: the four rules, ticked while you type. Shown from the start, so nobody
+     learns the rules from an error */
+  .password-rules {
+    --icon-size: 1rem;
+    @apply grid gap-x-4 gap-y-1 text-xs text-muted sm:grid-cols-2;
+  }
+
+  .password-rule {
+    @apply flex items-center gap-1.5;
+
+    &.met {
+      @apply text-success;
+    }
+  }
+
+  /* Not met yet: an empty ring, the same size as the check icon */
+  .rule-ring {
+    @apply m-0.5 size-3 shrink-0 rounded-full border-[1.5px] border-current;
+  }
+
+  .auth-terms {
+    @apply text-center text-xs text-muted;
+
+    a {
+      @apply text-primary hover:underline;
+    }
+  }
+  /* #endregion */
+
+  /* #region button-loading.css */
+  /* While the request runs: the button keeps its size, shows a spinner and stays disabled.
+     The spin only runs if the user allows motion */
+  .btn-spinner {
+    @apply size-4 shrink-0 rounded-full border-2 border-current border-e-transparent motion-safe:animate-spin;
+  }
+  /* #endregion */
+}
+
+/* Demo only: the "today" picture in section 03 copies the current login.css */
+@layer components {
+  .today-card {
+    @apply mx-auto flex w-full max-w-96 flex-col gap-8 rounded-lg border border-outline-variant p-4 shadow-lg;
+  }
+
+  .today-title {
+    @apply mx-auto flex w-fit text-2xl font-bold;
+  }
+
+  .today-separator {
+    @apply mx-auto my-0.5 w-[50%] border-current opacity-40;
+  }
+
+  .today-input {
+    @apply h-11 w-full rounded-md border border-outline bg-transparent px-4 placeholder:text-muted;
+  }
+
+  .today-banner {
+    @apply rounded-r-md border-l-4 border-error bg-error/40 p-4;
+  }
+
+  .callout {
+    @apply flex size-5 shrink-0 items-center justify-center rounded-full bg-error text-xs font-bold text-surface;
+  }
+
+  .demo-tabs {
+    @apply flex w-fit gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  .compare-list {
+    @apply flex flex-col gap-2 text-sm;
+
+    li {
+      @apply flex items-start gap-2;
+    }
+  }
+}

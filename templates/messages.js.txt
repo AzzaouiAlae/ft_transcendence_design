@@ -1,0 +1,74 @@
+
+      // Phone: the list or the thread. A tap on a conversation opens it; the back arrow closes it.
+      function showThread(inbox, show) {
+        inbox.classList.toggle("show-thread", show);
+        const tabsRoot = inbox.closest("[data-tabs]");
+        tabsRoot?.querySelectorAll("[role='tab']").forEach((tab) => {
+          const on = tab.dataset.tab === (show ? "thread" : "list");
+          tab.setAttribute("aria-selected", String(on));
+          tab.tabIndex = on ? 0 : -1;
+        });
+      }
+      window.onTabSelect = (tab, tabsRoot) => {
+        const inbox = tabsRoot.querySelector("[data-inbox]");
+        if (inbox) inbox.classList.toggle("show-thread", tab.dataset.tab === "thread");
+      };
+
+      window.onDesignClick = (target) => {
+        const inbox = target.closest("[data-inbox]");
+        if (target.matches("[data-conversation]")) {
+          target.parentElement.querySelectorAll("[data-conversation]").forEach((row) => row.setAttribute("aria-current", String(row === target)));
+          target.classList.remove("unread");
+          target.querySelector(".unread-badge")?.remove();
+          showThread(inbox, true);
+        }
+        if (target.matches("[data-close-thread]")) showThread(inbox, false);
+        if (target.matches(".list-filter")) {
+          target.parentElement.querySelectorAll(".list-filter").forEach((chip) => chip.setAttribute("aria-pressed", String(chip === target)));
+        }
+        if (target.matches("[data-menu-button]")) {
+          const menu = target.parentElement.querySelector("[data-menu]");
+          menu.hidden = !menu.hidden;
+          target.setAttribute("aria-expanded", String(!menu.hidden));
+        } else if (target.closest("[data-menu]")) {
+          const menu = target.closest("[data-menu]");
+          menu.hidden = true;
+          menu.parentElement.querySelector("[data-menu-button]").setAttribute("aria-expanded", "false");
+        }
+      };
+
+      // Writing: Send is on only with text; Enter sends, Shift+Enter is a new line.
+      document.addEventListener("input", (event) => {
+        if (!event.target.matches(".composer-input")) return;
+        event.target.closest("[data-composer]").querySelector(".send-btn").disabled = !event.target.value.trim();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!event.target.matches?.(".composer-input") || event.key !== "Enter" || event.shiftKey) return;
+        event.preventDefault();
+        event.target.form.requestSubmit();
+      });
+      document.addEventListener("submit", (event) => {
+        const form = event.target.closest("[data-composer]");
+        if (!form) return;
+        const input = form.querySelector(".composer-input");
+        const text = input.value.trim();
+        if (!text) return;
+        const list = form.closest(".inbox-thread").querySelector("[data-messages]");
+        list.querySelector("[data-typing]")?.remove();
+        const row = document.createElement("div");
+        row.className = "bubble-row mine group-start";
+        const bubble = document.createElement("p");
+        bubble.className = "bubble";
+        bubble.dir = "auto";
+        bubble.textContent = text;
+        const meta = document.createElement("span");
+        meta.className = "bubble-meta";
+        const now = new Date();
+        meta.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        row.append(bubble, meta);
+        list.append(row);
+        list.scrollTop = list.scrollHeight;
+        input.value = "";
+        form.querySelector(".send-btn").disabled = true;
+      });
+      document.querySelectorAll("[data-messages]").forEach((list) => (list.scrollTop = list.scrollHeight));

@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft new and edit product</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="product-form.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <symbol id="i-add-photo-alternate" viewBox="0 0 24 24"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></symbol>
+      <symbol id="i-add-shopping-cart" viewBox="0 0 24 24"><path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-9.83-3.25.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4h-.01l-1.1 2-2.76 5H8.53l-.13-.27L6.16 6l-.95-2-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.25-.11-.25-.25z"/></symbol>
+      <symbol id="i-arrow-drop-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+      <symbol id="i-cloud-upload" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></symbol>
+      <symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+      <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+      <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+      <symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+      <symbol id="i-notifications" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+      <symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+      <symbol id="i-storefront" viewBox="0 0 24 24"><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"/></symbol>
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+      <symbol id="art-bowl" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M16 50h88c0 26-18 42-44 42S16 76 16 50z" />
+        <ellipse cx="60" cy="50" rx="44" ry="9" fill="currentColor" />
+        <ellipse cx="60" cy="50" rx="37" ry="5.5" style="fill: var(--art-detail)" opacity=".55" />
+        <path fill="currentColor" d="M46 91h28v7H46z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M28 66c16 8 48 8 64 0M38 80c12 5 32 5 44 0" />
+      </symbol>
+      <symbol id="art-teapot" viewBox="0 0 120 120">
+        <circle cx="60" cy="16" r="4" fill="currentColor" />
+        <path fill="currentColor" d="M60 20c-8 0-13 6-14 14h28c-1-8-6-14-14-14z" />
+        <path fill="currentColor" d="M46 36h28v6H46z" />
+        <path fill="currentColor" d="M48 44h24c6 6 12 16 12 28 0 12-6 20-12 24H48c-6-4-12-12-12-24 0-12 6-22 12-28z" />
+        <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M82 54c12 0 16 8 14 18-2 9-8 14-14 16" />
+        <path fill="currentColor" d="M40 70c-10-2-18-14-22-28l5-2c4 10 10 18 19 20z" />
+        <path fill="currentColor" d="M44 96h32v6H44z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M42 66c12 5 24 5 36 0M44 80c11 4 21 4 32 0" />
+      </symbol>
+      <symbol id="art-bag" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="5" d="M44 46V36c0-10 7-16 16-16s16 6 16 16v10" />
+        <rect x="24" y="44" width="72" height="58" rx="10" fill="currentColor" />
+        <path style="fill: var(--art-detail)" opacity=".35" d="M24 54c0-6 4-10 10-10h52c6 0 10 4 10 10v6c-10 10-24 14-36 14s-26-4-36-14z" />
+        <circle cx="60" cy="74" r="4.5" style="fill: var(--art-detail)" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2" stroke-dasharray="3 4" d="M32 94h56" />
+      </symbol>
+      <symbol id="art-phone" viewBox="0 0 120 120">
+        <rect x="38" y="12" width="44" height="96" rx="8" fill="currentColor" />
+        <rect x="43" y="22" width="34" height="70" rx="2" style="fill: var(--art-detail)" opacity=".85" />
+        <circle cx="60" cy="100" r="3" style="fill: var(--art-detail)" />
+      </symbol>
+      <symbol id="art-headphones" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M28 72V58a32 32 0 0 1 64 0v14" />
+        <rect x="20" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <rect x="80" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M30 74v16M90 74v16" />
+      </symbol>
+      <symbol id="art-shoe" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M12 86V50c0-4 3-6 7-5l19 5c6 2 12 1 16-3l6-6c10 14 26 22 44 26 6 1 10 6 10 12v7z" />
+        <path fill="currentColor" d="M12 90h102v6c0 4-3 7-7 7H19c-4 0-7-3-7-7z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M60 52l8 8M68 47l8 8M76 44l8 8M12 90h102" />
+      </symbol>
+      <symbol id="art-ball" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="44" fill="currentColor" />
+        <path style="fill: var(--art-detail)" d="M60 44l16 11-6 19H50l-6-19z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" d="M60 44V17M76 55l25-9M70 74l15 22M50 74 35 96M44 55l-25-9" />
+      </symbol>
+      <symbol id="art-book" viewBox="0 0 120 120">
+        <rect x="28" y="14" width="64" height="92" rx="4" fill="currentColor" />
+        <rect x="28" y="14" width="10" height="92" rx="3" style="fill: var(--art-detail)" opacity=".35" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" stroke-linecap="round" d="M50 38h30M50 48h22" />
+      </symbol>
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="index.html" data-foundations>Foundations</a>
+            <a href="home.html">Home page</a>
+            <a href="shop.html">Shop page</a>
+            <a href="profile.html">Profile and settings</a>
+            <a href="auth.html">Log in and Register</a>
+            <a href="errors.html">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html" aria-current="page">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the pages</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#photos">04 photos</a>
+          <a href="#fields">05 fields and rules</a>
+          <a href="#preview-section">06 preview</a>
+          <a href="#leaving">07 save, leave, delete</a>
+          <a href="#phone">08 phone</a>
+          <a href="#arabic">09 Arabic</a>
+          <a href="#changes">10 changes</a>
+          <a href="#components">11 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">New and edit product</h1>
+          <p class="demo-lead">
+            The seller's form (Modules D: "Seller listing form — create and edit a product"). One form for both: New starts empty,
+            Edit starts with the product. The fields are the API's <code>CreateProductDto</code>: name, description, price, picture,
+            type, brand, stock, with its rules.
+          </p>
+          <ol class="rules">
+            <li><b>Four groups, in the order a seller thinks.</b> Photos, what it is, where it goes in the shop, price and stock.</li>
+            <li><b>See it as a buyer will.</b> A live product card beside the form shows the photo, name and price as you type.</li>
+            <li><b>The buttons never scroll away.</b> Cancel and Publish stay in a bar at the bottom of the window.</li>
+            <li><b>Nothing is lost by accident.</b> Leaving with changes asks first; Delete is far from Save and asks first.</li>
+            <li><b>The API's rules, shown before the error.</b> Price more than $0, stock at least 1: said in the hints, not discovered at submit.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The pages</h2>
+          <p class="demo-lead">
+            Desktop width. Switch between New and Edit below. Type a name or a price: the preview follows. Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Form">
+              <button type="button" role="tab" aria-selected="true" data-tab="new" data-url="products/new">New product</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="edit" data-url="products/42/edit">Edit product</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/products/new</span></div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+              <!-- 1 Header: the home page header, signed in -->
+              <header class="header" data-part="1 Header">
+                <div class="header-content">
+                  <a class="logo" href="#" aria-label="SouqCraft">
+                    <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                      <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                      <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                      <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                    </svg>
+                  </a>
+                  <nav class="nav-links" aria-label="Main">
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-badge" /></svg><span data-ar="ملف البائع">Seller profile</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <div class="nav-actions">
+                    <div class="nav-tools">
+                      <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                        <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light-mode" /></svg>
+                        <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark-mode" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang>
+                        <svg class="icon" aria-hidden="true"><use href="#i-language" /></svg>
+                      </button>
+                    </div>
+                    <div class="app-menu notifications-menu">
+                      <button class="icon-btn" type="button" aria-label="Notifications, 3 unread" aria-expanded="false" data-bell>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-notifications" />
+                        </svg>
+                        <span class="badge" dir="ltr">3</span>
+                      </button>
+                    </div>
+                    <a class="icon-btn" href="#" aria-label="Shopping cart, 2 items">
+                      <svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg>
+                      <span class="badge" dir="ltr">2</span>
+                    </a>
+                    <div class="auth-links">
+                      <span class="separator"></span>
+                      <button class="avatar-btn" type="button" aria-label="Account menu" aria-expanded="false">
+                        <span class="user-avatar">SB</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg>
+                      </button>
+                    </div>
+                    <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                  </div>
+                </div>
+              </header>
+
+                <div class="page-content">
+                  <!-- ======== New ======== -->
+                  <div role="tabpanel" data-panel="new" data-preview-root>
+                    <div class="form-page-head" data-part="2 Title">
+                      <h2 class="form-page-title" data-ar="منتج جديد">New product</h2>
+                      <p class="form-page-lead" data-ar="يظهر للمشترين في المتجر بمجرد نشره.">Buyers see it in the shop as soon as you publish it.</p>
+                    </div>
+
+                    <div class="product-form-layout">
+                      <form class="product-form" novalidate data-ui-form>
+                        <!-- 3 Photos -->
+                        <section class="form-card" data-part="3 Photos">
+                          <h3 class="form-card-title" data-ar="الصور">Photos</h3>
+                          <button class="dropzone" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-add-photo-alternate" /></svg>
+                            <span class="font-medium" data-ar="أفلت الصور هنا، أو انقر للاختيار">Drop photos here, or click to choose</span>
+                            <span class="text-xs text-muted" data-ar="حتى 5 صور · JPG أو PNG أو WebP · 5 ميغابايت لكل صورة">Up to 5 photos · JPG, PNG or WebP · 5 MB each</span>
+                          </button>
+                        </section>
+
+                        <!-- 4 About -->
+                        <section class="form-card" data-part="4 About">
+                          <h3 class="form-card-title" data-ar="عن المنتج">About the product</h3>
+                          <div class="form-field">
+                            <label class="form-label" for="new-name"><span data-ar="الاسم">Name</span><span class="form-label-extra" data-count-for="new-name">0 / 80</span></label>
+                            <input class="app-input" id="new-name" maxlength="80" placeholder="For example: Wireless headphones" data-ar-placeholder="مثال: سماعات لاسلكية" data-preview="name" data-count />
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="new-desc"><span data-ar="الوصف">Description</span><span class="form-label-extra" data-count-for="new-desc">0 / 2000</span></label>
+                            <textarea class="app-textarea" id="new-desc" maxlength="2000" placeholder="What it is, its state, what comes with it." data-ar-placeholder="ما هو، وحالته، وما يأتي معه." data-count></textarea>
+                          </div>
+                        </section>
+
+                        <!-- 5 Category -->
+                        <section class="form-card" data-part="5 Category">
+                          <h3 class="form-card-title" data-ar="الفئة">Category</h3>
+                          <div class="form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="new-type" data-ar="النوع">Type</label>
+                              <button class="app-input flex items-center justify-between gap-2 text-start" id="new-type" type="button" aria-expanded="false"><span class="text-muted" data-ar="اختر نوعًا">Choose a type</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                              <p class="form-hint" data-ar="القائمة هي قائمة الاختيار في الأساسيات 23.">Opens the selection list (Foundations 23).</p>
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="new-brand" data-ar="العلامة">Brand</label>
+                              <input class="app-input" id="new-brand" list="brands" placeholder="For example: Nova" data-ar-placeholder="مثال: Nova" />
+                              <datalist id="brands"><option>Nova</option><option>Apple</option><option>Samsung</option></datalist>
+                              <p class="form-hint" data-ar="اختر من القائمة، أو اكتب علامة جديدة.">Pick one from the list, or type a new one.</p>
+                            </div>
+                          </div>
+                        </section>
+
+                        <!-- 6 Price and stock -->
+                        <section class="form-card" data-part="6 Price and stock">
+                          <h3 class="form-card-title" data-ar="السعر والمخزون">Price and stock</h3>
+                          <div class="form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="new-price" data-ar="السعر">Price</label>
+                              <div class="input-prefix" dir="ltr"><span>$</span><input class="app-input" id="new-price" inputmode="decimal" placeholder="0.00" data-preview="price" /></div>
+                              <p class="form-hint" data-ar="أكثر من 0 دولار. يُضاف التوصيل عند الدفع.">More than $0. Delivery is added at checkout.</p>
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="new-stock" data-ar="الكمية المتوفرة">Quantity in stock</label>
+                              <input class="app-input" id="new-stock" type="number" min="1" value="1" />
+                              <p class="form-hint" data-ar="1 على الأقل. ينقص مع كل طلب.">At least 1. It goes down with each order.</p>
+                            </div>
+                          </div>
+                        </section>
+
+                        <!-- 7 Bar -->
+                        <div class="form-bar" data-part="7 Buttons">
+                          <span class="form-bar-note" data-ar="لا شيء محفوظ بعد.">Nothing is saved yet.</span>
+                          <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                          <button class="btn btn-filled" type="submit" data-ar="نشر المنتج">Publish product</button>
+                        </div>
+                      </form>
+
+                      <!-- 8 Preview -->
+                      <aside class="preview" aria-label="Preview" data-part="8 Preview">
+                        <p class="preview-label" data-ar="معاينة في المتجر">Preview in the shop</p>
+                        <article class="product-card">
+                          <div class="product-image text-muted"><svg class="icon" aria-hidden="true" style="--icon-size: 3rem"><use href="#i-add-photo-alternate" /></svg></div>
+                          <div class="product-info">
+                            <h4 class="product-name" data-preview-out="name" data-empty="Product name">Product name</h4>
+                            <p class="product-seller">Sara · Casablanca</p>
+                            <p class="product-price" data-preview-out="price" data-empty="$0.00">$0.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </aside>
+                    </div>
+                  </div>
+
+                  <!-- ======== Edit ======== -->
+                  <div role="tabpanel" data-panel="edit" data-preview-root hidden>
+                    <div class="form-page-head">
+                      <h2 class="form-page-title" data-ar="تعديل المنتج">Edit product</h2>
+                      <p class="form-page-lead"><span data-ar="سماعات لاسلكية · رقم 42 ·">Wireless headphones · No. 42 ·</span> <a class="text-primary hover:underline" href="#" data-ar="عرض في المتجر">View in the shop</a></p>
+                    </div>
+
+                    <div class="product-form-layout">
+                      <form class="product-form" novalidate data-ui-form>
+                        <section class="form-card">
+                          <h3 class="form-card-title" data-ar="الصور">Photos</h3>
+                          <ul class="photo-list">
+                            <li class="photo art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg><span class="photo-badge" data-ar="الرئيسية">Main</span><button class="photo-remove" type="button" aria-label="Remove photo 1"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button></li>
+                            <li class="photo art-muted"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg><button class="photo-remove" type="button" aria-label="Remove photo 2"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button></li>
+                            <li class="photo art-primary"><svg class="art opacity-50" aria-hidden="true"><use href="#art-phone" /></svg><span class="photo-progress" role="progressbar" aria-label="Uploading photo 3" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span class="w-3/5"></span></span></li>
+                            <li><button class="dropzone aspect-square h-full w-full justify-center p-2" type="button" aria-label="Add photos"><svg class="icon" aria-hidden="true"><use href="#i-add-photo-alternate" /></svg><span class="text-xs" data-ar="إضافة">Add</span></button></li>
+                          </ul>
+                          <p class="form-hint" data-ar="الصورة الأولى هي صورة البطاقة في المتجر. اسحب لتغيير الترتيب.">The first photo is the one on the card in the shop. Drag to change the order.</p>
+                        </section>
+
+                        <section class="form-card">
+                          <h3 class="form-card-title" data-ar="عن المنتج">About the product</h3>
+                          <div class="form-field">
+                            <label class="form-label" for="edit-name"><span data-ar="الاسم">Name</span><span class="form-label-extra" data-count-for="edit-name">36 / 80</span></label>
+                            <input class="app-input" id="edit-name" maxlength="80" value="Wireless noise-cancelling headphones" data-preview="name" data-count />
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="edit-desc"><span data-ar="الوصف">Description</span><span class="form-label-extra" data-count-for="edit-desc">125 / 2000</span></label>
+                            <textarea class="app-textarea" id="edit-desc" maxlength="2000" data-count>Over-ear headphones with active noise cancelling and a 30-hour battery.
+Used for two months only, with the box and the original cable.</textarea>
+                          </div>
+                        </section>
+
+                        <section class="form-card">
+                          <h3 class="form-card-title" data-ar="الفئة">Category</h3>
+                          <div class="form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="edit-type" data-ar="النوع">Type</label>
+                              <button class="app-input flex items-center justify-between gap-2 text-start" id="edit-type" type="button" aria-expanded="false"><span>Headphones</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="edit-brand" data-ar="العلامة">Brand</label>
+                              <input class="app-input" id="edit-brand" list="brands" value="Nova" />
+                            </div>
+                          </div>
+                        </section>
+
+                        <section class="form-card">
+                          <h3 class="form-card-title" data-ar="السعر والمخزون">Price and stock</h3>
+                          <div class="form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="edit-price" data-ar="السعر">Price</label>
+                              <div class="input-prefix" dir="ltr"><span>$</span><input class="app-input" id="edit-price" inputmode="decimal" value="79.00" data-preview="price" /></div>
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="edit-stock" data-ar="الكمية المتوفرة">Quantity in stock</label>
+                              <input class="app-input" id="edit-stock" type="number" min="1" value="12" />
+                              <p class="form-hint" data-ar="بيعت 3 قطع منذ النشر.">3 sold since you published it.</p>
+                            </div>
+                          </div>
+                        </section>
+
+                        <!-- Delete: far from Save -->
+                        <section class="danger-zone">
+                          <div class="danger-text">
+                            <h3 class="danger-title" data-ar="حذف المنتج">Delete this product</h3>
+                            <p class="text-sm text-muted" data-ar="يختفي من المتجر ومن السلال. تبقى الطلبات السابقة كما هي.">It leaves the shop and every cart. Past orders keep it.</p>
+                          </div>
+                          <button class="btn btn-danger" type="button"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg><span data-ar="حذف">Delete</span></button>
+                        </section>
+
+                        <div class="form-bar">
+                          <span class="form-bar-note" data-ar="آخر حفظ: 28 أكتوبر 2026">Last saved 28 Oct 2026</span>
+                          <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                          <button class="btn btn-filled" type="submit" data-ar="حفظ التغييرات">Save changes</button>
+                        </div>
+                      </form>
+
+                      <aside class="preview" aria-label="Preview">
+                        <p class="preview-label" data-ar="معاينة في المتجر">Preview in the shop</p>
+                        <article class="product-card">
+                          <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div>
+                          <div class="product-info">
+                            <h4 class="product-name" data-preview-out="name" data-empty="Product name">Wireless noise-cancelling headphones</h4>
+                            <p class="product-seller">Sara · Casablanca</p>
+                            <p class="product-price" data-preview-out="price" data-empty="$0.00">$79.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </aside>
+                    </div>
+                  </div>
+                </div>
+
+              <!-- 8 Footer: the home page footer -->
+              <footer class="footer" data-part="9 Footer">
+                <div class="footer-content">
+                  <div class="footer-top">
+                    <div class="footer-brand">
+                      <a class="logo w-fit" href="#" aria-label="SouqCraft">
+                        <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                          <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                          <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                          <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                        </svg>
+                      </a>
+                      <p class="footer-tagline" data-ar="سوق يمكن لأي شخص أن يبيع ويشتري فيه، أُنجز ضمن مشروع ft_transcendence في مدرسة 42.">A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.</p>
+                    </div>
+                    <nav class="link-group" aria-label="Explore">
+                      <h2 class="link-group-title" data-ar="استكشف">Explore</h2>
+                      <a class="footer-link" href="#" data-ar="الرئيسية">Home</a>
+                      <a class="footer-link" href="#" data-ar="المتجر">Shop</a>
+                      <a class="footer-link" href="about.html#contact" data-ar="اتصل بنا">Contact</a>
+                    </nav>
+                    <nav class="link-group" aria-label="Account">
+                      <h2 class="link-group-title" data-ar="الحساب">Account</h2>
+                      <a class="footer-link" href="#" data-ar="الملف الشخصي">Profile and settings</a>
+                      <a class="footer-link" href="#" data-ar="عربة التسوق">Shopping cart</a>
+                      <a class="footer-link" href="#" data-ar="بِع على SouqCraft">Sell on SouqCraft</a>
+                    </nav>
+                  </div>
+                  <div class="footer-bottom">
+                    <p>© 2026 SouqCraft · <a class="footer-link" href="#" data-ar="رخصة MIT">MIT License</a></p>
+                    <nav class="legal-links" aria-label="Legal">
+                      <a class="footer-link" href="#" data-ar="سياسة الخصوصية">Privacy Policy</a>
+                      <a class="footer-link" href="#" data-ar="شروط الخدمة">Terms of Service</a>
+                    </nav>
+                  </div>
+                </div>
+              </footer>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts these numbers on the New page. Edit has the same parts, plus Delete.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>API field (CreateProductDto)</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header, signed in</td><td></td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Title</b></td><td>New or Edit, and what happens next</td><td></td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Photos</b></td><td>Drop or choose, see them upload, order them, remove them</td><td><code>PictureUrl</code> (required); a list with the upload module (Modules E)</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>About</b></td><td>Name and description, with counts</td><td><code>Name</code>, <code>Description</code> (required)</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Category</b></td><td>Where buyers find it</td><td><code>Type</code> (from <code>/products/types</code>), <code>Brand</code> (from <code>/products/brands</code>, or new)</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Price and stock</b></td><td>How much, how many</td><td><code>Price</code> ≥ 0.01, <code>QuantityInStock</code> ≥ 1</td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>Buttons</b></td><td>Cancel, Publish or Save, always in view</td><td><code>POST</code> or <code>PUT /products/{id}</code></td></tr>
+                <tr><td><span class="part-number">8</span></td><td><b>Preview</b></td><td>The shop card as buyers will see it (desktop only)</td><td></td></tr>
+                <tr><td></td><td><b>Delete</b></td><td>Edit only, far from Save, asks first</td><td><code>DELETE /products/{id}</code></td></tr>
+                <tr><td><span class="part-number">9</span></td><td><b>Footer</b></td><td>The shared footer</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">Today these endpoints are Admin only in skinet ([Authorize(Roles = "Admin")]). With seller ownership (Modules A) a seller can create, and edit or delete only their own products.</p>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">
+            From <code>lg</code>: the form, and a 320px column with the preview that stays in view. Below <code>lg</code>: the form
+            alone. Each group is a card (container color, a border, no shadow: Foundations 03 and 14).
+          </p>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>product-form-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="product-form-page.css">.form-page-head {
+  @apply flex flex-col gap-1;
+}
+
+.form-page-title {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.form-page-lead {
+  @apply text-sm text-muted;
+}
+
+/* Desktop: the form, and the preview beside it that stays in view */
+.product-form-layout {
+  @apply mt-6 grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12;
+}
+
+.product-form {
+  @apply flex min-w-0 flex-col gap-6;
+}
+
+/* One card per group of fields: photos, about, category, price and stock */
+.form-card {
+  @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+}
+
+.form-card-title {
+  @apply text-base font-bold;
+}
+
+/* The buttons stay at the bottom of the window while the form scrolls */
+.form-bar {
+  @apply sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-end gap-3 border-t border-outline-variant bg-surface px-4 py-3 sm:mx-0 sm:rounded-lg sm:border;
+}
+
+.form-bar-note {
+  @apply me-auto text-xs text-muted;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="photos">
+          <h2 class="demo-title">04 · Photos</h2>
+          <p class="demo-lead">
+            The upload component of Modules E ("Upload UI component with progress indicator", "File preview and delete"). Each photo
+            uploads on its own as soon as it is dropped, with its own bar.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Dragging photos over the box</span>
+              <div class="dropzone dragging"><svg class="icon" aria-hidden="true"><use href="#i-cloud-upload" /></svg><span class="font-medium" data-ar="أفلت لرفع الصور">Drop to upload</span></div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">A photo that can't be used</span>
+              <ul class="photo-list grid-cols-3!">
+                <li class="photo failed"><svg class="icon text-error" aria-hidden="true" style="--icon-size: 2rem"><use href="#i-error" /></svg><button class="photo-remove" type="button" aria-label="Remove the photo"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button></li>
+              </ul>
+              <p class="field-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="photo.heic: هذا النوع غير مدعوم. استخدم JPG أو PNG أو WebP.">photo.heic: this type isn't supported. Use JPG, PNG or WebP.</span></p>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>The rules are in the box from the start: up to 5, JPG / PNG / WebP, 5 MB each. The server checks them again (Modules E: "type and size validation").</li>
+            <li>Photos are cropped to a square at upload, so the shop's cards and the product page never jump.</li>
+            <li>The first photo has a "Main" badge: it is the card's photo. Drag a photo to the first place to change it.</li>
+            <li>Remove is an icon button with a name ("Remove photo 2"). It doesn't ask: Cancel brings the photo back.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>upload.css · shared/components/upload</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="upload.css">/* Drop photos here, or click to choose. The whole box is the button */
+.dropzone {
+  --icon-size: 2rem;
+  @apply flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-outline-variant px-4 py-8 text-center text-sm hover:border-primary hover:bg-primary/5;
+
+  &amp;.dragging {
+    @apply border-primary bg-primary/10;
+  }
+
+  &gt; .icon {
+    @apply text-primary;
+  }
+}
+
+.photo-list {
+  @apply grid grid-cols-3 gap-3 sm:grid-cols-5;
+}
+
+.photo {
+  @apply relative flex aspect-square items-center justify-center overflow-hidden rounded-md border border-outline-variant bg-on-surface/5;
+}
+
+/* The first photo is the one on the card in the shop */
+.photo-badge {
+  @apply absolute start-1.5 top-1.5 rounded-sm bg-surface-container px-1.5 py-0.5 text-xs font-medium shadow-sm;
+}
+
+/* The one icon-button size (40px), on the photo's corner */
+.photo-remove {
+  --icon-size: 1.25rem;
+  @apply absolute end-1 top-1 flex size-10 cursor-pointer items-center justify-center rounded-full bg-surface-container text-on-surface shadow-sm hover:bg-surface;
+}
+
+/* While it uploads: a bar at the bottom of the photo */
+.photo-progress {
+  @apply absolute inset-x-2 bottom-2 h-1.5 overflow-hidden rounded-full bg-on-surface/15;
+
+  &gt; span {
+    @apply block h-full rounded-full bg-primary;
+  }
+}
+
+.photo.failed {
+  @apply border-error;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="fields">
+          <h2 class="demo-title">05 · Fields and rules</h2>
+          <p class="demo-lead">
+            The fields of Log in and Register (labels, hints, errors), plus a text area, a price with its sign and a count.
+            The errors appear when you leave a field, or when you press Publish.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Errors after Publish</span>
+              <div class="form-field">
+                <label class="form-label" for="e-name"><span data-ar="الاسم">Name</span><span class="form-label-extra">0 / 80</span></label>
+                <input class="app-input" id="e-name" aria-invalid="true" />
+                <p class="field-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="أعطِ منتجك اسمًا.">Give your product a name.</span></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="e-price" data-ar="السعر">Price</label>
+                <div class="input-prefix" dir="ltr"><span>$</span><input class="app-input" id="e-price" value="0" aria-invalid="true" /></div>
+                <p class="field-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="يجب أن يكون السعر أكثر من 0 دولار.">The price must be more than $0.</span></p>
+              </div>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">Rules</span>
+              <ul class="notes">
+                <li>The rules are the API's (<code>[Required]</code>, <code>[Range]</code>) written as hints: "More than $0", "At least 1".</li>
+                <li>Name and description count their letters at the end of the label. The count turns red only past the limit.</li>
+                <li>Price: <code>inputmode="decimal"</code> for the phone's number pad, two decimals when you leave the field.</li>
+                <li>After Publish with errors, the page scrolls to the first wrong field and puts the focus in it.</li>
+              </ul>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>form-fields.css · styles.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="form-fields.css">/* Shared with Log in, Register and Profile: move to styles.css */
+.form-grid {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.form-field {
+  @apply flex flex-col gap-1.5;
+}
+
+.form-label {
+  @apply flex items-baseline justify-between gap-2 text-sm font-medium;
+}
+
+/* "Optional" or a count, at the end of the label row */
+.form-label-extra {
+  @apply text-xs font-normal text-muted tabular-nums;
+}
+
+.form-hint {
+  --icon-size: 1rem;
+  @apply flex items-start gap-1 text-xs text-muted;
+}
+
+.field-error {
+  --icon-size: 1rem;
+  @apply flex items-start gap-1 text-xs text-error;
+}
+
+.app-input[aria-invalid="true"] {
+  @apply border-error focus:border-error;
+}
+
+/* A long text: same border as an input, grows with the text up to 12 lines */
+.app-textarea {
+  @apply min-h-32 w-full resize-y rounded-md border border-outline bg-transparent px-4 py-3 leading-relaxed placeholder:text-muted focus:border-on-surface focus:ring-1 focus:ring-on-surface focus:outline-hidden [field-sizing:content] max-h-80;
+}
+
+/* $ before the number: the sign is part of the field, not of the label */
+.input-prefix {
+  @apply relative;
+
+  &gt; span {
+    @apply pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted;
+  }
+
+  .app-input {
+    @apply ps-8 tabular-nums;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="preview-section">
+          <h2 class="demo-title">06 · Preview</h2>
+          <p class="demo-lead">
+            The shop's own product card (<code>product-item</code>), fed by the form as you type. It is the best answer to "how will
+            this look?". It is hidden on phones, where there is no room beside the form.
+          </p>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>preview.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="preview.css">/* Desktop: the product card as buyers will see it, beside the form */
+.preview {
+  @apply hidden flex-col gap-3 lg:sticky lg:top-24 lg:flex lg:self-start;
+}
+
+.preview-label {
+  @apply text-xs font-bold tracking-wide text-muted uppercase;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="leaving">
+          <h2 class="demo-title">07 · Save, leave, delete</h2>
+          <p class="demo-lead">
+            Publish or Save is the bar's one filled button. Leaving the page with changes asks first (a <code>canDeactivate</code>
+            guard). Delete is in its own red box at the end, and opens the shared confirmation dialog.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Leaving with changes</span>
+              <p class="text-sm">The shared confirmation dialog, danger type. Its design is <a class="underline" href="index.html#confirmation-dialog">Foundations 24</a>; this page only gives its words.</p>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Icon:</b> <span>warning</span></li>
+                <li><b>Title:</b> <span data-ar="المغادرة دون حفظ؟">Leave without saving?</span></li>
+                <li><b>Message:</b> <span data-ar="ستفقد التغييرات التي أجريتها على هذا المنتج.">Your changes to this product will be lost.</span></li>
+                <li><b>Buttons:</b> <span data-ar="متابعة التعديل، مغادرة">Keep editing, Leave</span></li>
+              </ul>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Delete</span>
+              <p class="text-sm">The shared confirmation dialog, danger type. Its design is <a class="underline" href="index.html#confirmation-dialog">Foundations 24</a>; this page only gives its words.</p>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Icon:</b> <span>delete</span></li>
+                <li><b>Title:</b> <span data-ar="حذف «سماعات لاسلكية»؟">Delete “Wireless headphones”?</span></li>
+                <li><b>Message:</b> <span data-ar="يختفي من المتجر ومن 2 سلة. لا يمكن التراجع عن ذلك.">It leaves the shop and 2 carts. This can't be undone.</span></li>
+                <li><b>Buttons:</b> <span data-ar="إلغاء، حذف">Cancel, Delete</span></li>
+              </ul>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>After Publish: a success toast "Your product is in the shop", and the product page opens with the seller's bar (Product page, 06).</li>
+            <li>While saving, the filled button shows the spinner (Log in and Register, 09); the other buttons stay usable.</li>
+            <li>Publish never runs twice: the button is disabled while the request runs.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>danger-zone.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="danger-zone.css">/* Edit only: deleting is far from Save, in its own box, and asks first (Foundations 25) */
+.danger-zone {
+  @apply flex flex-wrap items-center justify-between gap-4 rounded-lg border border-error/40 p-4 sm:p-6;
+}
+
+.danger-text {
+  @apply flex max-w-prose flex-col gap-1;
+}
+
+.danger-title {
+  @apply font-bold text-error;
+}
+
+.btn-danger {
+  @apply border-error text-error hover:bg-error/8;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">08 · Phone</h2>
+          <p class="demo-lead">The same form, 390px wide. The cards fill the width, the preview is hidden, and the button bar sticks to the bottom of the screen.</p>
+          <div class="phone-row">
+            <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Cards</td><td>16px padding</td><td>24px padding</td><td></td></tr>
+                  <tr><td>Photos</td><td>3 per row</td><td>5 per row</td><td></td></tr>
+                  <tr><td>Type and brand, price and stock</td><td>one under the other</td><td>side by side</td><td></td></tr>
+                  <tr><td>Buttons</td><td>a full-width bar, stuck to the bottom</td><td>a framed bar</td><td></td></tr>
+                  <tr><td>Preview</td><td>hidden</td><td></td><td>a column beside the form</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">09 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The price field stays left to right</b> (<code>dir="ltr"</code> on its box): "$ 79.00" reads the same in every language, like the price on the card.</li>
+            <li><b>Counts and badges move to the other side</b> by themselves: <code>justify-between</code>, <code>start-1.5</code>, <code>end-1</code>.</li>
+            <li><b>The seller writes in their own language.</b> Name and description get <code>dir="auto"</code>, so an English name on an Arabic page reads correctly.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">10 · Changes to today's files</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>features/sell/product-form/</code></td><td>new: one component on <code>products/new</code> and <code>products/:id/edit</code>; edit mode when the route has an id. Opened from your seller profile: New product, and Edit on your cards</td></tr>
+                <tr><td><code>app.routes.ts</code></td><td>the two routes, signed in only (the auth guard: any user can sell, roles are only Admin and User) and a <code>canDeactivate</code> guard for unsaved changes</td></tr>
+                <tr><td><code>ShopService</code></td><td><code>createProduct</code>, <code>updateProduct</code>, <code>deleteProduct</code>; <code>getTypes</code> and <code>getBrands</code> already exist</td></tr>
+                <tr><td><code>shared/components/upload</code></td><td>new (Modules E): dropzone, photo list, progress, remove</td></tr>
+                <tr><td><code>styles.css</code></td><td>move <code>form-field</code>, <code>form-label</code>, <code>form-hint</code>, <code>field-error</code>, <code>form-grid</code> here; add <code>.app-textarea</code>, <code>.input-prefix</code></td></tr>
+                <tr><td><code>shared/components/button</code></td><td>the <code>danger</code> variant (Profile and settings, 09)</td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>add_photo_alternate</code>, <code>cloud_upload</code>, <code>delete</code>, <code>close</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>sell.newTitle</code></td><td>New product</td><td>Nouveau produit</td><td>منتج جديد</td></tr>
+                <tr><td><code>sell.editTitle</code></td><td>Edit product</td><td>Modifier le produit</td><td>تعديل المنتج</td></tr>
+                <tr><td><code>sell.publish</code></td><td>Publish product</td><td>Publier le produit</td><td>نشر المنتج</td></tr>
+                <tr><td><code>sell.photos.drop</code></td><td>Drop photos here, or click to choose</td><td>Déposez des photos ici, ou cliquez pour choisir</td><td>أفلت الصور هنا، أو انقر للاختيار</td></tr>
+                <tr><td><code>sell.photos.rules</code></td><td>Up to 5 photos · JPG, PNG or WebP · 5 MB each</td><td>Jusqu'à 5 photos · JPG, PNG ou WebP · 5 Mo chacune</td><td>حتى 5 صور · JPG أو PNG أو WebP · 5 ميغابايت لكل صورة</td></tr>
+                <tr><td><code>sell.priceHint</code></td><td>More than $0. Delivery is added at checkout.</td><td>Plus de 0 $. La livraison est ajoutée au paiement.</td><td>أكثر من 0 دولار. يُضاف التوصيل عند الدفع.</td></tr>
+                <tr><td><code>sell.stockHint</code></td><td>At least 1. It goes down with each order.</td><td>Au moins 1. Diminue à chaque commande.</td><td>1 على الأقل. ينقص مع كل طلب.</td></tr>
+                <tr><td><code>sell.leaveTitle</code></td><td>Leave without saving?</td><td>Quitter sans enregistrer ?</td><td>المغادرة دون حفظ؟</td></tr>
+                <tr><td><code>sell.deleteTitle</code></td><td>Delete “{{name}}”?</td><td>Supprimer « {{name}} » ?</td><td>حذف «{{name}}»؟</td></tr>
+                <tr><td><code>sell.published</code></td><td>Your product is in the shop.</td><td>Votre produit est en boutique.</td><td>منتجك الآن في المتجر.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">11 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td>Page</td><td><code>product-form-page.css</code>, <code>danger-zone.css</code></td></tr>
+                <tr><td>Photos</td><td><code>upload.css</code></td></tr>
+                <tr><td>Fields</td><td><code>form-fields.css</code></td></tr>
+                <tr><td>Preview</td><td><code>preview.css</code></td></tr>
+                <tr><td>Leave and delete</td><td>shared</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown,
+      // ?tab=<name> on another tab.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone: a copy of the page, in a 390px frame.
+      const phoneScreen = document.getElementById("phone-screen");
+      if (phoneScreen) {
+        const phone = mock.cloneNode(true);
+        phone.removeAttribute("id");
+        phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        phone.querySelectorAll("[for], [aria-describedby], [aria-labelledby]").forEach((el) => {
+          el.removeAttribute("for");
+          el.removeAttribute("aria-describedby");
+          el.removeAttribute("aria-labelledby");
+        });
+        phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+        phone.querySelectorAll("[name]").forEach((el) => el.setAttribute("name", `${el.getAttribute("name")}-phone`));
+        phoneScreen.append(phone);
+      }
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        document.querySelectorAll("[data-ar-placeholder]").forEach((el) => {
+          el.dataset.enPlaceholder ??= el.placeholder;
+          el.placeholder = arabic ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // Tabs: one panel at a time. A tablist and its panels share one [data-tabs] root, so the page and
+      // the phone copy each switch on their own. A tab's data-url goes in the browser bar.
+      // A panel can belong to several tabs: data-panel="a b".
+      function selectTab(tab) {
+        const tabsRoot = tab.closest("[data-tabs]");
+        tabsRoot.querySelectorAll(":scope [role='tab']").forEach((other) => {
+          if (other.closest("[data-tabs]") !== tabsRoot) return;
+          const on = other.dataset.tab === tab.dataset.tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+        });
+        tabsRoot.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+          if (panel.closest("[data-tabs]") !== tabsRoot) return;
+          panel.hidden = !panel.dataset.panel.split(" ").includes(tab.dataset.tab);
+        });
+        if (tab.dataset.url) {
+          tabsRoot.querySelectorAll(".browser-bar span").forEach((bar) => (bar.textContent = `souqcraft.local/${tab.dataset.url}`));
+        }
+        window.onTabSelect?.(tab, tabsRoot);
+      }
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top. [data-go="x"] opens tab x.
+      document.addEventListener("click", (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (tab) selectTab(tab);
+
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+        if (target.matches("[data-go]")) {
+          const go = target.closest("[data-tabs]")?.querySelector(`[role='tab'][data-tab="${target.dataset.go}"]`);
+          if (go) selectTab(go);
+        }
+        window.onDesignClick?.(target, event);
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Arrow keys move between tabs. In Arabic the right arrow goes back.
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest?.("[role='tab']");
+        if (!tab || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        const tabs = [...tab.parentElement.querySelectorAll("[role='tab']")];
+        const forward = (event.key === "ArrowRight") !== tab.matches(":dir(rtl)");
+        const next = tabs[(tabs.indexOf(tab) + (forward ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+
+      // Code blocks: the button copies its code
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select the text to copy it";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+
+      // Preview: the card follows the name and price fields. Counts follow the text.
+      document.addEventListener("input", (event) => {
+        const field = event.target;
+        if (field.matches("[data-count]")) {
+          const count = field.closest(".form-field").querySelector(".form-label-extra");
+          if (count) count.textContent = `${field.value.length} / ${field.maxLength}`;
+        }
+        if (!field.matches("[data-preview]")) return;
+        const out = field.closest("[data-preview-root]").querySelector(`[data-preview-out="${field.dataset.preview}"]`);
+        const value = field.value.trim();
+        if (field.dataset.preview === "price") {
+          const n = parseFloat(value.replace(",", "."));
+          out.textContent = Number.isFinite(n) ? `$${n.toFixed(2)}` : out.dataset.empty;
+        } else {
+          out.textContent = value || out.dataset.empty;
+        }
+      });
+
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+      if (params.has("tab")) document.querySelectorAll(`[role='tab'][data-tab='${params.get("tab")}']`).forEach(selectTab);
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>
+

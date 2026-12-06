@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft shop page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="shop.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <symbol id="i-add-shopping-cart" viewBox="0 0 24 24"><path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-9.83-3.25.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4h-.01l-1.1 2-2.76 5H8.53l-.13-.27L6.16 6l-.95-2-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.25-.11-.25-.25z"/></symbol>
+      <symbol id="i-arrow-drop-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+      <symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+      <symbol id="i-filter-list" viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+      <symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+      <symbol id="i-notifications" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+      <symbol id="i-search-off" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 0 0 9.5 3C6.08 3 3.28 5.64 3.03 9h2.02C5.3 6.75 7.18 5 9.5 5 11.99 5 14 7.01 14 9.5S11.99 14 9.5 14c-.17 0-.33-.03-.5-.05v2.02c.17.02.33.03.5.03 1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/><path d="M6.47 10.82 4 13.29l-2.47-2.47-.71.71L3.29 14 .82 16.47l.71.71L4 14.71l2.47 2.47.71-.71L4.71 14l2.47-2.47z"/></symbol>
+      <symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+      <symbol id="i-storefront" viewBox="0 0 24 24"><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"/></symbol>
+      <symbol id="i-swap-vert" viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3 5 6.99h3V14h2V6.99h3L9 3z"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M22.99 9C19.15 5.16 13.8 3.76 8.84 4.78l2.52 2.52c3.47-.17 6.99 1.05 9.63 3.7l2-2zm-4 4a9.793 9.793 0 0 0-4.49-2.56l3.53 3.53.96-.97zM2 3.05 5.07 6.1C3.6 6.82 2.22 7.78 1 9l1.99 2c1.24-1.24 2.67-2.16 4.2-2.77l2.24 2.24A9.684 9.684 0 0 0 5 13v.01L6.99 15a7.042 7.042 0 0 1 4.92-2.06L18.98 20l1.27-1.26L3.29 1.79 2 3.05zM9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/></symbol>
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+      <symbol id="art-bowl" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M16 50h88c0 26-18 42-44 42S16 76 16 50z" />
+        <ellipse cx="60" cy="50" rx="44" ry="9" fill="currentColor" />
+        <ellipse cx="60" cy="50" rx="37" ry="5.5" style="fill: var(--art-detail)" opacity=".55" />
+        <path fill="currentColor" d="M46 91h28v7H46z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M28 66c16 8 48 8 64 0M38 80c12 5 32 5 44 0" />
+      </symbol>
+      <symbol id="art-teapot" viewBox="0 0 120 120">
+        <circle cx="60" cy="16" r="4" fill="currentColor" />
+        <path fill="currentColor" d="M60 20c-8 0-13 6-14 14h28c-1-8-6-14-14-14z" />
+        <path fill="currentColor" d="M46 36h28v6H46z" />
+        <path fill="currentColor" d="M48 44h24c6 6 12 16 12 28 0 12-6 20-12 24H48c-6-4-12-12-12-24 0-12 6-22 12-28z" />
+        <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M82 54c12 0 16 8 14 18-2 9-8 14-14 16" />
+        <path fill="currentColor" d="M40 70c-10-2-18-14-22-28l5-2c4 10 10 18 19 20z" />
+        <path fill="currentColor" d="M44 96h32v6H44z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M42 66c12 5 24 5 36 0M44 80c11 4 21 4 32 0" />
+      </symbol>
+      <symbol id="art-bag" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="5" d="M44 46V36c0-10 7-16 16-16s16 6 16 16v10" />
+        <rect x="24" y="44" width="72" height="58" rx="10" fill="currentColor" />
+        <path style="fill: var(--art-detail)" opacity=".35" d="M24 54c0-6 4-10 10-10h52c6 0 10 4 10 10v6c-10 10-24 14-36 14s-26-4-36-14z" />
+        <circle cx="60" cy="74" r="4.5" style="fill: var(--art-detail)" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2" stroke-dasharray="3 4" d="M32 94h56" />
+      </symbol>
+      <symbol id="art-phone" viewBox="0 0 120 120">
+        <rect x="38" y="12" width="44" height="96" rx="8" fill="currentColor" />
+        <rect x="43" y="22" width="34" height="70" rx="2" style="fill: var(--art-detail)" opacity=".85" />
+        <circle cx="60" cy="100" r="3" style="fill: var(--art-detail)" />
+      </symbol>
+      <symbol id="art-headphones" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M28 72V58a32 32 0 0 1 64 0v14" />
+        <rect x="20" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <rect x="80" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M30 74v16M90 74v16" />
+      </symbol>
+      <symbol id="art-shoe" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M12 86V50c0-4 3-6 7-5l19 5c6 2 12 1 16-3l6-6c10 14 26 22 44 26 6 1 10 6 10 12v7z" />
+        <path fill="currentColor" d="M12 90h102v6c0 4-3 7-7 7H19c-4 0-7-3-7-7z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M60 52l8 8M68 47l8 8M76 44l8 8M12 90h102" />
+      </symbol>
+      <symbol id="art-ball" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="44" fill="currentColor" />
+        <path style="fill: var(--art-detail)" d="M60 44l16 11-6 19H50l-6-19z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" d="M60 44V17M76 55l25-9M70 74l15 22M50 74 35 96M44 55l-25-9" />
+      </symbol>
+      <symbol id="art-book" viewBox="0 0 120 120">
+        <rect x="28" y="14" width="64" height="92" rx="4" fill="currentColor" />
+        <rect x="28" y="14" width="10" height="92" rx="3" style="fill: var(--art-detail)" opacity=".35" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" stroke-linecap="round" d="M50 38h30M50 48h22" />
+      </symbol>
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="index.html" data-foundations>Foundations</a>
+            <a href="home.html">Home page</a>
+            <a href="shop.html" aria-current="page">Shop page</a>
+            <a href="profile.html">Profile and settings</a>
+            <a href="auth.html">Log in and Register</a>
+            <a href="errors.html">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#today">03 today</a>
+          <a href="#layout">04 layout</a>
+          <a href="#search">05 search, sort, page size</a>
+          <a href="#filters">06 filters</a>
+          <a href="#filter-dialog">07 filter dialog</a>
+          <a href="#pages">08 pages and the URL</a>
+          <a href="#states">09 no results, loading, error</a>
+          <a href="#phone">10 phone</a>
+          <a href="#arabic">11 Arabic</a>
+          <a href="#changes">12 changes</a>
+          <a href="#components">13 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Shop page</h1>
+          <p class="demo-lead">
+            Every product, with search, filters, sort and pages. It starts from today's <code>features/shop</code>: the same
+            data (<code>ShopParams</code>: search, types, brands, sort, page) and the same API (<code>GET /products</code>,
+            <code>/products/types</code>, <code>/products/brands</code>). Nothing here needs a new endpoint.
+          </p>
+          <ol class="rules">
+            <li><b>One way to filter, at every width.</b> The Filters button opens the filter dialog on a phone and on a wide screen. Nothing changes when the window gets smaller.</li>
+            <li><b>You always see what is applied.</b> Every active filter is a chip above the products, and its × removes it. The Filters button says how many are on.</li>
+            <li><b>One filled button at most.</b> The page's main thing is the products; search, filters and sort are outlined.</li>
+            <li><b>Everything is in the URL.</b> Search, filters, sort and page: Back works, reload keeps them, a link can be shared.</li>
+            <li><b>Never "No products" while loading.</b> Grey cards first, the empty state only after the answer.</li>
+            <li><b>The same words as the home page.</b> "Category" (not "Types"), and the product card is the home page's.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. The frame is a browser window: scroll inside it, the header stays. The buttons switch between four
+            moments of the same page. Press Filters: tick a category or a brand, or type "no" in the dialog's search, then
+            "Show products". The dialog's head says how many products match the ticks. Each filter becomes a chip above the products; the chip's × takes it off again. Try Dark mode,
+            العربية and Show parts too.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Moment">
+              <button type="button" role="tab" aria-selected="true" data-tab="browse" data-url="shop?page=2">Browsing, page 2</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="filtered" data-url="shop?types=Electronics&amp;brands=Nova">Filtered</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="empty" data-url="shop?search=blue+teapot+lamp&amp;types=Books">No results</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="loading" data-url="shop?page=2">Loading</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/shop?page=2</span></div>
+
+              <!-- Demo only: a browser window that scrolls inside, so the header sticks as in the app -->
+              <div class="window-screen">
+              <div id="mock" class="main-container @container/page" data-ui>
+              <!-- 1 Header: the home page header, signed in -->
+              <header class="header" data-part="1 Header">
+                <div class="header-content">
+                  <a class="logo" href="#" aria-label="SouqCraft">
+                    <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                      <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                      <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                      <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                    </svg>
+                  </a>
+                  <nav class="nav-links" aria-label="Main">
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-badge" /></svg><span data-ar="ملف البائع">Seller profile</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <div class="nav-actions">
+                    <div class="nav-tools">
+                      <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                        <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light-mode" /></svg>
+                        <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark-mode" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang>
+                        <svg class="icon" aria-hidden="true"><use href="#i-language" /></svg>
+                      </button>
+                    </div>
+                    <div class="app-menu notifications-menu">
+                      <button class="icon-btn" type="button" aria-label="Notifications, 3 unread" aria-expanded="false" data-bell>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-notifications" />
+                        </svg>
+                        <span class="badge" dir="ltr">3</span>
+                      </button>
+                    </div>
+                    <a class="icon-btn" href="#" aria-label="Shopping cart, 2 items">
+                      <svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg>
+                      <span class="badge" dir="ltr">2</span>
+                    </a>
+                    <div class="auth-links">
+                      <span class="separator"></span>
+                      <button class="avatar-btn" type="button" aria-label="Account menu" aria-expanded="false">
+                        <span class="user-avatar">SB</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg>
+                      </button>
+                    </div>
+                    <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                  </div>
+                </div>
+              </header>
+
+                <div class="page-content">
+                  <div class="shop-page">
+                    <!-- 2 Title -->
+                    <div class="shop-head" data-part="2 Title">
+                      <h1 class="shop-title" data-ar="المتجر">Shop</h1>
+                      <p class="shop-count" aria-live="polite">
+                        <span role="tabpanel" data-panel="browse loading" data-ar="128 منتجًا">128 products</span>
+                        <span role="tabpanel" data-panel="filtered" hidden data-ar="5 منتجات">5 products</span>
+                        <span role="tabpanel" data-panel="empty" hidden data-ar="0 نتيجة لـ «blue teapot lamp»">0 results for “blue teapot lamp”</span>
+                      </p>
+                    </div>
+
+                    <!-- 3 Tools -->
+                    <div class="shop-toolbar" data-part="3 Search, sort, page size">
+                      <form class="shop-search" role="search">
+                        <input class="app-input" type="search" name="search" placeholder="Search products" aria-label="Search products" data-ar-placeholder="ابحث عن منتجات" dir="auto" data-search />
+                        <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><span data-ar="بحث">Search</span></button>
+                      </form>
+                      <div class="shop-tools">
+                        <button class="btn filters-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-filter-list" /></svg><span data-ar="الفلاتر">Filters</span><span class="btn-count" data-filter-count hidden></span></button>
+                        <button class="btn sort-btn" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-swap-vert" /></svg><span><span data-ar="الترتيب">Sort</span><span class="sort-value" data-ar=": الاسم، من أ إلى ي">: Name, A to Z</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                        <button class="btn page-size" type="button" aria-expanded="false"><span data-ar="لكل صفحة: 12">Per page: 12</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                      </div>
+                    </div>
+
+                    <div class="shop-results">
+                      <!-- 5 Active filters: filled from the ticked boxes (and the search) -->
+                      <div class="active-filters" data-part="5 Active filters" data-chips></div>
+
+                      <!-- 6 Products -->
+                      <div role="tabpanel" data-panel="browse" data-part="6 Products">
+                        <ul class="shop-grid">
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Smartphone, 128 GB</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$320.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3><p class="product-seller">Karim · Rabat</p><p class="product-price">$79.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Leather backpack</a></h3><p class="product-seller">Youssef · Fes</p><p class="product-price">$54.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-shoe" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Running shoes</a></h3><p class="product-seller">Salma · Tangier</p><p class="product-price">$60.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-ball" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Football, size 5</a></h3><p class="product-seller">Omar · Agadir</p><p class="product-price">$22.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Programming book</a></h3><p class="product-seller">Karim · Rabat</p><p class="product-price">$18.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-bowl" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Ceramic salad bowl</a></h3><p class="product-seller">Nadia · Safi</p><p class="product-price">$26.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-teapot" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Glass teapot</a></h3><p class="product-seller">Hamid · Marrakesh</p><p class="product-price">$31.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Phone case</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$12.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Tote bag</a></h3><p class="product-seller">Lina · Rabat</p><p class="product-price">$19.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-ball" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Basketball</a></h3><p class="product-seller">Omar · Agadir</p><p class="product-price">$28.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Cookbook, 200 recipes</a></h3><p class="product-seller">Nadia · Safi</p><p class="product-price">$24.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                        </ul>
+                      </div>
+                      <div role="tabpanel" data-panel="filtered" hidden>
+                        <ul class="shop-grid">
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3><p class="product-seller">Karim · Rabat</p><p class="product-price">$79.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Smartphone, 128 GB</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$320.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Earbuds, charging case</a></h3><p class="product-seller">Karim · Rabat</p><p class="product-price">$45.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Smartphone, 64 GB</a></h3><p class="product-seller">Yassine · Oujda</p><p class="product-price">$210.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Studio headphones</a></h3><p class="product-seller">Lina · Rabat</p><p class="product-price">$120.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                        </ul>
+                      </div>
+                      <div role="tabpanel" data-panel="empty" hidden>
+                        <div class="empty-state">
+                          <svg class="icon" aria-hidden="true"><use href="#i-search-off" /></svg>
+                          <h2 class="empty-title" data-ar="لا توجد منتجات تطابق «blue teapot lamp»">No products match “blue teapot lamp”</h2>
+                          <p class="empty-lead" data-ar="تحقق من الإملاء، أو أزل فلترًا. البحث يقرأ أسماء المنتجات فقط.">Check the spelling, or remove a filter. The search only reads product names.</p>
+                          <button class="btn btn-filled" type="button" data-clear><span data-ar="مسح البحث والفلاتر">Clear search and filters</span></button>
+                        </div>
+                      </div>
+                      <div role="tabpanel" data-panel="loading" hidden>
+                        <ul class="shop-grid" aria-busy="true" aria-label="Loading the products">
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                        </ul>
+                      </div>
+
+                      <!-- 7 Page size and pages -->
+                      <div class="pager" role="tabpanel" data-panel="browse loading" data-part="7 Pages">
+                          <p class="pager-range" data-ar="13 – 24 من 128">13 – 24 of 128</p>
+                          <nav class="pager-pages" aria-label="Pages">
+                            <button class="icon-btn" type="button" aria-label="Previous page"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-left" /></svg></button>
+                            <button class="pager-page" type="button" aria-label="Page 1 of 11">1</button>
+                            <button class="pager-page" type="button" aria-label="Page 2 of 11" aria-current="page">2</button>
+                            <button class="pager-page" type="button" aria-label="Page 3 of 11">3</button>
+                            <span class="pager-gap" aria-hidden="true">…</span>
+                            <button class="pager-page" type="button" aria-label="Page 11 of 11">11</button>
+                            <span class="pager-compact" data-ar="الصفحة 2 من 11">Page 2 of 11</span>
+                            <button class="icon-btn" type="button" aria-label="Next page"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
+                          </nav>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4 Filters: the Filters button opens it, at every width. Demo: a native dialog -->
+                <dialog class="demo-dialog" aria-label="Filters" data-filter-dialog>
+                  <div class="filter-dialog" data-part="4 Filters">
+                    <div class="filter-dialog-head">
+                      <div class="filter-dialog-heading">
+                        <h2 class="filter-dialog-title" data-ar="الفلاتر">Filters</h2>
+                        <p class="filter-dialog-count" aria-live="polite" data-dialog-count>128 products</p>
+                      </div>
+                      <button class="icon-btn" type="button" aria-label="Close" data-dialog-close><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+                    </div>
+                    <div class="filter-dialog-search">
+                      <input class="app-input" type="search" placeholder="Find a category or brand" aria-label="Find a category or brand" data-ar-placeholder="ابحث عن فئة أو علامة" dir="auto" data-filter-search />
+                    </div>
+                    <div class="filter-dialog-body">
+                      <div class="filter-groups">
+                        <fieldset class="filter-group">
+                          <legend data-ar="الفئة">Category</legend>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="type" value="Electronics" /><span data-ar="إلكترونيات">Electronics</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="type" value="Fashion" /><span data-ar="أزياء">Fashion</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="type" value="Shoes" /><span data-ar="أحذية">Shoes</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="type" value="Home" /><span data-ar="المنزل والمطبخ">Home &amp; kitchen</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="type" value="Sports" /><span data-ar="رياضة">Sports</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="type" value="Books" /><span data-ar="كتب">Books</span></label>
+                        </fieldset>
+                        <fieldset class="filter-group">
+                          <legend data-ar="العلامة">Brand</legend>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Argan" /><span>Argan</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Atlas" /><span>Atlas</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Cedar" /><span>Cedar</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Dune" /><span>Dune</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Kasbah" /><span>Kasbah</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Medina" /><span>Medina</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Nova" /><span>Nova</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Oasis" /><span>Oasis</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Orbit" /><span>Orbit</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Palma" /><span>Palma</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Riad" /><span>Riad</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Sahara" /><span>Sahara</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Volta" /><span>Volta</span></label>
+                          <label class="filter-option"><input class="app-checkbox" type="checkbox" name="brand" value="Zellige" /><span>Zellige</span></label>
+                        </fieldset>
+                      </div>
+                      <p class="filter-no-match" hidden data-no-match></p>
+                    </div>
+                    <div class="filter-dialog-actions">
+                      <button class="btn" type="button" data-ar="مسح الكل" data-dialog-clear>Clear all</button>
+                      <button class="btn btn-filled" type="button" data-ar="عرض المنتجات" data-dialog-apply>Show products</button>
+                    </div>
+                  </div>
+                </dialog>
+
+              <!-- 8 Footer: the home page footer -->
+              <footer class="footer" data-part="8 Footer">
+                <div class="footer-content">
+                  <div class="footer-top">
+                    <div class="footer-brand">
+                      <a class="logo w-fit" href="#" aria-label="SouqCraft">
+                        <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                          <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                          <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                          <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                        </svg>
+                      </a>
+                      <p class="footer-tagline" data-ar="سوق يمكن لأي شخص أن يبيع ويشتري فيه، أُنجز ضمن مشروع ft_transcendence في مدرسة 42.">A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.</p>
+                    </div>
+                    <nav class="link-group" aria-label="Explore">
+                      <h2 class="link-group-title" data-ar="استكشف">Explore</h2>
+                      <a class="footer-link" href="#" data-ar="الرئيسية">Home</a>
+                      <a class="footer-link" href="#" data-ar="المتجر">Shop</a>
+                      <a class="footer-link" href="about.html#contact" data-ar="اتصل بنا">Contact</a>
+                    </nav>
+                    <nav class="link-group" aria-label="Account">
+                      <h2 class="link-group-title" data-ar="الحساب">Account</h2>
+                      <a class="footer-link" href="#" data-ar="الملف الشخصي">Profile and settings</a>
+                      <a class="footer-link" href="#" data-ar="عربة التسوق">Shopping cart</a>
+                      <a class="footer-link" href="#" data-ar="بِع على SouqCraft">Sell on SouqCraft</a>
+                    </nav>
+                  </div>
+                  <div class="footer-bottom">
+                    <p>© 2026 SouqCraft · <a class="footer-link" href="#" data-ar="رخصة MIT">MIT License</a></p>
+                    <nav class="legal-links" aria-label="Legal">
+                      <a class="footer-link" href="#" data-ar="سياسة الخصوصية">Privacy Policy</a>
+                      <a class="footer-link" href="#" data-ar="شروط الخدمة">Terms of Service</a>
+                    </nav>
+                  </div>
+                </div>
+              </footer>
+              </div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">The drawings stand in for the sellers' photos. Brands and categories come from the API; these are examples.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" at the top puts these numbers on the page.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header; Shop is the active link</td><td>cart count, the user</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Title</b></td><td>Where you are, and how many products match</td><td><code>productsCount</code>, <code>search</code></td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Search, sort, page size</b></td><td>Search by name; Filters (opens the dialog, with the number of filters on); Sort; Per page (the page-size menu, from <code>sm</code>)</td><td><code>search</code>, <code>sort</code>, <code>pageSize</code></td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Filters</b></td><td>The filter dialog: a search, the category and brand checkboxes, the count, Clear all, "Show products" (section 07)</td><td><code>getTypes()</code>, <code>getBrands()</code>, <code>types</code>, <code>brands</code>, <code>count</code></td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Active filters</b></td><td>One chip per filter and the search; × removes it; Clear all</td><td><code>search</code>, <code>types</code>, <code>brands</code></td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Products</b></td><td>12 product cards, the home page's</td><td><code>productList</code></td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>Pages</b></td><td>Where you are in the list, and the other pages (the paginator)</td><td><code>pageIndex</code>, <code>pageSize</code>, <code>productsCount</code></td></tr>
+                <tr><td><span class="part-number">8</span></td><td><b>Footer</b></td><td>The shared footer</td><td>none</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="today">
+          <h2 class="demo-title">03 · Today, and what changes</h2>
+          <p class="demo-lead">
+            On the left, today's shop and its filter dialog, drawn with the classes of today's <code>shop.css</code> and
+            <code>filter-dialog.css</code>. The red numbers match the list on the right.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label demo-bad">Today · shop.html</span>
+              <div class="today-shop">
+                <div class="flex items-center gap-2"><input class="app-input flex-1" type="search" placeholder="Search" aria-label="Search" /><span class="callout">1</span></div>
+                <div class="grid grid-cols-2 gap-3">
+                  <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-filter-list" /></svg>Filters<span class="callout">2</span></button>
+                  <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-swap-vert" /></svg>Sort<span class="callout">3</span></button>
+                </div>
+                <div class="flex items-center gap-2"><span class="text-xs text-muted">no title, no count</span><span class="callout">4</span></div>
+                <div class="today-grid">
+                  <div class="today-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><b class="line-clamp-1 text-xs">Smartphone, 128 GB</b><span class="text-xs">$320.00</span></div>
+                  <div class="today-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><b class="line-clamp-1 text-xs">Wireless headphones</b><span class="text-xs">$79.00</span></div>
+                  <div class="today-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><b class="line-clamp-1 text-xs">Programming book</b><span class="text-xs">$18.00</span></div>
+                </div>
+                <div class="flex items-center justify-end gap-2"><div class="today-paginator"><span>Per page: 10 ▾</span><span>1 – 10 of 128</span><span>‹ 1 2 3 … 13 ›</span></div><span class="callout">5</span></div>
+              </div>
+              <span class="demo-label demo-bad mt-4">Today · filter-dialog.html</span>
+              <div class="today-dialog">
+                <h3>Filters</h3>
+                <hr class="border-outline-variant" />
+                <div class="flex gap-4">
+                  <div class="flex flex-1 flex-col gap-2"><h4>Brand</h4><label class="flex items-center justify-between text-xs">Atlas <input class="app-checkbox" type="checkbox" /></label><label class="flex items-center justify-between text-xs">Nova <input class="app-checkbox" type="checkbox" checked /></label></div>
+                  <div class="flex flex-1 flex-col gap-2"><h4>Types</h4><label class="flex items-center justify-between text-xs">Books <input class="app-checkbox" type="checkbox" /></label><label class="flex items-center justify-between text-xs">Shoes <input class="app-checkbox" type="checkbox" /></label></div>
+                </div>
+                <div class="flex items-center justify-end gap-2"><span class="callout">6</span><button class="btn btn-filled" type="button">Apply Filter</button></div>
+              </div>
+            </figure>
+            <div class="demo-example md:col-span-1 lg:col-span-2">
+              <span class="demo-label demo-good">What changes, and why</span>
+              <ol class="compare-list">
+                <li><span class="callout">1</span><span><b>The search has no button: only Enter sends it.</b> There is nothing to press on a phone without a keyboard "Go" key. Now the shared input and a Search button, like the home page (the icon is on the button, Foundations 15).</span></li>
+                <li><span class="callout">2</span><span><b>The filters hide in a dialog, even on a wide screen.</b> Once it closes, nothing on the page says what is applied. Now a chip per active filter above the products, and a number on the Filters button.</span></li>
+                <li><span class="callout">3</span><span><b>The Sort button says only "Sort".</b> The menu and its list are right (Foundations 23), but the button never says the current order. Now "Sort: Name, A to Z" (section 05).</span></li>
+                <li><span class="callout">4</span><span><b>No title and no count.</b> After a search, the page doesn't say what it shows. Now "Shop" and "128 products", or "9 results for "lamp"".</span></li>
+                <li><span class="callout">5</span><span><b>5, 10, 15, 20, 25 or 50 per page, 10 by default.</b> 10 or 25 cards leave a hole in a 3-column grid. Now 12, 24 or 48 per page (each fills 1, 2, 3 and 4 columns), in the "Per page" menu next to Sort (section 05).</span></li>
+                <li><span class="callout">6</span><span><b>Two lists side by side in a 320px box, "Apply Filter", no way to clear.</b> On a phone each list gets 130px. Now one list under the other, a search for a category or brand, "Clear all" and "Show products", with the count in the dialog's head (section 07).</span></li>
+                <li><span class="callout">+</span><span><b>"No products found." flashes while the first page loads.</b> <code>productList</code> starts as <code>[]</code>, so the empty state shows until the answer. Now a <code>loading</code> signal and grey cards (section 09).</span></li>
+                <li><span class="callout">+</span><span><b>The filters live only in <code>ShopService.shopParams</code>.</b> Reload resets them, Back leaves the shop, a link can't carry them. Now they are query params (section 08).</span></li>
+                <li><span class="callout">+</span><span><b>"fileters", "Clear Filters", "Apply Filter".</b> A typo and Title Case. Now sentence case everywhere (Foundations 12).</span></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">04 · Layout</h2>
+          <p class="demo-lead">
+            One column at every width: the filters are in the dialog, so the products get the whole width. They use the home
+            page's card (<code>product-item.css</code>) in as many 200px columns as fit (<code>auto-fill</code>,
+            <code>minmax</code>), 4 at most: 1 on a phone, 2 at <code>sm</code>, 3 at <code>md</code>, 4 from <code>lg</code>. With
+            4 at most, 12, 24 and 48 per page always fill the last row. A card stays between 200px and about 300px wide.
+          </p>
+          <div class="demo-grid">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Space</th><th>Class</th><th>Size</th></tr></thead>
+                <tbody>
+                  <tr><td>Between title, tools, body</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Chips row to products</td><td><code>gap-2</code> in <code>.shop-results</code></td><td>8px (a chip: 14px)</td></tr>
+                  <tr><td>Products to the pages' line</td><td><code>gap-2</code> + <code>mt-4</code></td><td>24px</td></tr>
+                  <tr><td>Between cards</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Card, smallest</td><td><code>minmax(min(12.5rem, 100%), 1fr)</code></td><td>200px</td></tr>
+                  <tr><td>Between filter groups</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Filter row</td><td><code>min-h-12</code></td><td>48px</td></tr>
+                  <tr><td>Columns, most</td><td><code>max(12.5rem, (100% - 4.5rem) / 4)</code></td><td>4</td></tr>
+                  <tr><td>Filter dialog</td><td><code>max-w-md</code>, <code>h-[min(40rem,calc(100dvh-2rem))]</code></td><td>448px wide; 640px high, or window − 32px</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Window</th><th>Tools</th><th>Columns</th></tr></thead>
+                <tbody>
+                  <tr><td>280</td><td>search field, Search button under it, then 2 halves</td><td>1</td></tr>
+                  <tr><td>320, 390</td><td>search, then 2 halves</td><td>1</td></tr>
+                  <tr><td><code>sm</code> 640</td><td>search, then 3 thirds</td><td>2</td></tr>
+                  <tr><td><code>md</code> 768</td><td>one row</td><td>3</td></tr>
+                  <tr><td><code>lg</code> 1024</td><td>one row</td><td>4</td></tr>
+                  <tr><td><code>xl</code> 1280</td><td>one row</td><td>4 (the page stops at 1280px)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>shop.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="shop.css">/* Title and count, the tools, then the results. One column at every width: the filters are in a dialog */
+.shop-page {
+  @apply flex flex-col gap-6;
+}
+
+.shop-head {
+  @apply flex flex-col gap-1;
+}
+
+.shop-title {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+/* "128 products". aria-live: a screen reader hears the new count after a filter */
+.shop-count {
+  @apply text-sm text-muted;
+}
+
+/* Under md: two lines, both full width: the search, then the tools.
+   From md: one row, the search on the start side (448px at most), the tools on the end side */
+.shop-toolbar {
+  @apply grid gap-4 md:grid-cols-[1fr_auto] md:items-center;
+}
+
+/* Alone on their line, the tools fill it in equal parts: Filters and Sort in two
+   halves on phones, three thirds with Per page from sm. From md: their own width */
+.shop-tools {
+  @apply grid grid-cols-2 gap-4 sm:grid-cols-3 md:flex md:items-center;
+}
+
+/* The chips, the products, then the pages. The chips belong to the products, so they sit
+   close (gap-2, 8px) and far from the tools (the page's gap-6, 24px).
+   Space inside a group is smaller than space between groups (Foundations 13) */
+.shop-results {
+  @apply flex min-w-0 flex-col gap-2;
+}
+
+/* As many 200px columns as fit, then they share the rest (auto-fill, minmax), 4 at most.
+   max(12.5rem, (100% - 4.5rem) / 4): a column is never thinner than a quarter of the row
+   (minus the 3 gaps of 24px), so a 5th never fits. 4 at most: 12, 24 and 48 fill the last row.
+   auto-fill keeps the empty columns, so a card is never wider than about 300px, even with 1 or 2
+   results. min(100%, …): a box under 200px gets one full-width column, no sideways scroll.
+   1 on phones, 2 at sm, 3 at md, 4 from lg */
+.shop-grid {
+  --product-columns: repeat(auto-fill, minmax(min(100%, max(12.5rem, (100% - 4.5rem) / 4)), 1fr));
+  @apply grid grid-cols-(--product-columns) gap-6;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="search">
+          <h2 class="demo-title">05 · Search, sort and page size</h2>
+          <p class="demo-lead">
+            The search sends on Enter and on the button; it goes back to page 1. Sort is a menu: the button says the current order,
+            and the panel is the selection list (<a class="underline" href="index.html#selection-list">Foundations 23</a>), with 48px rows. A choice sorts at once.
+            "Per page" comes right after Sort: both say how the list is shown, and you choose them before you scroll. Sort is
+            used more, so it comes first.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Search</span>
+              <form class="shop-search" role="search">
+                <input class="app-input" type="search" placeholder="Search products" aria-label="Search products" data-ar-placeholder="ابحث عن منتجات" />
+                <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><span data-ar="بحث">Search</span></button>
+              </form>
+              <figcaption class="demo-caption">The home page's search lands here: /shop?search=lamp</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Sort</span>
+              <div><button class="btn sort-btn" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-swap-vert" /></svg><span><span data-ar="الترتيب">Sort</span><span class="sort-value" data-ar=": الاسم، من أ إلى ي">: Name, A to Z</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button></div>
+              <figcaption class="demo-caption">Same three values as today: name, priceAsc, priceDesc. Under lg the button shows only "Sort"; a screen reader still reads the value. The panel is the selection list (Foundations 23).</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Per page, right of Sort</span>
+              <div><button class="btn page-size" type="button" aria-expanded="false"><span data-ar="لكل صفحة: 12">Per page: 12</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button></div>
+              <figcaption class="demo-caption">12, 24, 48: each fills 1, 2, 3 and 4 columns. Hidden under sm (640px). The panel is the selection list (Foundations 23).</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Filters button</span>
+              <div><button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-filter-list" /></svg><span data-ar="الفلاتر">Filters</span><span class="btn-count">2</span></button></div>
+              <figcaption class="demo-caption">The number counts categories + brands. No number when none.</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>Sort and Per page are the shared menu with the selection list, like the language menu in the header. No native <code>&lt;select&gt;</code>: the list has the same rows on every page.</li>
+            <li>"Per page" is always in the toolbar, even with few products: a toolbar that loses a control when the results change jumps under your finger.</li>
+            <li>On a phone the row is Filters and Sort in two halves; a third control doesn't fit, so "Per page" is hidden under <code>sm</code>.</li>
+            <li>One row from <code>md</code>: the search on the start side (448px at most), the tools on the end side. Under <code>md</code> the search and the tools each have their own line, and each fills it: a capped search with empty space after it looks cut off.</li>
+            <li>Under 18rem (288px, <code>max-2xs:</code>) the Search button goes on its own line under the field, full width: next to the button the field can't show "Search products".</li>
+            <li>Today's labels "Alphabetical", "Price: Low-High" become "Name: A to Z", "Price: low to high": what is sorted, then which way.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>shop-search.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="shop-search.css">/* The shared input and a Search button, like the home page.
+   Alone on its line (under md): full width. In the row with the tools: 448px at most.
+   The text area next to the button is the page width minus 179px; "Search products" needs
+   102px, so it stops fitting under about 281px. Under 18rem (288px, a small margin) the button
+   goes under the field, full width (flex-col stretches both). A breakpoint, not flex-wrap:
+   with wrap the button would grow on the shared line too. */
+.shop-search {
+  @apply flex w-full gap-2 max-2xs:flex-col md:max-w-md;
+
+  /* flex-1 has basis 0: in the column it would squash the field's height, so flex-none there */
+  .app-input {
+    @apply min-w-0 flex-1 max-2xs:flex-none;
+  }
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>sort.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="sort.css">/* Sort and Per page are the shared menu: a button, then the selection list
+   (Foundations 23). Under lg the search shares the row with Filters, Sort and
+   Per page, so Sort shows only its name; a screen reader still reads the value.
+   Phones: Per page hides */
+.sort-value {
+  @apply max-lg:sr-only;
+}
+
+.page-size {
+  @apply max-sm:hidden;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="filters">
+          <h2 class="demo-title">06 · Filters</h2>
+          <p class="demo-lead">
+            Two groups, each a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>, so a screen reader says "Brand,
+            Nova, checkbox". They live in the filter dialog (section 07). Inside a group the boxes are
+            "or" (Nova or Atlas); between groups "and" (Electronics and Nova), like the API today.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">A group</span>
+              <fieldset class="filter-group">
+                <legend data-ar="العلامة">Brand</legend>
+                <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span>Atlas</span></label>
+                <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span>Medina</span></label>
+                <label class="filter-option"><input class="app-checkbox" type="checkbox" checked /><span>Nova</span></label>
+              </fieldset>
+              <figcaption class="demo-caption">Every value is listed, A to Z. A long list scrolls in the dialog's body; the search finds a name fast.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Active filters</span>
+              <div class="active-filters">
+                <button class="filter-chip" type="button" aria-label="Remove filter: Electronics"><span data-ar="إلكترونيات">Electronics</span><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+                <button class="filter-chip" type="button" aria-label="Remove filter: Nova"><span>Nova</span><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+                <button class="btn btn-text" type="button" data-ar="مسح الكل">Clear all</button>
+              </div>
+              <figcaption class="demo-caption">The search is a chip too: “lamp” ×. No chips: the row is gone (:empty). The row is the first thing in the results, 8px above the products: the chips say what the products are, so they sit with them, not with the tools (24px).</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label demo-bad">Not this</span>
+              <div class="flex gap-2"><span class="chip">Electronics</span><span class="chip">Nova</span></div>
+              <figcaption class="demo-caption">The home page's .chip is a link to search. A filter chip is tinted, has an ×, and its name says "Remove filter".</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>No counts next to each name ("Nova (12)"): the API doesn't return them. Add them later with <code>/products/facets</code> if wanted.</li>
+            <li>No price filter yet: <code>ProductSpecParams</code> has no min / max. When it does, it is a third group with two number fields.</li>
+            <li>The brand list is sorted A to Z; the category list keeps the API's order, the same as the home page tiles.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>filter-groups.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="filter-groups.css">/* One &lt;fieldset&gt; per group, inside the filter dialog */
+.filter-groups {
+  @apply flex flex-col gap-6;
+}
+
+.filter-group {
+  @apply flex flex-col gap-1;
+
+  legend {
+    @apply mb-2 text-sm font-bold;
+  }
+}
+
+/* The selection list's row (Foundations 23): the box first, 48px, text-base */
+.filter-option {
+  @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3 text-base hover:bg-on-surface/8;
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>active-filters.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="active-filters.css">/* What is applied, the first thing in .shop-results, right above the products.
+   Each chip removes one filter. Clear all is the shared text button (44px), so the row
+   is 44px high: a chip is 6px + 8px = 14px above the cards, and 30px under the tools */
+.active-filters {
+  @apply flex flex-wrap items-center gap-2;
+
+  &amp;:empty {
+    @apply hidden;
+  }
+}
+
+.filter-chip {
+  --icon-size: 1rem;
+  @apply inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-primary/10 ps-3 pe-2 text-xs font-medium text-primary
+  hover:bg-primary/20;
+}
+
+/* The number of filters on the Filters button. No number when none */
+.btn-count {
+  @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-on-primary;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="filter-dialog">
+          <h2 class="demo-title">07 · Filter dialog</h2>
+          <p class="demo-lead">
+            At every width the Filters button opens today's <code>FilterDialog</code> (through <code>DialogHostService</code>).
+            On top, a search finds a category or a brand. The ticks wait for the button, as today: the products behind don't
+            reload on every tap. Under the title, the dialog says how many products you will get.
+          </p>
+          <div class="demo-grid">
+            <div class="demo-example" data-ui>
+              <span class="demo-label">390px, the dialog open. On a wide screen: the same box, 448px, in the middle</span>
+              <div class="phone-dialog-frame">
+                <div class="filter-dialog" role="dialog" aria-modal="true" aria-label="Filters">
+                  <div class="filter-dialog-head">
+                    <div class="filter-dialog-heading">
+                      <h2 class="filter-dialog-title" data-ar="الفلاتر">Filters</h2>
+                      <p class="filter-dialog-count" aria-live="polite" data-ar="5 منتجات">5 products</p>
+                    </div>
+                    <button class="icon-btn" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+                  </div>
+                  <div class="filter-dialog-search">
+                    <input class="app-input" type="search" placeholder="Find a category or brand" aria-label="Find a category or brand" data-ar-placeholder="ابحث عن فئة أو علامة" dir="auto" />
+                  </div>
+                  <div class="filter-dialog-body">
+                    <div class="filter-groups">
+                      <fieldset class="filter-group">
+                        <legend data-ar="الفئة">Category</legend>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" checked /><span data-ar="إلكترونيات">Electronics</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span data-ar="أزياء">Fashion</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span data-ar="أحذية">Shoes</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span data-ar="المنزل والمطبخ">Home &amp; kitchen</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span data-ar="رياضة">Sports</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span data-ar="كتب">Books</span></label>
+                      </fieldset>
+                      <fieldset class="filter-group">
+                        <legend data-ar="العلامة">Brand</legend>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span>Atlas</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span>Medina</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" checked /><span>Nova</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span>Orbit</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span>Sahara</span></label>
+                        <label class="filter-option"><input class="app-checkbox" type="checkbox" /><span>Zellige</span></label>
+                      </fieldset>
+                    </div>
+                  </div>
+                  <div class="filter-dialog-actions">
+                    <button class="btn" type="button" data-ar="مسح الكل">Clear all</button>
+                    <button class="btn btn-filled" type="button" data-ar="عرض المنتجات">Show products</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-example lg:col-span-2">
+              <span class="demo-label">How it works</span>
+              <ul class="notes">
+                <li><b>The search</b> hides the rows that don't match, in both groups, and a group with no match hides; with no match at all: "No category or brand matches “x”". It searches only the lists, never the products. It is empty each time the dialog opens.</li>
+                <li><b>Every value is shown</b>, no "Show all": a general marketplace gets a new brand with each seller, so the list only grows, and the search is the fast way to it. Baymard: give long filter lists a search (from about 15–20 values).</li>
+                <li><b>The count is text in the head</b>, under "Filters": <code>shop.count</code> ("5 products"), muted like the shop's count. A count inside the button made its label jump and looked disabled while it loaded.</li>
+                <li><b>Where the count comes from</b>: when the dialog opens, the shop's count (no request). After each tick, one <code>GET /products?pageSize=1&amp;…</code> (debounced 100ms), reading <code>count</code>. While it loads, the old number stays, never dimmed. If it fails, or the shop has no count yet: "—".</li>
+                <li><b>The button always says "Show products"</b>, never dimmed, never disabled: it can apply at any time.</li>
+                <li><b>Clear all</b> unticks everything in the dialog; nothing changes on the page until Show.</li>
+                <li><b>Close (×), Esc, or a tap outside</b> drop the changes, like today's copies <code>selectedBrands</code> / <code>selectedTypes</code>.</li>
+                <li><b>One list under the other</b>, never side by side: brand names need the width.</li>
+                <li><b>The same height while you search</b>: 640px, or the window minus 32px. Rows hide, the box doesn't move.</li>
+                <li><b>Clear all is outlined, "Show products" filled</b>: one main action. Under 20rem (320px, <code>max-xs:</code>) each gets its own line, full width, "Show products" on top.</li>
+                <li><b>One scroll only: the body.</b> The head, the search and the buttons stay. The box around it (the shared dialog's panel) never scrolls and has no max height of its own: <code>.filter-dialog</code> sets the height.</li>
+                <li>The dialog is the shared dialog of the profile page (<code>dialog.css</code>), with a fixed head and fixed buttons, so the buttons are always in reach of the thumb.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>filter-dialog.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="filter-dialog.css">/* Every width: 448px at most. A fixed height, 640px or the window minus 16px above and
+   below: the search hides rows, and a box sized by its content would shrink and jump on
+   each letter. The head, the search and the buttons stay; only the groups scroll */
+.filter-dialog {
+  @apply flex h-[min(40rem,calc(100dvh-2rem))] w-full max-w-md flex-col overflow-hidden rounded-xl border
+  border-outline-variant bg-surface-container shadow-xl;
+}
+
+.filter-dialog-head {
+  @apply flex items-center justify-between border-b border-outline-variant py-2 ps-6 pe-3;
+}
+
+/* The title, and the count under it */
+.filter-dialog-heading {
+  @apply flex min-w-0 flex-col;
+}
+
+.filter-dialog-title {
+  @apply text-lg font-bold;
+}
+
+/* Plain text, the shop's muted count. The old number stays while a new one loads */
+.filter-dialog-count {
+  @apply text-sm text-muted tabular-nums;
+}
+
+/* The search for the lists, under the head. The shared input, full width */
+.filter-dialog-search {
+  @apply border-b border-outline-variant px-4 py-3;
+
+  .app-input {
+    @apply w-full;
+  }
+}
+
+.filter-dialog-body {
+  @apply min-h-0 flex-1 overflow-y-auto px-4 py-4;
+}
+
+/* The search found nothing: say it in the body, where the rows were */
+.filter-no-match {
+  @apply px-3 py-6 text-center text-sm text-muted;
+}
+
+/* Clear all (outlined) on the start side, the main action at the end, filling the rest.
+   Under 20rem (320px) the two don't fit side by side: each gets its own line, full width,
+   the main action on top (flex-col-reverse: the HTML order stays Clear all, then Show) */
+.filter-dialog-actions {
+  @apply flex items-center justify-between gap-3 border-t border-outline-variant px-6 py-4
+  max-xs:flex-col-reverse max-xs:items-stretch max-xs:px-4;
+
+  /* flex-1 has basis 0: in the column it would squash the button's height, so flex-none there */
+  .btn-filled {
+    @apply flex-1 max-xs:flex-none;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="pages">
+          <h2 class="demo-title">08 · Pages and the URL</h2>
+          <p class="demo-lead">
+            The paginator (the paginator) alone under the products: the range at the start, then the first page, the
+            last, and the ones around where you are. The page size is at the top, next to Sort (section 05). A new page scrolls to the top of the products, not the top of the window.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Page 6 of 11</span>
+                <div class="pager">
+                  <p class="pager-range" data-ar="61 – 72 من 128">61 – 72 of 128</p>
+                  <nav class="pager-pages" aria-label="Pages">
+                    <button class="icon-btn" type="button" aria-label="Previous page"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-left" /></svg></button>
+                    <button class="pager-page" type="button" aria-label="Page 1 of 11">1</button>
+                    <span class="pager-gap" aria-hidden="true">…</span>
+                    <button class="pager-page" type="button" aria-label="Page 5 of 11">5</button>
+                    <button class="pager-page" type="button" aria-label="Page 6 of 11" aria-current="page">6</button>
+                    <button class="pager-page" type="button" aria-label="Page 7 of 11">7</button>
+                    <span class="pager-gap" aria-hidden="true">…</span>
+                    <button class="pager-page" type="button" aria-label="Page 11 of 11">11</button>
+                    <span class="pager-compact" data-ar="الصفحة 6 من 11">Page 6 of 11</span>
+                    <button class="icon-btn" type="button" aria-label="Next page"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
+                  </nav>
+                </div>
+              <figcaption class="demo-caption">On page 1, Previous is disabled. One page (12 products or fewer at 12 per page): no paginator.</figcaption>
+            </figure>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>In ShopParams</th><th>In the URL</th><th>Default (left out of the URL)</th></tr></thead>
+              <tbody>
+                <tr><td><code>search</code></td><td><code>?search=lamp</code></td><td>empty</td></tr>
+                <tr><td><code>types</code></td><td><code>?types=Electronics,Books</code></td><td>none</td></tr>
+                <tr><td><code>brands</code></td><td><code>?brands=Nova</code></td><td>none</td></tr>
+                <tr><td><code>sort</code></td><td><code>?sort=priceAsc</code></td><td><code>name</code></td></tr>
+                <tr><td><code>pageIndex</code></td><td><code>?page=2</code> (from 1, like the API)</td><td>1</td></tr>
+                <tr><td><code>pageSize</code></td><td><code>?pageSize=24</code> (12, 24 or 48)</td><td>12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li><code>Shop</code> reads the query params (<code>ActivatedRoute.queryParamMap</code>) and loads; every change is a <code>router.navigate([], { queryParams, queryParamsHandling: 'merge' })</code>. The URL is the one place the state lives.</li>
+            <li>A new page size keeps the first product you were looking at on screen: page 3 at 12 (products 25–36) becomes page 2 at 24 (25–48). The shop does this maths, not the components.</li>
+            <li>A new search, filter or sort removes <code>page</code> (back to 1). The home page's category tiles link to <code>/shop?types=Electronics</code>.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>pager.css · paginator.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="pager.css">/* .pager is the paginator's outer box. The line above it comes from the shop (.shop-pages) */
+/* mt-4: 8px (gap-2 of .shop-results) + 16px = 24px above the line, like every other part */
+.pager {
+  @apply mt-4 flex flex-col items-center gap-3 border-t border-outline-variant pt-6 sm:flex-row sm:justify-between;
+}
+
+.pager-range {
+  @apply text-sm text-muted tabular-nums;
+}
+
+.pager-pages {
+  @apply flex items-center gap-1;
+
+  .icon-btn:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+}
+
+/* Phones: no numbers, "Page 2 of 11" between the arrows */
+.pager-page {
+  @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-sm font-medium tabular-nums hover:bg-on-surface/8 max-sm:hidden;
+
+  &amp;[aria-current="page"] {
+    @apply bg-primary text-on-primary hover:bg-primary;
+  }
+}
+
+.pager-gap {
+  @apply inline-flex w-6 justify-center text-muted max-sm:hidden;
+}
+
+.pager-compact {
+  @apply px-3 text-sm tabular-nums sm:hidden;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="states">
+          <h2 class="demo-title">09 · No results, loading, error</h2>
+          <p class="demo-lead">
+            Three states replace the grid; the title, tools and filters stay, so you can fix what went wrong without leaving.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">No results</span>
+              <div class="empty-state">
+                <svg class="icon" aria-hidden="true"><use href="#i-search-off" /></svg>
+                <h2 class="empty-title" data-ar="لا توجد منتجات تطابق «lamp»">No products match “lamp”</h2>
+                <p class="empty-lead" data-ar="تحقق من الإملاء، أو أزل فلترًا.">Check the spelling, or remove a filter.</p>
+                <button class="btn btn-filled" type="button" data-ar="مسح البحث والفلاتر">Clear search and filters</button>
+              </div>
+              <figcaption class="demo-caption">Without a search: "No products in these filters"</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Loading</span>
+              <ul class="grid grid-cols-2 gap-3" aria-busy="true" aria-label="Loading the products">
+                <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+              </ul>
+              <figcaption class="demo-caption">12 grey cards on the first load. A filter change after that keeps the old cards at 60% opacity: no jump.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Error</span>
+              <div class="error-inline">
+                <svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg>
+                <p class="error-inline-title" data-ar="تعذر تحميل المنتجات">We couldn't load the products</p>
+                <p class="error-inline-lead" data-ar="تحقق من اتصالك ثم أعد المحاولة.">Check your connection, then try again.</p>
+                <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span data-ar="أعد المحاولة">Try again</span></button>
+              </div>
+              <figcaption class="demo-caption">Error pages, section "inline error". Today the error only goes to console.log</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>empty-state.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="empty-state.css">/* No results: say why, show what is applied, give a way out */
+.empty-state {
+  --icon-size: 3rem;
+  @apply flex flex-col items-center gap-4 rounded-lg border border-dashed border-outline-variant px-4 py-16 text-center;
+
+  &gt; .icon {
+    @apply text-muted;
+  }
+}
+
+.empty-title {
+  @apply text-xl font-bold text-balance;
+}
+
+.empty-lead {
+  @apply max-w-prose text-sm text-muted;
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>skeleton.css · styles.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="skeleton.css">/* Same as the product page: grey blocks the size of a card, so nothing jumps */
+.skeleton {
+  @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
+}
+
+.skeleton-card {
+  @apply flex flex-col gap-3 rounded-lg border border-outline-variant p-3;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">10 · Phone</h2>
+          <p class="demo-lead">The same page, 390px wide, with the same classes. Scroll inside the phone.</p>
+          <div class="phone-row">
+            <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640 · md 768 · lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Search</td><td>its own line, full width</td><td>md: one line with the tools, 448px max</td></tr>
+                  <tr><td>Filters, Sort, Per page</td><td>Filters and Sort in two equal halves; the sort value is read, not shown; no Per page</td><td>sm: three thirds with Per page; md: their own width, end side; lg: the sort value shown</td></tr>
+                  <tr><td>Filters</td><td>a button that opens the dialog</td><td>the same at every width; the dialog is 448px in the middle</td></tr>
+                  <tr><td>Products</td><td>1 column, 24px apart, so the name and "Add to cart" fit on one line</td><td>sm: 2; md: 3; lg and xl: 4</td></tr>
+                  <tr><td>Pages</td><td>centred: the range, then ‹ Page 2 of 11 ›</td><td>sm: one row, numbered pages at the end</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">11 · Arabic</h2>
+          <p class="demo-lead">Press العربية at the top.</p>
+          <ol class="rules">
+            <li><b>The dialog turns around</b>, on its own: Close on the left, Clear all on the right, the boxes on the right of their names (flex, start and end).</li>
+            <li><b>The select's arrow moves to the left</b>: <code>end-2</code> and <code>pe-10</code>, never <code>right-2</code> / <code>pr-10</code>.</li>
+            <li><b>‹ and › flip</b> (<code>flip-rtl</code>): "next" points left. The page numbers keep Western digits, like prices.</li>
+            <li><b>Brands stay as the seller wrote them</b> ("Nova"); categories are translated with the i18n keys of the home page's tiles.</li>
+            <li><b>The search is <code>dir="auto"</code></b>, so "lamp" typed on an Arabic page stays left to right.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">12 · Changes to today's files</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Today</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>features/shop/shop.html</code></td><td>search field, Filters, Sort and Per page menus, the paginator</td><td>title and count, the input + Search button, the number on Filters, chips, the three states</td></tr>
+                <tr><td><code>features/shop/shop.ts</code></td><td>state in <code>shopService.shopParams</code></td><td>read and write the query params; a <code>loading</code> signal; Sort shows the current order; page sizes 12, 24, 48</td></tr>
+                <tr><td><code>features/shop/shop.css</code></td><td><code>.filter</code>, <code>.no-products</code></td><td>replace with <code>shop.css</code>, <code>shop-search.css</code>, <code>active-filters.css</code>, <code>empty-state.css</code></td></tr>
+                <tr><td><code>filter-dialog/</code></td><td>the selection list side by side, "Apply Filter"</td><td>the head with ×, a search for the lists, the count, the filter groups, Clear all, "Show products"</td></tr>
+                <tr><td><code>core/services/shop.service.ts</code></td><td>errors go to <code>console.log</code></td><td><code>loading</code> and <code>error</code> signals; <code>getProducts</code> takes the params from the URL</td></tr>
+                <tr><td><code>shared/models/shopParms.ts</code></td><td><code>pageSize = 10</code>, options 5 to 50; file name misspelled</td><td><code>pageSize = 12</code> (options 12, 24, 48); rename to <code>shopParams.ts</code></td></tr>
+                <tr><td><code>styles.css</code></td><td>no skeleton; no breakpoint under <code>sm</code></td><td><code>.skeleton</code> (same as the product page); in <code>@theme</code>: <code>--breakpoint-2xs: 18rem</code> and <code>--breakpoint-xs: 20rem</code>, for <code>max-2xs:</code> and <code>max-xs:</code> (rem, never <code>max-[288px]:</code>)</td></tr>
+                <tr><td><code>public/i18n/*.json</code></td><td>"Types", "fileters", Title Case</td><td>the keys below</td></tr>
+                <tr><td><code>public/icons</code></td><td></td><td>add <code>search_off</code>, <code>chevron_left</code>, <code>chevron_right</code>, <code>arrow_drop_down</code> if missing; <code>swap_vert</code> is no longer used here</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>shop.title</code></td><td>Shop</td><td>Boutique</td><td>المتجر</td></tr>
+                <tr><td><code>shop.count</code></td><td>{{n}} products</td><td>{{n}} produits</td><td>{{n}} منتج</td></tr>
+                <tr><td><code>shop.resultsFor</code></td><td>{{n}} results for “{{q}}”</td><td>{{n}} résultats pour « {{q}} »</td><td>{{n}} نتيجة لـ «{{q}}»</td></tr>
+                <tr><td><code>shop.searchPlaceholder</code></td><td>Search products</td><td>Rechercher des produits</td><td>ابحث عن منتجات</td></tr>
+                <tr><td><code>shop.search</code></td><td>Search</td><td>Rechercher</td><td>بحث</td></tr>
+                <tr><td><code>shop.filters</code></td><td>Filters</td><td>Filtres</td><td>الفلاتر</td></tr>
+                <tr><td><code>shop.sortBy</code></td><td>Sort by</td><td>Trier par</td><td>ترتيب حسب</td></tr>
+                <tr><td><code>shop.sortOptions.alphabetical</code></td><td>Name: A to Z</td><td>Nom : A à Z</td><td>الاسم: من أ إلى ي</td></tr>
+                <tr><td><code>shop.sortOptions.priceAsc</code></td><td>Price: low to high</td><td>Prix : croissant</td><td>السعر: من الأقل إلى الأعلى</td></tr>
+                <tr><td><code>shop.sortOptions.priceDesc</code></td><td>Price: high to low</td><td>Prix : décroissant</td><td>السعر: من الأعلى إلى الأقل</td></tr>
+                <tr><td><code>shop.category</code> (was <code>shop.types</code>)</td><td>Category</td><td>Catégorie</td><td>الفئة</td></tr>
+                <tr><td><code>shop.brand</code></td><td>Brand</td><td>Marque</td><td>العلامة</td></tr>
+                <tr><td><code>shop.findFilter</code></td><td>Find a category or brand</td><td>Chercher une catégorie ou une marque</td><td>ابحث عن فئة أو علامة</td></tr>
+                <tr><td><code>shop.noFilterMatch</code></td><td>No category or brand matches “{{q}}”</td><td>Aucune catégorie ni marque ne correspond à « {{q}} »</td><td>لا توجد فئة أو علامة تطابق «{{q}}»</td></tr>
+                <tr><td><code>shop.removeFilter</code></td><td>Remove filter: {{name}}</td><td>Retirer le filtre : {{name}}</td><td>إزالة الفلتر: {{name}}</td></tr>
+                <tr><td><code>shop.clearAll</code></td><td>Clear all</td><td>Tout effacer</td><td>مسح الكل</td></tr>
+                <tr><td><code>shop.showResultsLoading</code> (the filter dialog's button)</td><td>Show products</td><td>Afficher les produits</td><td>عرض المنتجات</td></tr>
+                <tr><td><code>shop.noProducts</code></td><td>No products match “{{q}}”</td><td>Aucun produit ne correspond à « {{q}} »</td><td>لا توجد منتجات تطابق «{{q}}»</td></tr>
+                <tr><td><code>shop.noProductsInFilters</code></td><td>No products in these filters</td><td>Aucun produit avec ces filtres</td><td>لا توجد منتجات بهذه الفلاتر</td></tr>
+                <tr><td><code>shop.noProductsDesc</code></td><td>Check the spelling, or remove a filter.</td><td>Vérifiez l'orthographe ou retirez un filtre.</td><td>تحقق من الإملاء، أو أزل فلترًا.</td></tr>
+                <tr><td><code>shop.resetFilters</code></td><td>Clear search and filters</td><td>Effacer la recherche et les filtres</td><td>مسح البحث والفلاتر</td></tr>
+                <tr><td><code>shop.loadError</code></td><td>We couldn't load the products</td><td>Impossible de charger les produits</td><td>تعذر تحميل المنتجات</td></tr>
+                <tr><td><code>paginator.range</code> (today)</td><td>{{start}} – {{end}} of {{length}}</td><td>{{start}} – {{end}} sur {{length}}</td><td>{{start}} – {{end}} من {{length}}</td></tr>
+                <tr><td><code>paginator.page</code></td><td>Page {{n}} of {{total}}</td><td>Page {{n}} sur {{total}}</td><td>الصفحة {{n}} من {{total}}</td></tr>
+                <tr><td><code>paginator.pages</code></td><td>Pages</td><td>Pages</td><td>الصفحات</td></tr>
+                <tr><td><code>paginator.itemsPerPage</code> (new text)</td><td>Per page</td><td>Par page</td><td>لكل صفحة</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">paginator.firstPage and lastPage go: there is no first / last button.</p>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">13 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td>Page</td><td><code>shop.css</code>, <code>shop-search.css</code>, <code>empty-state.css</code></td></tr>
+                <tr><td>Filter groups</td><td><code>filter-groups.css</code></td></tr>
+                <tr><td>Active filters</td><td><code>active-filters.css</code></td></tr>
+                <tr><td>Filter dialog</td><td><code>filter-dialog.css</code></td></tr>
+                <tr><td>Pages</td><td><code>paginator.css</code> (11-PAGINATOR.md)</td></tr>
+                <tr><td>Page size</td><td>the shared menu</td></tr>
+                <tr><td>Product</td><td><code>product-item.css</code></td></tr>
+                <tr><td>Checkbox</td><td><code>styles.css</code></td></tr>
+                <tr><td>Sort</td><td>the shared menu, <code>sort.css</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown,
+      // ?tab=<name> on another tab.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone: a copy of the page, in a 390px frame.
+      const phoneScreen = document.getElementById("phone-screen");
+      if (phoneScreen) {
+        const phone = mock.cloneNode(true);
+        phone.removeAttribute("id");
+        phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        phone.querySelectorAll("[for], [aria-describedby], [aria-labelledby]").forEach((el) => {
+          el.removeAttribute("for");
+          el.removeAttribute("aria-describedby");
+          el.removeAttribute("aria-labelledby");
+        });
+        phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+        phone.querySelectorAll("[name]").forEach((el) => el.setAttribute("name", `${el.getAttribute("name")}-phone`));
+        phoneScreen.append(phone);
+      }
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        document.querySelectorAll("[data-ar-placeholder]").forEach((el) => {
+          el.dataset.enPlaceholder ??= el.placeholder;
+          el.placeholder = arabic ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // Tabs: one panel at a time. A tablist and its panels share one [data-tabs] root, so the page and
+      // the phone copy each switch on their own. A tab's data-url goes in the browser bar.
+      // A panel can belong to several tabs: data-panel="a b".
+      function selectTab(tab) {
+        const tabsRoot = tab.closest("[data-tabs]");
+        tabsRoot.querySelectorAll(":scope [role='tab']").forEach((other) => {
+          if (other.closest("[data-tabs]") !== tabsRoot) return;
+          const on = other.dataset.tab === tab.dataset.tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+        });
+        tabsRoot.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+          if (panel.closest("[data-tabs]") !== tabsRoot) return;
+          panel.hidden = !panel.dataset.panel.split(" ").includes(tab.dataset.tab);
+        });
+        if (tab.dataset.url) {
+          tabsRoot.querySelectorAll(".browser-bar span").forEach((bar) => (bar.textContent = `souqcraft.local/${tab.dataset.url}`));
+        }
+        window.onTabSelect?.(tab, tabsRoot);
+      }
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top. [data-go="x"] opens tab x.
+      document.addEventListener("click", (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (tab) selectTab(tab);
+
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+        if (target.matches("[data-go]")) {
+          const go = target.closest("[data-tabs]")?.querySelector(`[role='tab'][data-tab="${target.dataset.go}"]`);
+          if (go) selectTab(go);
+        }
+        window.onDesignClick?.(target, event);
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Arrow keys move between tabs. In Arabic the right arrow goes back.
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest?.("[role='tab']");
+        if (!tab || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        const tabs = [...tab.parentElement.querySelectorAll("[role='tab']")];
+        const forward = (event.key === "ArrowRight") !== tab.matches(":dir(rtl)");
+        const next = tabs[(tabs.indexOf(tab) + (forward ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+
+      // Code blocks: the button copies its code
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select the text to copy it";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+      // The header: Shop is the active link (page and phone copy).
+      document.querySelectorAll(".nav-links .nav-link:nth-child(2)").forEach((link) => link.classList.add("active"));
+
+      // The applied filters live on the page (page.applied). The dialog ticks a copy:
+      // "Show products" applies it, Close / Esc drops it. Chips and the Filters number show the applied ones.
+      const arabic = () => mock.dir === "rtl";
+      const pages = () => document.querySelectorAll("[data-ui].main-container");
+      const pageOf = (el) => el.closest(".main-container");
+      const dialogOf = (page) => page.querySelector("[data-filter-dialog]");
+      const boxes = (page) => dialogOf(page).querySelectorAll(".filter-option input");
+      const nameOf = (page, value) => [...boxes(page)].find((box) => box.value === value)?.nextElementSibling.textContent ?? value;
+
+      function renderChips(page) {
+        const box = page.querySelector("[data-chips]");
+        if (!box) return;
+        const applied = page.applied ?? [];
+        const chips = [];
+        const search = page.querySelector("[data-search]");
+        if (search?.dataset.applied) chips.push({ label: `“${search.dataset.applied}”`, key: "search" });
+        applied.forEach((value) => chips.push({ label: nameOf(page, value), key: value }));
+        const remove = arabic() ? "إزالة الفلتر: " : "Remove filter: ";
+        box.innerHTML = chips
+          .map(
+            (chip) =>
+              `<button class="filter-chip" type="button" data-remove="${chip.key}" aria-label="${remove}${chip.label}"><span>${chip.label}</span><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>`,
+          )
+          .join("");
+        if (chips.length) box.insertAdjacentHTML("beforeend", `<button class="btn btn-text" type="button" data-clear>${arabic() ? "مسح الكل" : "Clear all"}</button>`);
+        page.querySelectorAll("[data-filter-count]").forEach((badge) => {
+          badge.hidden = !applied.length;
+          badge.textContent = applied.length;
+        });
+      }
+
+      // Demo numbers for the count in the dialog's head: the app asks GET /products?pageSize=1 for it
+      function renderShowButton(page) {
+        const ticked = [...boxes(page)].filter((box) => box.checked).length;
+        const n = [128, 24, 5][ticked] ?? 3;
+        dialogOf(page).querySelector("[data-dialog-count]").textContent = arabic() ? `${n} منتجات` : `${n} products`;
+      }
+
+
+      // The dialog's search: only the rows that match, in both groups
+      function findInLists(page) {
+        const dialog = dialogOf(page);
+        const field = dialog.querySelector("[data-filter-search]");
+        const q = field.value.trim().toLowerCase();
+        dialog.querySelectorAll(".filter-group").forEach((group) => {
+          let found = 0;
+          group.querySelectorAll(".filter-option").forEach((row) => {
+            const match = row.textContent.toLowerCase().includes(q);
+            row.hidden = Boolean(q) && !match;
+            if (match) found++;
+          });
+          group.hidden = Boolean(q) && !found;
+        });
+        const none = dialog.querySelector("[data-no-match]");
+        none.hidden = !q || dialog.querySelector(".filter-group:not([hidden])") !== null;
+        none.textContent = arabic() ? `لا توجد فئة أو علامة تطابق «${field.value.trim()}»` : `No category or brand matches “${field.value.trim()}”`;
+      }
+
+      function openDialog(page) {
+        const dialog = dialogOf(page);
+        boxes(page).forEach((box) => (box.checked = (page.applied ?? []).includes(box.value)));
+        dialog.querySelector("[data-filter-search]").value = "";
+        findInLists(page);
+        renderShowButton(page);
+        dialog.showModal();
+      }
+
+      function setFilters(page, values, search = "") {
+        page.applied = values;
+        const field = page.querySelector("[data-search]");
+        field.value = search;
+        field.dataset.applied = search;
+        renderChips(page);
+      }
+
+      document.addEventListener("change", (event) => {
+        if (event.target.closest("[data-filter-dialog]")) renderShowButton(pageOf(event.target));
+      });
+      document.addEventListener("input", (event) => {
+        if (event.target.matches("[data-filter-search]")) findInLists(pageOf(event.target));
+      });
+      langButton.addEventListener("click", () => pages().forEach(renderChips));
+
+      window.onTabSelect = (tab, tabsRoot) => {
+        const page = tabsRoot.querySelector(".main-container");
+        if (!page) return;
+        const states = { filtered: [["Electronics", "Nova"]], empty: [["Books"], "blue teapot lamp"] };
+        setFilters(page, ...(states[tab.dataset.tab] ?? [[]]));
+      };
+
+      window.onDesignClick = (target) => {
+        const page = pageOf(target);
+        if (!page) return;
+        if (target.matches(".filters-btn")) openDialog(page);
+        if (target.matches("[data-dialog-close]")) dialogOf(page).close();
+        if (target.matches("[data-dialog-clear]")) {
+          boxes(page).forEach((box) => (box.checked = false));
+          renderShowButton(page);
+        }
+        if (target.matches("[data-dialog-apply]")) {
+          page.applied = [...boxes(page)].filter((box) => box.checked).map((box) => box.value);
+          dialogOf(page).close();
+          renderChips(page);
+        }
+        if (target.matches("[data-remove]")) {
+          const key = target.dataset.remove;
+          if (key === "search") {
+            const field = page.querySelector("[data-search]");
+            field.value = field.dataset.applied = "";
+          } else {
+            page.applied = (page.applied ?? []).filter((value) => value !== key);
+          }
+          renderChips(page);
+        }
+        if (target.matches("[data-clear]")) setFilters(page, []);
+        if (target.matches(".pager-page")) {
+          target.parentElement.querySelectorAll(".pager-page").forEach((link) => link.toggleAttribute("aria-current", link === target));
+          target.setAttribute("aria-current", "page");
+        }
+      };
+      pages().forEach(renderChips);
+
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+      if (params.has("tab")) document.querySelectorAll(`[role='tab'][data-tab='${params.get("tab")}']`).forEach(selectTab);
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft cart and checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="checkout.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the pages</a>
+          <a href="#flow">02 the flow</a>
+          <a href="#cart-section">03 cart and coupon</a>
+          <a href="#stepper-section">04 stepper and layout</a>
+          <a href="#stripe">05 address and card (Stripe)</a>
+          <a href="#delivery-section">06 delivery</a>
+          <a href="#review-section">07 review and pay</a>
+          <a href="#success-section">08 success</a>
+          <a href="#problems">09 when something goes wrong</a>
+          <a href="#phone">10 phone</a>
+          <a href="#arabic">11 Arabic</a>
+          <a href="#changes">12 changes</a>
+          <a href="#components">13 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Cart and checkout</h1>
+          <p class="demo-lead">
+            From the cart to a paid order. The flow is skinet's: a cart with a coupon, a four-step checkout (address,
+            delivery, payment, review) with Stripe's own address and card fields, then a success page that waits for
+            Stripe's confirmation. Modules B (Stripe payments) and D (checkout stepper, coupons) ask for it.
+          </p>
+          <ol class="rules">
+            <li><b>Always know where you are and what it costs.</b> The steps are at the top, the summary with the total is beside every step.</li>
+            <li><b>One filled button per step.</b> Checkout, Next, Next, Next, then "Pay $170.00", with the amount on the button.</li>
+            <li><b>Nothing to wander off to.</b> While paying, the header has only the logo, "Secure checkout" and the way back to the cart.</li>
+            <li><b>Go back without losing anything.</b> A done step has a check; a click on it goes back, and the review has "Change" next to each choice.</li>
+            <li><b>Packages are visible before paying.</b> The cart and the review group the items by seller, because each seller ships their own part.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The pages</h2>
+          <p class="demo-lead">
+            Desktop width. The buttons below go through the flow; the buttons inside the design (Checkout, Next, Back, the done steps, Change, Pay) do too.
+            Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Page">
+              <button type="button" role="tab" aria-selected="true" data-tab="cart" data-url="cart">Cart</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="address" data-url="checkout">1 Address</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="delivery" data-url="checkout">2 Delivery</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="payment" data-url="checkout">3 Payment</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="review" data-url="checkout">4 Review</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="success" data-url="checkout/success">Success</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/cart</span></div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+                <!-- The shop's header on the cart and the success page -->
+                <div role="tabpanel" data-panel="cart success">
+{{HEADER}}
+                </div>
+
+                <!-- The checkout's own header -->
+                <header class="checkout-header" role="tabpanel" data-panel="address delivery payment review" hidden>
+                  <div class="checkout-header-content">
+                    <a class="logo" href="#" aria-label="SouqCraft">
+                      <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                        <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                        <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                        <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                      </svg>
+                    </a>
+                    <span class="secure-label"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-ar="دفع آمن">Secure checkout</span></span>
+                    <a class="btn btn-text ms-auto h-9" href="#" data-go="cart"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg><span data-ar="العودة إلى السلة">Back to cart</span></a>
+                  </div>
+                </header>
+
+                <div class="page-content">
+                  <!-- ================ Cart ================ -->
+                  <div role="tabpanel" data-panel="cart">
+                    <h2 class="checkout-title" data-part="2 Title"><span data-ar="سلة التسوق">Shopping cart</span> <span class="text-base font-normal text-muted" data-ar="(4 منتجات)">(4 items)</span></h2>
+                    <div class="checkout-layout">
+                      <div class="checkout-main" data-part="3 Items by seller">
+                        <section class="cart-group">
+                          <p class="cart-group-head"><svg class="icon" aria-hidden="true" style="--icon-size: 1.25rem"><use href="#i-storefront" /></svg><span><span data-ar="من">From</span> <b>Aicha</b> · <span data-ar="الدار البيضاء">Casablanca</span></span></p>
+                          <ul class="cart-items">
+                            <li class="cart-item">
+                              <span class="cart-photo art-primary"><svg class="art" aria-hidden="true"><use href="#art-shoe" /></svg></span>
+                              <span class="cart-name"><a href="#">Running shoes</a><span>$60.00</span></span>
+                              <span class="cart-line-total">$60.00</span>
+                              <span class="cart-qty">
+                                <span class="qty-stepper" role="group" aria-label="Quantity of Running shoes" data-stepper>
+                                  <button class="icon-btn" type="button" aria-label="One less" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-remove" /></svg></button>
+                                  <input type="number" value="1" min="1" max="4" aria-label="Quantity" />
+                                  <button class="icon-btn" type="button" aria-label="One more" data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg></button>
+                                </span>
+                                <button class="icon-btn" type="button" aria-label="Remove Running shoes"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                              </span>
+                            </li>
+                          </ul>
+                        </section>
+                        <section class="cart-group">
+                          <p class="cart-group-head"><svg class="icon" aria-hidden="true" style="--icon-size: 1.25rem"><use href="#i-storefront" /></svg><span><span data-ar="من">From</span> <b>Karim</b> · <span data-ar="الرباط">Rabat</span></span></p>
+                          <ul class="cart-items">
+                            <li class="cart-item">
+                              <span class="cart-photo art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></span>
+                              <span class="cart-name"><a href="#">Wireless noise-cancelling headphones</a><span>$79.00</span></span>
+                              <span class="cart-line-total">$79.00</span>
+                              <span class="cart-qty">
+                                <span class="qty-stepper" role="group" aria-label="Quantity of Wireless headphones" data-stepper>
+                                  <button class="icon-btn" type="button" aria-label="One less" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-remove" /></svg></button>
+                                  <input type="number" value="1" min="1" max="12" aria-label="Quantity" />
+                                  <button class="icon-btn" type="button" aria-label="One more" data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg></button>
+                                </span>
+                                <button class="icon-btn" type="button" aria-label="Remove Wireless headphones"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                              </span>
+                            </li>
+                            <li class="cart-item">
+                              <span class="cart-photo art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></span>
+                              <span class="cart-name"><a href="#">Programming book</a><span>$18.00</span></span>
+                              <span class="cart-line-total">$36.00</span>
+                              <span class="cart-qty">
+                                <span class="qty-stepper" role="group" aria-label="Quantity of Programming book" data-stepper>
+                                  <button class="icon-btn" type="button" aria-label="One less" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-remove" /></svg></button>
+                                  <input type="number" value="2" min="1" max="5" aria-label="Quantity" />
+                                  <button class="icon-btn" type="button" aria-label="One more" data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg></button>
+                                </span>
+                                <button class="icon-btn" type="button" aria-label="Remove Programming book"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                              </span>
+                            </li>
+                          </ul>
+                        </section>
+                      </div>
+
+                      <aside class="checkout-aside" data-part="4 Summary">
+                        <section class="summary-card">
+                          <h3 class="summary-title" data-ar="الملخص">Summary</h3>
+                          <dl class="summary-lines">
+                            <div><dt data-ar="المنتجات (4)">Items (4)</dt><dd>$175.00</dd></div>
+                            <div class="summary-discount"><dt data-ar="القسيمة SOUQ10">Coupon SOUQ10</dt><dd dir="ltr">−$10.00</dd></div>
+                            <div><dt data-ar="التوصيل">Delivery</dt><dd class="text-muted" data-ar="عند الدفع">At checkout</dd></div>
+                            <div class="summary-total"><dt data-ar="المجموع">Total</dt><dd>$165.00</dd></div>
+                          </dl>
+                          <a class="btn btn-filled w-full" href="#" data-go="address"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-ar="إتمام الشراء">Checkout</span></a>
+                          <a class="btn btn-text w-full" href="#" data-ar="متابعة التسوق">Continue shopping</a>
+                        </section>
+                        <section class="summary-card" data-part="5 Coupon">
+                          <h3 class="summary-title" data-ar="قسيمة">Coupon</h3>
+                          <div class="coupon-applied"><svg class="icon" aria-hidden="true"><use href="#i-sell" /></svg><span data-ar="SOUQ10 · خصم 10 دولارات">SOUQ10 · $10 off</span><button class="icon-btn size-8" type="button" aria-label="Remove coupon SOUQ10"><svg class="icon" aria-hidden="true" style="--icon-size: 1rem"><use href="#i-close" /></svg></button></div>
+                          <p class="text-xs text-muted" data-ar="قسيمة واحدة لكل طلب.">One coupon per order.</p>
+                        </section>
+                      </aside>
+                    </div>
+                  </div>
+
+                  <!-- ================ Checkout: stepper ================ -->
+                  <div role="tabpanel" data-panel="address delivery payment review" hidden>
+                    <h2 class="checkout-title" data-ar="إتمام الشراء">Checkout</h2>
+                    <ol class="stepper mt-4" data-stepper-steps data-part="2 Steps">
+                      <li><button class="step" type="button" data-step-of="address" data-go="address"><span class="step-circle">1</span><span class="step-word" data-ar="العنوان">Address</span><span class="sr-only" data-step-state></span></button></li>
+                      <li><button class="step" type="button" data-step-of="delivery" data-go="delivery"><span class="step-circle">2</span><span class="step-word" data-ar="التوصيل">Delivery</span><span class="sr-only" data-step-state></span></button></li>
+                      <li><button class="step" type="button" data-step-of="payment" data-go="payment"><span class="step-circle">3</span><span class="step-word" data-ar="الدفع">Payment</span><span class="sr-only" data-step-state></span></button></li>
+                      <li><button class="step" type="button" data-step-of="review" data-go="review"><span class="step-circle">4</span><span class="step-word" data-ar="المراجعة">Review</span><span class="sr-only" data-step-state></span></button></li>
+                    </ol>
+
+                    <div class="checkout-layout">
+                      <div class="checkout-main">
+                        <!-- 1 Address -->
+                        <section class="step-card" role="tabpanel" data-panel="address" data-part="3 Step">
+                          <h3 class="step-title" data-ar="إلى أين نرسل طلبك؟">Where should we send it?</h3>
+                          <div class="stripe-mock">
+                            <span class="stripe-tag">Stripe Address Element</span>
+                            <div class="form-grid">
+                              <div class="form-field form-wide"><span class="stripe-label" data-ar="الاسم الكامل">Full name</span><span class="stripe-input focus">Sara Benali</span></div>
+                              <div class="form-field form-wide"><span class="stripe-label" data-ar="البلد">Country</span><span class="stripe-input" data-ar="المغرب">Morocco</span></div>
+                              <div class="form-field form-wide"><span class="stripe-label" data-ar="العنوان">Address</span><span class="stripe-input">12 Rue Ibn Battouta</span></div>
+                              <div class="form-field"><span class="stripe-label" data-ar="المدينة">City</span><span class="stripe-input">Casablanca</span></div>
+                              <div class="form-field"><span class="stripe-label" data-ar="الرمز البريدي">Postal code</span><span class="stripe-input">20250</span></div>
+                            </div>
+                          </div>
+                          <label class="flex cursor-pointer items-center gap-2 text-sm"><input class="size-4 accent-primary" type="checkbox" checked /><span data-ar="احفظه كعنواني الافتراضي">Save as my default address</span></label>
+                          <div class="step-actions">
+                            <a class="btn btn-text" href="#" data-go="cart"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg><span data-ar="السلة">Cart</span></a>
+                            <button class="btn btn-filled" type="button" data-go="delivery"><span data-ar="التالي: التوصيل">Next: delivery</span></button>
+                          </div>
+                        </section>
+
+                        <!-- 2 Delivery -->
+                        <section class="step-card" role="tabpanel" data-panel="delivery" hidden>
+                          <h3 class="step-title" data-ar="كيف يصلك؟">How fast do you want it?</h3>
+                          <div class="delivery-options" role="radiogroup" aria-label="Delivery">
+                            <label class="delivery-option"><input type="radio" name="delivery" value="10" data-label="UPS1" /><span class="delivery-body"><span class="delivery-name" data-ar="الأسرع">Fastest</span><span class="text-muted" data-ar="UPS1 · من 1 إلى 2 يوم">UPS1 · 1–2 days</span></span><span class="delivery-price">$10.00</span></label>
+                            <label class="delivery-option"><input type="radio" name="delivery" value="5" data-label="UPS2" checked /><span class="delivery-body"><span class="delivery-name" data-ar="خلال 5 أيام">Within 5 days</span><span class="text-muted" data-ar="UPS2 · من 2 إلى 5 أيام">UPS2 · 2–5 days</span></span><span class="delivery-price">$5.00</span></label>
+                            <label class="delivery-option"><input type="radio" name="delivery" value="2" data-label="UPS3" /><span class="delivery-body"><span class="delivery-name" data-ar="أبطأ وأرخص">Slower, cheaper</span><span class="text-muted" data-ar="UPS3 · من 5 إلى 10 أيام">UPS3 · 5–10 days</span></span><span class="delivery-price">$2.00</span></label>
+                            <label class="delivery-option"><input type="radio" name="delivery" value="0" data-label="FREE" /><span class="delivery-body"><span class="delivery-name" data-ar="مجاني">Free</span><span class="text-muted" data-ar="من 1 إلى 2 أسبوع">1–2 weeks</span></span><span class="delivery-price" data-ar="مجاني">Free</span></label>
+                          </div>
+                          <p class="text-xs text-muted" data-ar="طردان، من عائشة وكريم. يرسل كل بائع جزءه بهذه الطريقة.">2 packages, from Aicha and Karim. Each seller sends their part this way.</p>
+                          <div class="step-actions">
+                            <button class="btn btn-text" type="button" data-go="address"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg><span data-ar="رجوع">Back</span></button>
+                            <button class="btn btn-filled" type="button" data-go="payment"><span data-ar="التالي: الدفع">Next: payment</span></button>
+                          </div>
+                        </section>
+
+                        <!-- 3 Payment -->
+                        <section class="step-card" role="tabpanel" data-panel="payment" hidden>
+                          <h3 class="step-title" data-ar="كيف تريد الدفع؟">How do you want to pay?</h3>
+                          <div class="stripe-mock">
+                            <span class="stripe-tag">Stripe Payment Element</span>
+                            <div class="form-grid">
+                              <div class="form-field form-wide"><span class="stripe-label" data-ar="رقم البطاقة">Card number</span><span class="stripe-input focus" dir="ltr"><svg class="icon text-muted" aria-hidden="true" style="--icon-size: 1.25rem"><use href="#i-credit-card" /></svg>4242 4242 4242 4242</span></div>
+                              <div class="form-field"><span class="stripe-label" data-ar="تاريخ الانتهاء">Expiry</span><span class="stripe-input" dir="ltr">12 / 27</span></div>
+                              <div class="form-field"><span class="stripe-label">CVC</span><span class="stripe-input" dir="ltr">•••</span></div>
+                            </div>
+                          </div>
+                          <p class="flex items-center gap-2 text-xs text-muted"><svg class="icon" aria-hidden="true" style="--icon-size: 1rem"><use href="#i-lock" /></svg><span data-ar="يعالج Stripe بطاقتك. لا تراها SouqCraft ولا البائعون.">Stripe handles your card. Neither SouqCraft nor the sellers see it.</span></p>
+                          <div class="step-actions">
+                            <button class="btn btn-text" type="button" data-go="delivery"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg><span data-ar="رجوع">Back</span></button>
+                            <button class="btn btn-filled" type="button" data-go="review"><span data-ar="التالي: المراجعة">Next: review</span></button>
+                          </div>
+                        </section>
+
+                        <!-- 4 Review -->
+                        <section class="step-card" role="tabpanel" data-panel="review" hidden>
+                          <h3 class="step-title" data-ar="تحقق ثم ادفع">Check, then pay</h3>
+                          <div class="flex flex-col gap-4">
+                            <div class="review-block"><svg class="icon" aria-hidden="true"><use href="#i-location-on" /></svg><div class="review-body"><span class="review-label" data-ar="التوصيل إلى">Delivery to</span><span class="review-text">Sara Benali, 12 Rue Ibn Battouta, Casablanca 20250, Morocco</span></div><button class="change-link" type="button" data-go="address" data-ar="تغيير">Change</button></div>
+                            <div class="review-block"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><div class="review-body"><span class="review-label" data-ar="التوصيل">Delivery</span><span class="review-text" data-ar="UPS2 · من 2 إلى 5 أيام · 5.00 دولار">UPS2 · 2–5 days · $5.00</span></div><button class="change-link" type="button" data-go="delivery" data-ar="تغيير">Change</button></div>
+                            <div class="review-block"><svg class="icon" aria-hidden="true"><use href="#i-credit-card" /></svg><div class="review-body"><span class="review-label" data-ar="الدفع">Payment</span><span class="review-text" dir="ltr">Visa •••• 4242 · 12/27</span></div><button class="change-link" type="button" data-go="payment" data-ar="تغيير">Change</button></div>
+                            <div class="review-block"><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><div class="review-body"><span class="review-label" data-ar="طردان">2 packages</span><span class="review-text" data-ar="عائشة: منتج واحد · كريم: 3 منتجات. يُشحن كل طرد وحده.">Aicha: 1 item · Karim: 3 items. Each ships on its own.</span><span class="mt-2 flex gap-2" aria-hidden="true"><span class="thumb art-primary"><svg class="art"><use href="#art-shoe" /></svg></span><span class="thumb art-primary"><svg class="art"><use href="#art-headphones" /></svg></span><span class="thumb art-muted"><svg class="art"><use href="#art-book" /></svg></span></span></div><a class="change-link" href="#" data-go="cart" data-ar="تعديل السلة">Edit cart</a></div>
+                          </div>
+                          <div class="step-actions">
+                            <button class="btn btn-text" type="button" data-go="payment"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg><span data-ar="رجوع">Back</span></button>
+                            <button class="btn btn-filled pay-btn" type="button" data-go="success"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span><span data-ar="ادفع">Pay</span> <span data-total>$170.00</span></span></button>
+                          </div>
+                          <p class="text-xs text-muted"><span data-ar="بالدفع، أنت توافق على">By paying, you agree to the</span> <a class="text-primary hover:underline" href="#" data-ar="شروط الخدمة">Terms of Service</a>.</p>
+                        </section>
+                      </div>
+
+                      <!-- Summary beside every step -->
+                      <aside class="checkout-aside" data-part="4 Summary">
+                        <section class="summary-card">
+                          <h3 class="summary-title" data-ar="الملخص">Summary</h3>
+                          <dl class="summary-lines">
+                            <div><dt data-ar="المنتجات (4)">Items (4)</dt><dd>$175.00</dd></div>
+                            <div class="summary-discount"><dt data-ar="القسيمة SOUQ10">Coupon SOUQ10</dt><dd dir="ltr">−$10.00</dd></div>
+                            <div><dt><span data-ar="التوصيل">Delivery</span> · <span data-delivery-name>UPS2</span></dt><dd data-delivery-price>$5.00</dd></div>
+                            <div class="summary-total"><dt data-ar="المجموع">Total</dt><dd data-total>$170.00</dd></div>
+                          </dl>
+                        </section>
+                      </aside>
+                    </div>
+                  </div>
+
+                  <!-- ================ Success ================ -->
+                  <div class="success" role="tabpanel" data-panel="success" hidden>
+                    <div class="success-art"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg></div>
+                    <div class="flex flex-col gap-2">
+                      <h2 class="success-title" data-ar="شكرًا يا سارة! تم دفع طلبك.">Thank you, Sara! Your order is paid.</h2>
+                      <p class="success-lead"><span data-ar="الطلب">Order</span> #1042 · $170.00 · Visa •••• 4242</p>
+                    </div>
+                    <ol class="next-steps">
+                      <li><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span data-ar="أرسلنا الإيصال إلى sara@example.com.">We sent the receipt to sara@example.com.</span></li>
+                      <li><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><span data-ar="تجهّز عائشة وكريم طرديهما الآن. يصلك إشعار عند شحن كل طرد.">Aicha and Karim are preparing their packages. You get a notification when each one ships.</span></li>
+                      <li><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="تابع كل طرد في «طلباتي».">Follow each package in My orders.</span></li>
+                    </ol>
+                    <div class="flex flex-wrap justify-center gap-3">
+                      <a class="btn btn-filled" href="#"><svg class="icon" aria-hidden="true"><use href="#i-receipt-long" /></svg><span data-ar="عرض الطلب">View order</span></a>
+                      <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="متابعة التسوق">Continue shopping</span></a>
+                    </div>
+                  </div>
+                </div>
+
+{{FOOTER:6}}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="flow">
+          <h2 class="demo-title">02 · The flow</h2>
+          <p class="demo-lead">Six screens, one URL each. "Show parts" numbers the cart and the first step.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Screen</th><th>The user</th><th>Data and API</th><th>Filled button</th></tr></thead>
+              <tbody>
+                <tr><td><b>Cart</b> <code>/cart</code></td><td>Checks the items by seller, changes quantities, adds a coupon</td><td>the cart in Redis (<code>/cart</code>), coupon (Modules D)</td><td>Checkout</td></tr>
+                <tr><td><b>1 Address</b> <code>/checkout</code></td><td>Where to send it, saved for next time</td><td>Stripe Address Element; <code>/account/address</code></td><td>Next: delivery</td></tr>
+                <tr><td><b>2 Delivery</b></td><td>How fast; the price goes into the summary</td><td><code>/payments/delivery-methods</code> (skinet's 4)</td><td>Next: payment</td></tr>
+                <tr><td><b>3 Payment</b></td><td>The card</td><td>Stripe Payment Element, a confirmation token</td><td>Next: review</td></tr>
+                <tr><td><b>4 Review</b></td><td>Checks everything, pays</td><td><code>stripe.confirmPayment</code>, then <code>POST /orders</code></td><td>Pay $170.00</td></tr>
+                <tr><td><b>Success</b> <code>/checkout/success</code></td><td>Knows it worked and what happens next</td><td>the order from SignalR, after Stripe's webhook</td><td>View order</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">Guards (Modules D, built): /checkout needs a signed-in user and a cart that isn't empty; /checkout/success needs a just-placed order.</p>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="cart-section">
+          <h2 class="demo-title">03 · Cart and coupon</h2>
+          <p class="demo-lead">
+            The cart groups items by seller, so the buyer already sees the packages. Quantity uses the product page's
+            stepper (up to the stock); the bin removes the line. The summary says "Delivery: at checkout", so the total grows only once, at step 2.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Coupon: before</span>
+              <form class="coupon-form" data-ui-form>
+                <input class="app-input" aria-label="Coupon code" placeholder="Coupon code" data-ar-placeholder="رمز القسيمة" />
+                <button class="btn" type="submit" data-ar="تطبيق">Apply</button>
+              </form>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Coupon: wrong code</span>
+              <form class="coupon-form" data-ui-form>
+                <input class="app-input border-error!" value="SOUQ100" aria-invalid="true" aria-label="Coupon code" />
+                <button class="btn" type="submit" data-ar="تطبيق">Apply</button>
+              </form>
+              <p class="field-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="لا نعرف هذا الرمز، أو انتهت صلاحيته.">We don't know this code, or it has expired.</span></p>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>Applied, the coupon becomes a green line with its saving and a Remove button (skinet: "SOUQ10 applied", delete). One per order.</li>
+            <li>The code field is upper case, so "souq10" and "SOUQ10" are the same.</li>
+            <li>Removing a line shows an "Undo" toast for 5 seconds rather than asking first.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>cart.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="cart.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>coupon.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="coupon.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="stepper-section">
+          <h2 class="demo-title">04 · Stepper and layout</h2>
+          <p class="demo-lead">
+            Four steps on one line, each a circle and a word. Done: a filled primary circle with a check, and a click goes back.
+            Current: a primary ring with a soft halo, the word in bold, <code>aria-current="step"</code>. Later: grey circle, grey word, can't be
+            clicked yet (skinet's <code>linear</code> stepper). The line after a step turns primary only when that step is done.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">On step 1</span>
+              <ol class="stepper">
+                <li><button class="step" aria-current="step" type="button"><span class="step-circle">1</span><span class="step-word" data-ar="العنوان">Address</span></button></li>
+                <li><button class="step" disabled type="button"><span class="step-circle">2</span><span class="step-word" data-ar="التوصيل">Delivery</span><span class="sr-only">not completed</span></button></li>
+                <li><button class="step" disabled type="button"><span class="step-circle">3</span><span class="step-word" data-ar="الدفع">Payment</span><span class="sr-only">not completed</span></button></li>
+                <li><button class="step" disabled type="button"><span class="step-circle">4</span><span class="step-word" data-ar="المراجعة">Review</span><span class="sr-only">not completed</span></button></li>
+              </ol>
+              <figcaption class="demo-caption">Nothing is done yet: every line is grey.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">On step 2</span>
+              <ol class="stepper">
+                <li><button class="step done" type="button"><span class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span><span class="step-word" data-ar="العنوان">Address</span><span class="sr-only">completed</span></button></li>
+                <li><button class="step" aria-current="step" type="button"><span class="step-circle">2</span><span class="step-word" data-ar="التوصيل">Delivery</span></button></li>
+                <li><button class="step" disabled type="button"><span class="step-circle">3</span><span class="step-word" data-ar="الدفع">Payment</span><span class="sr-only">not completed</span></button></li>
+                <li><button class="step" disabled type="button"><span class="step-circle">4</span><span class="step-word" data-ar="المراجعة">Review</span><span class="sr-only">not completed</span></button></li>
+              </ol>
+              <figcaption class="demo-caption">Address is done: its circle is filled and the line up to Delivery is primary.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">On step 4</span>
+              <ol class="stepper">
+                <li><button class="step done" type="button"><span class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span><span class="step-word" data-ar="العنوان">Address</span><span class="sr-only">completed</span></button></li>
+                <li><button class="step done" type="button"><span class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span><span class="step-word" data-ar="التوصيل">Delivery</span><span class="sr-only">completed</span></button></li>
+                <li><button class="step done" type="button"><span class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span><span class="step-word" data-ar="الدفع">Payment</span><span class="sr-only">completed</span></button></li>
+                <li><button class="step" aria-current="step" type="button"><span class="step-circle">4</span><span class="step-word" data-ar="المراجعة">Review</span></button></li>
+              </ol>
+              <figcaption class="demo-caption">Three steps are done: the line is primary up to Review.</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>The checkout has its own header (logo, Secure checkout, Back to cart). The footer stays.</li>
+            <li>On a phone the four steps keep their circles, and only the current step shows its word, so the bar never scrolls.</li>
+            <li>The progress is the line between the circles, the same drawing as the orders timeline: on step 1 nothing is filled yet.</li>
+            <li>Screen readers hear the state too: a hidden "completed" or "not completed" after each word, and the current step has <code>aria-current="step"</code> (USWDS step indicator).</li>
+            <li>Each step's Back is a text button at the start; Next is filled at the end and names the next step ("Next: delivery").</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>stepper.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="stepper.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>checkout-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="checkout-page.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="stripe">
+          <h2 class="demo-title">05 · Address and card: Stripe's fields</h2>
+          <p class="demo-lead">
+            The address and card fields are Stripe Elements, drawn by Stripe in their own frames (skinet: <code>#address-element</code>,
+            <code>#payment-element</code>). Our CSS can't reach inside them. To make them look like our fields, pass our theme to
+            Stripe's Appearance API when the elements are created.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Stripe variable</th><th>Our token</th><th>Light</th><th>Dark</th></tr></thead>
+              <tbody>
+                <tr><td><code>colorPrimary</code></td><td><code>--color-primary</code></td><td>#bd5329</td><td>#f2894f</td></tr>
+                <tr><td><code>colorBackground</code></td><td><code>--color-surface-container</code></td><td>#ffffff</td><td>#211f22</td></tr>
+                <tr><td><code>colorText</code></td><td><code>--color-on-surface</code></td><td>#1d1b1e</td><td>#e6e1e6</td></tr>
+                <tr><td><code>colorDanger</code></td><td><code>--color-error</code></td><td>#ba1a1a</td><td>#ffb4ab</td></tr>
+                <tr><td><code>borderRadius</code></td><td><code>rounded-md</code></td><td colspan="2">6px</td></tr>
+                <tr><td><code>fontFamily</code></td><td><code>--font-sans</code></td><td colspan="2">Roboto, plus Noto Sans Arabic in Arabic</td></tr>
+                <tr><td><code>labels</code></td><td>labels above, like our forms</td><td colspan="2"><code>"above"</code> (skinet uses <code>"floating"</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li>Read the values from the page with <code>getComputedStyle(document.documentElement)</code>, so dark mode works. On a theme change, call <code>elements.update({ appearance })</code>.</li>
+            <li>Pass <code>locale: "ar"</code> (or <code>"fr"</code>) when the app's language changes: Stripe translates its own labels and errors, and flips for Arabic.</li>
+            <li>The dashed boxes in section 01 are drawings of Stripe's fields, for the layout only.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>stripe-elements.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="stripe-elements.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="delivery-section">
+          <h2 class="demo-title">06 · Delivery</h2>
+          <p class="demo-lead">
+            skinet's four delivery methods as radio cards: the whole card is the target, the chosen one has a primary ring. Each
+            card leads with what the buyer cares about ("Within 5 days"), then the code and the days, then the price. Choose one in section 01: the summary changes.
+          </p>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>delivery-options.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="delivery-options.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="review-section">
+          <h2 class="demo-title">07 · Review and pay</h2>
+          <p class="demo-lead">
+            One last look: address, delivery, card and packages, each with Change. The button says the amount: "Pay $170.00".
+            While Stripe works, the button shows the spinner and stays disabled (Log in and Register, 09).
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Paying</span>
+              <button class="btn btn-filled pay-btn" type="button" disabled aria-busy="true"><span class="btn-spinner" aria-hidden="true"></span><span data-ar="جارٍ الدفع…">Paying…</span></button>
+              <figcaption class="demo-caption">The page can't be left by mistake while paying (a beforeunload warning).</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>review.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="review.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="success-section">
+          <h2 class="demo-title">08 · Success</h2>
+          <p class="demo-lead">
+            The same block as the error pages (the logo's arch), in the success color. It thanks the buyer by name, gives the
+            order number and amount, and says what happens next, package by package. skinet's text ("Thanks for your fake order!") is replaced.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Before Stripe confirms (a few seconds)</span>
+              <div class="success py-4!">
+                <span class="btn-spinner size-8! text-primary" aria-hidden="true"></span>
+                <p class="text-lg font-bold" data-ar="نؤكد دفعتك…">Confirming your payment…</p>
+                <p class="text-sm text-muted" data-ar="لا تغلق هذه الصفحة. يستغرق هذا بضع ثوانٍ.">Don't close this page. It takes a few seconds.</p>
+              </div>
+              <figcaption class="demo-caption">skinet waits for the order on SignalR after Stripe's webhook. This is what shows until it arrives.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>success.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="success.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="problems">
+          <h2 class="demo-title">09 · When something goes wrong</h2>
+          <p class="demo-lead">Each problem shows where it happened, says what to do, and keeps everything the buyer already entered.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Card declined · step 3</span>
+              <div class="alert alert-error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="رفض البنك البطاقة. جرّب بطاقة أخرى، أو اتصل ببنكك.">Your bank declined the card. Try another card, or call your bank.</span></div>
+              <figcaption class="demo-caption">Above the card fields; the buyer goes back to step 3 with the error. Stripe's own message goes in the field.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Something changed · step 4</span>
+              <div class="alert alert-info" role="status"><svg class="icon" aria-hidden="true"><use href="#i-warning" /></svg><span data-ar="تغيّر سعر «كتاب البرمجة» من 18 إلى 20 دولارًا. المجموع الآن 174.00 دولار.">The price of “Programming book” changed from $18 to $20. The total is now $174.00.</span></div>
+              <figcaption class="demo-caption">A price or stock change (Modules C: live updates) is said before Pay, never after.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Out of stock while in the cart</span>
+              <div class="alert alert-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="«حذاء الجري» لم يعد متوفرًا. أزلناه من سلتك.">“Running shoes” is no longer available. We took it out of your cart.</span></div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Empty cart</span>
+              <div class="empty-box">
+                <svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg>
+                <p class="font-bold" data-ar="سلتك فارغة">Your cart is empty</p>
+                <p class="text-sm text-muted" data-ar="ما تضيفه من المتجر يظهر هنا.">What you add from the shop shows here.</p>
+                <a class="btn btn-filled" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="اذهب إلى المتجر">Go to the shop</span></a>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">10 · Phone</h2>
+          <p class="demo-lead">The same screens, 390px wide. Switch with the buttons above the phone.</p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs justify-center" role="tablist" aria-label="Screen on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="cart">Cart</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="address">1</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="delivery">2</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="payment">3</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="review">4</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="success">Done</button>
+              </div>
+              <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Cart line</td><td>photo, name and total; quantity and bin on a second line</td><td>one line</td><td></td></tr>
+                  <tr><td>Summary</td><td>under the items or the step</td><td></td><td>a 352px column beside, sticky</td></tr>
+                  <tr><td>Stepper</td><td>4 numbers, only the current word</td><td>numbers and words</td><td></td></tr>
+                  <tr><td>Delivery cards</td><td>one column</td><td>two columns</td><td></td></tr>
+                  <tr><td>Pay button</td><td>full width, 48px</td><td>at least 224px</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">11 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The steps run right to left</b>: step 1 is on the right. Back is at the right (start), Next at the left (end).</li>
+            <li><b>Card numbers, expiry and prices stay left to right</b> (<code>dir="ltr"</code>): they are numbers, not words.</li>
+            <li><b>Stripe flips itself</b> with <code>locale: "ar"</code> (section 05).</li>
+            <li><b>Back arrows flip</b> (<code>flip-rtl</code>).</li>
+          </ol>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">12 · Changes to today's files</h2>
+          <p class="demo-lead">None of this exists in ft_transcendence yet. skinet's <code>cart</code>, <code>checkout</code>, <code>checkout-delivery</code>, <code>checkout-review</code>, <code>checkout-success</code>, <code>order-summary</code> and <code>StripeService</code> are the starting point.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>features/cart/</code></td><td>new: lines grouped by seller, the quantity stepper, remove with Undo, summary and coupon</td></tr>
+                <tr><td><code>features/checkout/</code></td><td>new: our stepper (no <code>mat-stepper</code>, Material is being removed), the four steps, the success page</td></tr>
+                <tr><td><code>core/services/stripe.service.ts</code></td><td>skinet's, plus <code>appearance</code> from our tokens and <code>locale</code> from the language (section 05)</td></tr>
+                <tr><td><code>layout/</code></td><td>new <code>checkout-header</code>, used by the checkout routes instead of the shop header</td></tr>
+                <tr><td><code>shared/components/order-summary</code></td><td>shared with Orders; delivery line says "At checkout" until chosen</td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>lock</code>, <code>sell</code>, <code>credit_card</code>, <code>location_on</code>, <code>inventory_2</code>, <code>delete</code>, <code>remove</code>, <code>add</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>cart.title</code></td><td>Shopping cart</td><td>Panier</td><td>سلة التسوق</td></tr>
+                <tr><td><code>cart.from</code></td><td>From {{seller}}</td><td>De {{seller}}</td><td>من {{seller}}</td></tr>
+                <tr><td><code>cart.checkout</code></td><td>Checkout</td><td>Passer la commande</td><td>إتمام الشراء</td></tr>
+                <tr><td><code>cart.deliveryAtCheckout</code></td><td>At checkout</td><td>Au paiement</td><td>عند الدفع</td></tr>
+                <tr><td><code>cart.coupon.apply</code></td><td>Apply</td><td>Appliquer</td><td>تطبيق</td></tr>
+                <tr><td><code>cart.coupon.invalid</code></td><td>We don't know this code, or it has expired.</td><td>Code inconnu ou expiré.</td><td>لا نعرف هذا الرمز، أو انتهت صلاحيته.</td></tr>
+                <tr><td><code>cart.empty</code></td><td>Your cart is empty</td><td>Votre panier est vide</td><td>سلتك فارغة</td></tr>
+                <tr><td><code>checkout.secure</code></td><td>Secure checkout</td><td>Paiement sécurisé</td><td>دفع آمن</td></tr>
+                <tr><td><code>checkout.steps.*</code></td><td>Address · Delivery · Payment · Review</td><td>Adresse · Livraison · Paiement · Vérification</td><td>العنوان · التوصيل · الدفع · المراجعة</td></tr>
+                <tr><td><code>checkout.next</code></td><td>Next: {{step}}</td><td>Suivant : {{step}}</td><td>التالي: {{step}}</td></tr>
+                <tr><td><code>checkout.pay</code></td><td>Pay {{total}}</td><td>Payer {{total}}</td><td>ادفع {{total}}</td></tr>
+                <tr><td><code>checkout.declined</code></td><td>Your bank declined the card. Try another card, or call your bank.</td><td>Votre banque a refusé la carte. Essayez une autre carte, ou appelez votre banque.</td><td>رفض البنك البطاقة. جرّب بطاقة أخرى، أو اتصل ببنكك.</td></tr>
+                <tr><td><code>checkout.success.title</code></td><td>Thank you, {{name}}! Your order is paid.</td><td>Merci, {{name}} ! Votre commande est payée.</td><td>شكرًا يا {{name}}! تم دفع طلبك.</td></tr>
+                <tr><td><code>checkout.confirming</code></td><td>Confirming your payment…</td><td>Confirmation du paiement…</td><td>نؤكد دفعتك…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">13 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td>Cart</td><td><code>cart.css</code></td></tr>
+                <tr><td>Cart line</td><td><code>cart.css</code></td></tr>
+                <tr><td>Coupon</td><td><code>coupon.css</code></td></tr>
+                <tr><td>Stepper</td><td><code>stepper.css</code></td></tr>
+                <tr><td>Delivery</td><td><code>delivery-options.css</code></td></tr>
+                <tr><td>Review</td><td><code>review.css</code></td></tr>
+                <tr><td>Summary</td><td><code>order-summary.css</code> (Orders)</td></tr>
+                <tr><td>Success</td><td><code>success.css</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

@@ -1,0 +1,150 @@
+/* Source of errors.css. Don't edit errors.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./errors.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region error-page.css */
+  /* One layout for every error page: centered in page-content, with room above and below */
+  .error-page {
+    @apply flex justify-center py-8 sm:py-16;
+  }
+
+  .error-block {
+    @apply flex w-full max-w-lg flex-col items-center gap-6 text-center;
+  }
+
+  /* The arch of the logo (home page hero) as the frame of a 48px icon (Foundations 15).
+     The same calm primary tint on every page: an error page is not an alarm */
+  .error-art {
+    --icon-size: 3rem;
+    @apply flex h-36 w-32 items-center justify-center rounded-t-full bg-primary/10 text-primary;
+  }
+
+  .error-text {
+    @apply flex flex-col items-center gap-2;
+  }
+
+  /* "Error 404": small, so the title says what happened, not the number */
+  .error-code {
+    @apply text-xs font-bold tracking-widest text-primary uppercase;
+  }
+
+  .error-title {
+    @apply text-3xl font-extrabold tracking-tight text-balance sm:text-4xl;
+  }
+
+  .error-lead {
+    @apply max-w-prose text-base text-pretty text-muted;
+  }
+
+  /* One filled button: the best next step. The others are outlined or text */
+  .error-actions {
+    @apply flex flex-wrap justify-center gap-3;
+  }
+
+  /* 404 only: search the shop from where you are */
+  .error-search {
+    @apply flex w-full max-w-md gap-2;
+
+    .app-input {
+      @apply min-w-0 flex-1;
+    }
+  }
+
+  .error-help {
+    @apply text-sm text-muted;
+
+    a {
+      @apply rounded-sm font-medium text-primary hover:underline;
+    }
+  }
+  /* #endregion */
+
+  /* #region error-ref.css */
+  /* 500 only: the request's traceId from the API, so a report can be found in the logs */
+  .error-ref {
+    --icon-size: 1.25rem;
+    @apply flex items-center gap-1 rounded-md bg-on-surface/5 ps-3 text-xs text-muted;
+
+    code {
+      @apply font-mono;
+    }
+
+    /* The copy button keeps the one icon-button size (40px) */
+  }
+  /* #endregion */
+
+  /* #region error-inline.css */
+  /* When one part of a page fails (the product list, the seller's items), the rest stays.
+     The same parts, smaller, inside a dashed box the size of what is missing */
+  .error-inline {
+    --icon-size: 2rem;
+    @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center;
+
+    > .icon {
+      @apply text-muted;
+    }
+  }
+
+  .error-inline-title {
+    @apply text-base font-bold;
+  }
+
+  .error-inline-lead {
+    @apply max-w-prose text-sm text-muted;
+  }
+  /* #endregion */
+}
+
+/* Demo only */
+@layer components {
+  .demo-tabs {
+    @apply flex w-fit flex-wrap gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  /* A small product grid around the inline error in section 05 */
+  .mini-grid {
+    @apply grid grid-cols-2 gap-3 sm:grid-cols-4;
+  }
+
+  .mini-card {
+    @apply aspect-square rounded-lg bg-on-surface/5;
+  }
+
+  .flow-code {
+    @apply inline-flex min-w-12 justify-center rounded-md bg-primary/10 px-2 py-0.5 font-mono text-xs font-bold text-primary;
+  }
+}

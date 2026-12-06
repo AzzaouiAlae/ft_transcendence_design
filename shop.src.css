@@ -1,0 +1,435 @@
+/* Source of shop.css. Don't edit shop.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./shop.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+/* Two breakpoints under sm, in rem like Tailwind's. In the app they are theme tokens in
+   styles.css (@theme { --breakpoint-2xs: 18rem; --breakpoint-xs: 20rem; }), so the code
+   writes max-2xs: and max-xs:, never max-[288px]:. Here they read the "page" frame.
+   max-2xs: under 18rem, the smallest phones. Only the search uses it. */
+@custom-variant max-2xs {
+  @container page (width < 18rem) {
+    @slot;
+  }
+}
+/* max-xs: under 20rem. Only the filter dialog's buttons use it. */
+@custom-variant max-xs {
+  @container page (width < 20rem) {
+    @slot;
+  }
+}
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant max-sm {
+  @container page (width < 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant max-lg {
+  @container page (width < 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region shop.css */
+  /* Title and count, the tools, then the results. One column at every width: the filters are in a dialog */
+  .shop-page {
+    @apply flex flex-col gap-6;
+  }
+
+  .shop-head {
+    @apply flex flex-col gap-1;
+  }
+
+  .shop-title {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  /* "128 products". aria-live: a screen reader hears the new count after a filter */
+  .shop-count {
+    @apply text-sm text-muted;
+  }
+
+  /* Under md: two lines, both full width: the search, then the tools.
+     From md: one row, the search on the start side (448px at most), the tools on the end side */
+  .shop-toolbar {
+    @apply grid gap-4 md:grid-cols-[1fr_auto] md:items-center;
+  }
+
+  /* Alone on their line, the tools fill it in equal parts: Filters and Sort in two
+     halves on phones, three thirds with Per page from sm. From md: their own width */
+  .shop-tools {
+    @apply grid grid-cols-2 gap-4 sm:grid-cols-3 md:flex md:items-center;
+  }
+
+  /* The chips, the products, then the pages. The chips belong to the products, so they sit
+     close (gap-2, 8px) and far from the tools (the page's gap-6, 24px).
+     Space inside a group is smaller than space between groups (Foundations 13) */
+  .shop-results {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  /* As many 200px columns as fit, then they share the rest (auto-fill, minmax), 4 at most.
+     max(12.5rem, (100% - 4.5rem) / 4): a column is never thinner than a quarter of the row
+     (minus the 3 gaps of 24px), so a 5th never fits. 4 at most: 12, 24 and 48 fill the last row.
+     auto-fill keeps the empty columns, so a card is never wider than about 300px, even with 1 or 2
+     results. min(100%, …): a box under 200px gets one full-width column, no sideways scroll.
+     1 on phones, 2 at sm, 3 at md, 4 from lg */
+  .shop-grid {
+    --product-columns: repeat(auto-fill, minmax(min(100%, max(12.5rem, (100% - 4.5rem) / 4)), 1fr));
+    @apply grid grid-cols-(--product-columns) gap-6;
+  }
+  /* #endregion */
+
+  /* #region shop-search.css */
+  /* The shared input and a Search button, like the home page.
+     Alone on its line (under md): full width. In the row with the tools: 448px at most.
+     The text area next to the button is the page width minus 179px; "Search products" needs
+     102px, so it stops fitting under about 281px. Under 18rem (288px, a small margin) the button
+     goes under the field, full width (flex-col stretches both). A breakpoint, not flex-wrap:
+     with wrap the button would grow on the shared line too. */
+  .shop-search {
+    @apply flex w-full gap-2 max-2xs:flex-col md:max-w-md;
+
+    /* flex-1 has basis 0: in the column it would squash the field's height, so flex-none there */
+    .app-input {
+      @apply min-w-0 flex-1 max-2xs:flex-none;
+    }
+  }
+  /* #endregion */
+
+  /* #region sort.css */
+  /* Sort and Per page are the shared menu: a button, then the selection list
+     (Foundations 23). Under lg the search shares the row with Filters, Sort and
+     Per page, so Sort shows only its name; a screen reader still reads the value.
+     Phones: Per page hides */
+  .sort-value {
+    @apply max-lg:sr-only;
+  }
+
+  .page-size {
+    @apply max-sm:hidden;
+  }
+  /* #endregion */
+
+  /* #region filter-groups.css */
+  /* One <fieldset> per group, inside the filter dialog */
+  .filter-groups {
+    @apply flex flex-col gap-6;
+  }
+
+  .filter-group {
+    @apply flex flex-col gap-1;
+
+    legend {
+      @apply mb-2 text-sm font-bold;
+    }
+  }
+
+  /* The selection list's row (Foundations 23): the box first, 48px, text-base */
+  .filter-option {
+    @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3 text-base hover:bg-on-surface/8;
+  }
+
+  /* #endregion */
+
+  /* #region active-filters.css */
+  /* What is applied, the first thing in .shop-results, right above the products.
+     Each chip removes one filter. Clear all is the shared text button (44px), so the row
+     is 44px high: a chip is 6px + 8px = 14px above the cards, and 30px under the tools */
+  .active-filters {
+    @apply flex flex-wrap items-center gap-2;
+
+    &:empty {
+      @apply hidden;
+    }
+  }
+
+  .filter-chip {
+    --icon-size: 1rem;
+    @apply inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-primary/10 ps-3 pe-2 text-xs font-medium text-primary
+    hover:bg-primary/20;
+  }
+
+  /* The number of filters on the Filters button. No number when none */
+  .btn-count {
+    @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-on-primary;
+  }
+  /* #endregion */
+
+  /* #region filter-dialog.css */
+  /* Every width: 448px at most. A fixed height, 640px or the window minus 16px above and
+     below: the search hides rows, and a box sized by its content would shrink and jump on
+     each letter. The head, the search and the buttons stay; only the groups scroll */
+  .filter-dialog {
+    @apply flex h-[min(40rem,calc(100dvh-2rem))] w-full max-w-md flex-col overflow-hidden rounded-xl border
+    border-outline-variant bg-surface-container shadow-xl;
+  }
+
+  .filter-dialog-head {
+    @apply flex items-center justify-between border-b border-outline-variant py-2 ps-6 pe-3;
+  }
+
+  /* The title, and the count under it */
+  .filter-dialog-heading {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .filter-dialog-title {
+    @apply text-lg font-bold;
+  }
+
+  /* Plain text, the shop's muted count. The old number stays while a new one loads */
+  .filter-dialog-count {
+    @apply text-sm text-muted tabular-nums;
+  }
+
+  /* The search for the lists, under the head. The shared input, full width */
+  .filter-dialog-search {
+    @apply border-b border-outline-variant px-4 py-3;
+
+    .app-input {
+      @apply w-full;
+    }
+  }
+
+  .filter-dialog-body {
+    @apply min-h-0 flex-1 overflow-y-auto px-4 py-4;
+  }
+
+  /* The search found nothing: say it in the body, where the rows were */
+  .filter-no-match {
+    @apply px-3 py-6 text-center text-sm text-muted;
+  }
+
+  /* Clear all (outlined) on the start side, the main action at the end, filling the rest.
+     Under 20rem (320px) the two don't fit side by side: each gets its own line, full width,
+     the main action on top (flex-col-reverse: the HTML order stays Clear all, then Show) */
+  .filter-dialog-actions {
+    @apply flex items-center justify-between gap-3 border-t border-outline-variant px-6 py-4
+    max-xs:flex-col-reverse max-xs:items-stretch max-xs:px-4;
+
+    /* flex-1 has basis 0: in the column it would squash the button's height, so flex-none there */
+    .btn-filled {
+      @apply flex-1 max-xs:flex-none;
+    }
+  }
+  /* #endregion */
+
+  /* #region pager.css */
+  /* .pager is the paginator's outer box. The line above it comes from the shop (.shop-pages) */
+  /* mt-4: 8px (gap-2 of .shop-results) + 16px = 24px above the line, like every other part */
+  .pager {
+    @apply mt-4 flex flex-col items-center gap-3 border-t border-outline-variant pt-6 sm:flex-row sm:justify-between;
+  }
+
+  .pager-range {
+    @apply text-sm text-muted tabular-nums;
+  }
+
+  .pager-pages {
+    @apply flex items-center gap-1;
+
+    .icon-btn:disabled {
+      @apply cursor-not-allowed opacity-40;
+    }
+  }
+
+  /* Phones: no numbers, "Page 2 of 11" between the arrows */
+  .pager-page {
+    @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-sm font-medium tabular-nums hover:bg-on-surface/8 max-sm:hidden;
+
+    &[aria-current="page"] {
+      @apply bg-primary text-on-primary hover:bg-primary;
+    }
+  }
+
+  .pager-gap {
+    @apply inline-flex w-6 justify-center text-muted max-sm:hidden;
+  }
+
+  .pager-compact {
+    @apply px-3 text-sm tabular-nums sm:hidden;
+  }
+  /* #endregion */
+
+  /* #region empty-state.css */
+  /* No results: say why, show what is applied, give a way out */
+  .empty-state {
+    --icon-size: 3rem;
+    @apply flex flex-col items-center gap-4 rounded-lg border border-dashed border-outline-variant px-4 py-16 text-center;
+
+    > .icon {
+      @apply text-muted;
+    }
+  }
+
+  .empty-title {
+    @apply text-xl font-bold text-balance;
+  }
+
+  .empty-lead {
+    @apply max-w-prose text-sm text-muted;
+  }
+  /* #endregion */
+
+  /* #region skeleton.css */
+  /* Same as the product page: grey blocks the size of a card, so nothing jumps */
+  .skeleton {
+    @apply rounded-md bg-on-surface/8 motion-safe:animate-pulse;
+  }
+
+  .skeleton-card {
+    @apply flex flex-col gap-3 rounded-lg border border-outline-variant p-3;
+  }
+  /* #endregion */
+
+  /* Shared checkbox, as in styles.css today (.app-checkbox) */
+  .app-checkbox {
+    @apply size-4.5 shrink-0 cursor-pointer accent-primary;
+  }
+}
+
+/* Demo only */
+:root {
+  /* As in the app's styles.css (html): the header's height, 64px and its 1px border */
+  --header-height: 4.0625rem;
+}
+
+@layer components {
+  /* The desktop frame is a browser window: the page scrolls inside it, so the header sticks
+     as in the app, where the window scrolls. The window is the screen's height minus this
+     page's top bar, 896px at most */
+  .window-screen {
+    --window-height: min(56rem, 100dvh - 12rem);
+    @apply h-(--window-height) overflow-y-auto;
+
+    .header {
+      @apply sticky;
+    }
+  }
+
+  /* The app opens the filter dialog with DialogHostService. Here a native <dialog> holds it:
+     no box of its own, a dark backdrop, in the middle. max-h-none and overflow-visible: the
+     browser gives <dialog> its own max height and scroll, a second scroll around the body's */
+  .demo-dialog {
+    @apply m-auto max-h-none max-w-[calc(100vw-2rem)] overflow-visible bg-transparent p-0 text-on-surface backdrop:bg-black/50;
+
+    .filter-dialog {
+      @apply w-md max-w-full;
+    }
+  }
+
+  .demo-tabs {
+    @apply flex w-fit flex-wrap gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  .callout {
+    @apply flex size-5 shrink-0 items-center justify-center rounded-full bg-error text-xs font-bold text-surface;
+  }
+
+  .compare-list {
+    @apply flex flex-col gap-2 text-sm;
+
+    li {
+      @apply flex items-start gap-2;
+    }
+  }
+
+  /* The "today" picture copies the current shop.css and filter-dialog.css */
+  .today-shop {
+    @apply flex flex-col gap-4;
+  }
+
+  .today-field {
+    @apply relative flex h-11 items-center rounded-md border border-outline px-4 text-muted;
+
+    span {
+      @apply absolute -top-2 start-3 bg-surface-container px-1 text-xs;
+    }
+  }
+
+  .today-grid {
+    @apply grid grid-cols-3 gap-3;
+  }
+
+  .today-card {
+    @apply flex flex-col gap-2 rounded-xl bg-surface-container p-2 shadow-md;
+
+    .product-image {
+      @apply rounded-t-lg rounded-b-none;
+    }
+  }
+
+  .today-paginator {
+    @apply flex flex-wrap items-center justify-end gap-3 text-xs text-muted;
+  }
+
+  .today-dialog {
+    @apply flex w-80 max-w-full flex-col gap-4 rounded-2xl bg-surface-container p-6 shadow-lg;
+
+    h3 {
+      @apply text-center text-2xl;
+    }
+
+    h4 {
+      @apply text-center text-xl;
+    }
+  }
+
+  /* The inline error of the Error pages (errors.src.css), which this page doesn't load */
+  .error-inline {
+    --icon-size: 2rem;
+    @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center;
+
+    > .icon {
+      @apply text-muted;
+    }
+  }
+
+  .error-inline-title {
+    @apply text-base font-bold;
+  }
+
+  .error-inline-lead {
+    @apply max-w-prose text-sm text-muted;
+  }
+
+  .phone-dialog-frame {
+    @apply mx-auto flex h-[40rem] w-[24.375rem] max-w-full items-center justify-center rounded-[2rem] border-8 border-on-surface/80 bg-on-surface/40 p-4;
+    /* The dialog fills the drawn phone, as it fills a real one */
+    .filter-dialog {
+      @apply h-full;
+    }
+  }
+}

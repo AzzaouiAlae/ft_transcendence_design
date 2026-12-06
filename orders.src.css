@@ -1,0 +1,430 @@
+/* Source of orders.css. Don't edit orders.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./orders.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region orders-page.css */
+  .orders-head {
+    @apply flex flex-wrap items-end justify-between gap-4;
+  }
+
+  .orders-title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  .orders-lead {
+    @apply text-sm text-muted;
+  }
+
+  /* "← My orders" above an order */
+  .back-link {
+    --icon-size: 1.25rem;
+    @apply -ms-2 flex w-fit items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-muted hover:bg-on-surface/8 hover:text-on-surface;
+  }
+
+  /* An order: its parts, and the summary beside them that stays in view */
+  .order-layout {
+    @apply mt-6 grid items-start gap-6 lg:grid-cols-[1fr_22rem] lg:gap-8;
+  }
+
+  .order-main {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  .order-aside {
+    @apply flex flex-col gap-4 lg:sticky lg:top-24;
+  }
+  /* #endregion */
+
+  /* #region filter-chips.css */
+  /* Filters with their counts. One is on; on a phone the row wraps, it never scrolls */
+  .filter-chips {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .filter-chip {
+    @apply inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-outline-variant px-3 text-sm font-medium hover:bg-on-surface/8;
+
+    &[aria-pressed="true"] {
+      @apply border-transparent bg-primary/10 text-primary;
+    }
+
+    /* The count, after the word */
+    > span:last-child {
+      @apply text-xs text-muted tabular-nums;
+    }
+  }
+  /* #endregion */
+
+  /* #region status.css */
+  /* An order's status: an icon and a word on a soft tint, never the color alone (Foundations 08) */
+  .status {
+    --icon-size: 1rem;
+    @apply inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap;
+
+    &.waiting {
+      @apply bg-on-surface/8 text-on-surface;
+    }
+
+    &.active {
+      @apply bg-primary/10 text-primary;
+    }
+
+    &.done {
+      @apply bg-success/10 text-success;
+    }
+
+    &.failed {
+      @apply bg-error/10 text-error;
+    }
+
+    &.closed {
+      @apply bg-on-surface/5 text-muted;
+    }
+  }
+
+  /* Paid → Preparing → Shipped → Delivered. Done steps are filled, the current one has a ring */
+  .timeline {
+    @apply grid grid-cols-4 text-xs;
+  }
+
+  .timeline-step {
+    @apply relative flex flex-col items-center gap-1.5 text-center text-muted;
+
+    /* The line to the next step */
+    &:not(:last-child)::after {
+      @apply absolute start-1/2 top-2 h-0.5 w-full bg-outline-variant content-[''];
+    }
+
+    &.done::after {
+      @apply bg-primary;
+    }
+
+    &.done,
+    &.current {
+      @apply text-on-surface;
+    }
+  }
+
+  .timeline-dot {
+    @apply relative z-10 size-4.5 rounded-full border-2 border-outline-variant bg-surface-container;
+
+    .done & {
+      @apply border-primary bg-primary;
+    }
+
+    .current & {
+      @apply border-primary ring-4 ring-primary/20;
+    }
+  }
+  /* #endregion */
+
+  /* #region order-card.css */
+  /* One order in the buyer's list. The whole card is the link to the order */
+  .order-list {
+    @apply flex flex-col gap-3;
+  }
+
+  .order-card {
+    @apply relative grid gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 hover:border-primary/40
+    sm:grid-cols-[1fr_auto] sm:items-center;
+
+    &:has(.order-link:focus-visible) {
+      @apply outline-2 outline-offset-2 outline-primary;
+    }
+  }
+
+  .order-card-head {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+  }
+
+  .order-number {
+    @apply font-bold;
+  }
+
+  /* The link covers the card: click anywhere to open the order */
+  .order-link {
+    @apply after:absolute after:inset-0 focus-visible:outline-none;
+  }
+
+  .order-meta {
+    @apply text-sm text-muted;
+  }
+
+  .order-card-side {
+    @apply flex items-center justify-between gap-4 sm:flex-col sm:items-end;
+  }
+
+  .order-total {
+    @apply text-base font-bold tabular-nums;
+  }
+
+  /* Up to four small photos, then "+2" */
+  .thumbs {
+    @apply flex gap-2;
+  }
+
+  .thumb {
+    @apply flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-on-surface/5 text-xs font-medium text-muted;
+  }
+  /* #endregion */
+
+  /* #region package.css */
+  /* One seller's part of an order: it ships on its own, so it has its own status */
+  .package {
+    @apply flex flex-col gap-5 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+  }
+
+  .package-head {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .package-seller {
+    @apply flex min-w-0 flex-1 items-center gap-3;
+  }
+
+  .package-avatar {
+    @apply flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-on-primary;
+  }
+
+  .item-list {
+    @apply flex flex-col divide-y divide-outline-variant;
+  }
+
+  .item-row {
+    @apply flex items-center gap-4 py-3 first:pt-0 last:pb-0;
+  }
+
+  .item-body {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .item-name {
+    @apply truncate text-sm font-medium;
+  }
+
+  .item-qty {
+    @apply text-xs text-muted tabular-nums;
+  }
+
+  .item-price {
+    @apply text-sm font-medium tabular-nums;
+  }
+
+  /* Delivery method and tracking */
+  .package-note {
+    --icon-size: 1.25rem;
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-on-surface/5 px-3 py-2 text-sm;
+
+    code {
+      @apply font-mono text-xs;
+    }
+  }
+  /* #endregion */
+
+  /* #region order-summary.css */
+  .summary-card {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+  }
+
+  .summary-title {
+    @apply text-base font-bold;
+  }
+
+  /* Label at the start, amount at the end */
+  .summary-lines {
+    @apply flex flex-col gap-2 text-sm;
+
+    div {
+      @apply flex justify-between gap-4;
+    }
+
+    dt {
+      @apply text-muted;
+    }
+
+    dd {
+      @apply tabular-nums;
+    }
+  }
+
+  .summary-total {
+    @apply border-t border-outline-variant pt-3 text-base font-bold;
+
+    dt {
+      @apply text-on-surface;
+    }
+  }
+
+  .summary-discount {
+    @apply text-success;
+
+    dt {
+      @apply text-success;
+    }
+  }
+
+  .info-block {
+    --icon-size: 1.25rem;
+    @apply flex gap-3 text-sm;
+
+    > .icon {
+      @apply mt-0.5 text-muted;
+    }
+  }
+
+  .info-label {
+    @apply font-medium;
+  }
+
+  .info-text {
+    @apply text-muted;
+  }
+  /* #endregion */
+
+  /* #region stat-tiles.css */
+  /* The seller's three numbers, above the list */
+  .stat-tiles {
+    @apply grid grid-cols-3 gap-3;
+  }
+
+  .stat-tile {
+    @apply flex flex-col gap-1 rounded-lg border border-outline-variant bg-surface-container p-3 sm:p-4;
+  }
+
+  .stat-label {
+    @apply text-xs text-muted;
+  }
+
+  .stat-value {
+    @apply text-xl font-bold tabular-nums sm:text-2xl;
+  }
+  /* #endregion */
+
+  /* #region sales-list.css */
+  /* The seller's orders. Desktop: a row with columns. Phone: the same row as a small card.
+     Shared: the admin's Users and Orders lists use it too, with their own --row-columns */
+  .sales-list {
+    --row-columns: 7rem 7rem 1fr 5rem 6rem 8rem 7rem;
+    @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant bg-surface-container;
+  }
+
+  .sales-row {
+    @apply relative grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-3
+    lg:grid-cols-(--row-columns) lg:gap-y-0;
+
+    &:not(.sales-row-head):hover {
+      @apply bg-on-surface/5;
+    }
+  }
+
+  /* Column names: desktop only */
+  .sales-row-head {
+    @apply hidden text-xs font-bold tracking-wide text-muted uppercase lg:grid;
+  }
+
+  .sales-cell-muted {
+    @apply text-sm text-muted;
+  }
+
+  /* Phone: the status goes up beside the order number */
+  .sales-status {
+    @apply justify-self-end max-lg:col-start-2 max-lg:row-start-1 lg:justify-self-start;
+  }
+
+  .sales-total {
+    @apply justify-self-end text-sm font-medium tabular-nums lg:justify-self-start;
+  }
+
+  /* Date and item count: desktop only (the order page has them) */
+  .sales-wide-only {
+    @apply hidden lg:block;
+  }
+
+  /* The row's action stays above the row's link */
+  .sales-action {
+    @apply relative z-10 col-span-2 justify-self-start lg:col-span-1 lg:justify-self-end;
+  }
+  /* #endregion */
+}
+
+/* Demo only */
+@layer components {
+  .demo-tabs {
+    @apply flex w-fit flex-wrap gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  .thumb .art {
+    @apply w-3/4;
+  }
+
+  .dialog-panel {
+    @apply flex w-full max-w-md flex-col gap-5 rounded-xl border border-outline-variant bg-surface-container p-6 shadow-xl;
+  }
+
+  .dialog-title {
+    @apply text-lg font-bold;
+  }
+
+  .dialog-actions {
+    @apply flex justify-end gap-2;
+  }
+
+  .btn-danger {
+    @apply border-error text-error hover:bg-error/8;
+  }
+
+  .form-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply text-sm font-medium;
+  }
+
+  .form-hint {
+    @apply text-xs text-muted;
+  }
+
+  .empty-box {
+    --icon-size: 2rem;
+    @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center;
+
+    > .icon {
+      @apply text-muted;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+
+      // Stepper: steps before the current one are done (a check, and a click goes back); later ones wait.
+      const stepOrder = ["address", "delivery", "payment", "review"];
+      window.onTabSelect = (tab, tabsRoot) => {
+        const current = stepOrder.indexOf(tab.dataset.tab);
+        tabsRoot.querySelectorAll("[data-step-of]").forEach((step) => {
+          const index = stepOrder.indexOf(step.dataset.stepOf);
+          const circle = step.querySelector(".step-circle");
+          step.classList.toggle("done", index < current);
+          step.toggleAttribute("aria-current", index === current);
+          if (index === current) step.setAttribute("aria-current", "step");
+          step.disabled = index > current;
+          step.querySelector("[data-step-state]").textContent = index < current ? "completed" : index > current ? "not completed" : "";
+          circle.innerHTML = index < current ? '<svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>' : String(index + 1);
+        });
+      };
+      document.querySelectorAll("[data-tabs]").forEach((tabsRoot) => {
+        const selected = tabsRoot.querySelector("[role='tab'][aria-selected='true']");
+        if (selected) window.onTabSelect(selected, tabsRoot);
+      });
+
+      // Delivery: the chosen option goes into the summary and the Pay button.
+      document.addEventListener("change", (event) => {
+        const radio = event.target;
+        if (!radio.matches("[name^='delivery']")) return;
+        const root = radio.closest("[data-tabs]");
+        const price = +radio.value;
+        const total = `$${(165 + price).toFixed(2)}`;
+        root.querySelectorAll("[data-delivery-name]").forEach((el) => (el.textContent = radio.dataset.label));
+        root.querySelectorAll("[data-delivery-price]").forEach((el) => (el.textContent = price ? `$${price.toFixed(2)}` : "Free"));
+        root.querySelectorAll("[data-total]").forEach((el) => (el.textContent = total));
+      });
+
+      // Quantity: − and + stay between min and max.
+      function updateStepper(stepper) {
+        const input = stepper.querySelector("input");
+        stepper.querySelector("[data-step='-1']").disabled = +input.value <= +input.min;
+        stepper.querySelector("[data-step='1']").disabled = +input.value >= +input.max;
+      }
+      window.onDesignClick = (target) => {
+        if (!target.matches("[data-step]")) return;
+        const stepper = target.closest("[data-stepper]");
+        const input = stepper.querySelector("input");
+        input.value = Math.min(+input.max, Math.max(+input.min, +input.value + +target.dataset.step));
+        updateStepper(stepper);
+      };
+      document.querySelectorAll("[data-stepper]").forEach(updateStepper);

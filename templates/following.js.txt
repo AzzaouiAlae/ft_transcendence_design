@@ -1,0 +1,21 @@
+      // The page's own tabs: the active one gets the tint. "followers" and "followers-empty" are the Followers tab.
+      window.onTabSelect = (tab, tabsRoot) => {
+        const followers = tab.dataset.tab.startsWith("followers");
+        tabsRoot.querySelectorAll("[data-page-tab]").forEach((pageTab) => {
+          const on = (pageTab.dataset.pageTab === "followers") === followers;
+          pageTab.classList.toggle("active", on);
+          pageTab.setAttribute("aria-selected", String(on));
+          pageTab.tabIndex = on ? 0 : -1;
+        });
+      };
+
+      // Unfollow: the card leaves the list, the Following count goes down by 1.
+      window.onDesignClick = (target) => {
+        if (!target.matches("[data-unfollow]")) return;
+        const page = target.closest(".following-page");
+        target.closest(".follow-row").remove();
+        const count = page.querySelector("[data-page-tab='following'] .settings-count");
+        const left = Number(count.textContent) - 1;
+        count.textContent = String(left);
+        count.classList.toggle("hidden", left === 0);
+      };

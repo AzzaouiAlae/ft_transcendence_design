@@ -1,0 +1,253 @@
+/* Source of about.css. Don't edit about.css: run `node build.mjs about` (see README.md).
+   The page also loads profile.css (avatar, Foundations 21) and orders.css (filter chips, status chip,
+   demo tabs). This file has only the page's own parts, and the 5 person colors. */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./about.html";
+
+/* #region person-colors.css */
+/* One color per person, this page only (a new color: Foundations 17). Categorical: blue, teal, violet,
+   pink, green, in role order A to E. Light: white text on them, 5:1 or more. Dark: black text, 11:1 or more.
+   Never the color alone: the initials or the name are always beside it (Foundations 08) */
+@theme static {
+  --color-person-a: #1d4ed8;
+  --color-person-b: #0f766e;
+  --color-person-c: #6d28d9;
+  --color-person-d: #be185d;
+  --color-person-e: #4d7c0f;
+  --color-on-person: #ffffff;
+}
+
+@layer base {
+  .dark {
+    --color-person-a: #93c5fd;
+    --color-person-b: #5eead4;
+    --color-person-c: #c4b5fd;
+    --color-person-d: #f9a8d4;
+    --color-person-e: #bef264;
+    --color-on-person: #000000;
+  }
+}
+/* #endregion */
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant max-sm {
+  @container page (width < 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant max-lg {
+  @container page (width < 64rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region about-page.css */
+  /* Who we are, the team, who built what, then how to contact us. Big gaps between the groups (Foundations 13) */
+  .about-page {
+    @apply flex flex-col gap-12 lg:gap-16;
+  }
+
+  .about-intro {
+    @apply flex max-w-prose flex-col items-start gap-3;
+  }
+
+  .about-title {
+    @apply text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+  }
+
+  .about-lead {
+    @apply text-lg text-on-surface;
+  }
+
+  .about-stack {
+    @apply text-sm text-muted;
+  }
+
+  /* Where the project comes from, and who made the design: two short lines */
+  .about-facts {
+    @apply flex list-disc flex-col gap-1 ps-5 text-sm text-on-surface;
+
+    /* A link inside a sentence is underlined, not only colored (WCAG 1.4.1) */
+    a {
+      @apply rounded-sm font-medium text-primary underline underline-offset-4 hover:no-underline;
+    }
+  }
+
+  /* Contact us, the last section: the GitHub button, full width on phones like every main button there */
+  .about-github {
+    @apply flex flex-col items-start gap-2 max-sm:w-full;
+
+    & > .btn {
+      @apply max-sm:w-full;
+    }
+  }
+
+  .about-github-note {
+    @apply text-sm text-muted;
+  }
+  /* #endregion */
+
+  /* #region person.css */
+  /* .person-a … .person-e set --person; the parts below read it */
+  .person-a {
+    --person: var(--color-person-a);
+  }
+
+  .person-b {
+    --person: var(--color-person-b);
+  }
+
+  .person-c {
+    --person: var(--color-person-c);
+  }
+
+  .person-d {
+    --person: var(--color-person-d);
+  }
+
+  .person-e {
+    --person: var(--color-person-e);
+  }
+
+  /* The shared avatar (Foundations 21) in the person's color: the team cards */
+  .avatar.person-avatar {
+    @apply bg-(--person) text-on-person;
+  }
+
+  /* The initials on a feature row: a small avatar, 24px */
+  .owner-badge {
+    @apply flex size-6 shrink-0 items-center justify-center rounded-full bg-(--person) text-xs font-bold text-on-person;
+  }
+
+  /* The color dot before a name in the filter chips */
+  .person-dot {
+    @apply size-2.5 shrink-0 rounded-full bg-(--person);
+  }
+  /* #endregion */
+
+  /* #region feature-list.css */
+  /* Who built what: the filter chips (orders.css) on top, then one box per area */
+  .work {
+    @apply flex flex-col gap-10;
+  }
+
+  /* One area: Shop, Selling, Orders and payments, Account, Admin, Live, Platform */
+  .arch-tier {
+    @apply flex flex-col gap-3 rounded-lg border border-outline-variant p-3;
+  }
+
+  .arch-tier-title {
+    @apply text-base font-semibold;
+  }
+
+  /* App, Server or DevOps inside an area. A line above the second one */
+  .arch-layer {
+    @apply flex flex-col gap-2;
+
+    & + & {
+      @apply border-t border-outline-variant pt-3;
+    }
+  }
+
+  .arch-layer-title {
+    @apply text-sm font-semibold text-muted;
+  }
+
+  /* The rows: as many columns as fit, 12rem at least */
+  .arch-parts {
+    @apply grid grid-cols-[repeat(auto-fill,minmax(min(100%,12rem),1fr))] gap-2;
+  }
+
+  /* One row: the owners' color bars on the start edge, the name, the owners' initials */
+  .arch-part {
+    @apply flex min-h-11 items-center gap-2 overflow-hidden rounded-md border border-outline-variant bg-surface-container
+    py-1.5 pe-2 text-sm transition-opacity duration-200;
+
+    /* Not finished yet: dashed, and the status chip under the name */
+    &.in-progress {
+      @apply border-dashed;
+    }
+
+    /* A person is picked in the filter: the others' rows step back (Foundations 16, disabled look) */
+    &.faded {
+      @apply opacity-40;
+    }
+  }
+
+  /* One bar part per owner, top to bottom in role order */
+  .arch-bars {
+    @apply -my-1.5 flex w-1 shrink-0 flex-col self-stretch;
+
+    > span {
+      @apply flex-1 bg-(--person);
+    }
+  }
+
+  .arch-part-name {
+    @apply flex min-w-0 flex-1 flex-col items-start gap-1 font-medium wrap-break-word;
+  }
+
+  .arch-owners {
+    @apply flex shrink-0 gap-1;
+  }
+  /* #endregion */
+
+  /* #region team-card.css */
+  /* One person: the bordered box of the order and seller cards, no shadow, not a link.
+     The grid is the home page's .seller-grid (1 / 2 / 3 columns) */
+  .team-card {
+    @apply flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-4;
+  }
+
+  /* Avatar 64 (.avatar.md), the name and the role */
+  .team-head {
+    @apply flex items-center gap-3;
+  }
+
+  .team-head-text {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .team-name {
+    @apply font-semibold wrap-break-word;
+  }
+
+  /* "A · Tech Lead": the letter is the role's letter in the subject's team plan */
+  .team-role {
+    @apply text-sm font-medium text-primary;
+  }
+
+  .team-track {
+    @apply text-sm text-muted;
+  }
+
+  /* The GitHub name is the home page's .see-all link, at the bottom of the card */
+  .team-card > .see-all {
+    @apply mt-auto;
+  }
+  /* #endregion */
+}

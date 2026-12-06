@@ -1,0 +1,2761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft notifications</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="profile.css" rel="stylesheet" />
+    <link href="shop.css" rel="stylesheet" />
+    <link href="admin.css" rel="stylesheet" />
+    <link href="notifications.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the bell and its list</a>
+          <a href="#parts">02 parts</a>
+          <a href="#place">03 where the bell goes</a>
+          <a href="#badge">04 the badge</a>
+          <a href="#rows">05 cards and actions</a>
+          <a href="#notifications-page">06 the notifications page</a>
+          <a href="#page-rules">07 page rules</a>
+          <a href="#phone">08 phone</a>
+          <a href="#arabic">09 Arabic</a>
+          <a href="#changes">10 changes</a>
+          <a href="#components">11 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- The bell's open panel. The page script puts a copy in the bell of the page and of the phone. -->
+    <template id="notifications-template">
+      <section class="app-menu-panel notifications-panel" aria-label="Notifications" data-part="3 List">
+        <div class="notifications-head">
+          <h2 class="notifications-title" data-ar="الإشعارات">Notifications</h2>
+          <button class="btn btn-text" type="button" role="tabpanel" data-panel="unread" data-ar="تعليم الكل كمقروء">Mark all as read</button>
+        </div>
+        <hr class="divider my-1" />
+
+        <!-- Unread: 3 unread, then read ones. Every row links to its page -->
+        <ul class="notifications-list" role="tabpanel" data-panel="unread">
+          <li class="notification-row unread">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-receipt-long" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                <span class="notification-message">
+                  <bdi>Your order #12 was updated</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-20T09:55:00Z" data-ar="قبل 5 دقائق">5 minutes ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row" type="button" role="menuitem">
+                  <svg class="icon menu-icon" aria-hidden="true">
+                    <use href="#i-done" />
+                  </svg>
+                  <span data-ar="تعليم كمقروء">Mark as read</span>
+                </button>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row unread">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-inventory-2" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                <span class="notification-message">
+                  <bdi>Your product 'Desk lamp' was created</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-20T09:00:00Z" data-ar="قبل ساعة واحدة">1 hour ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row" type="button" role="menuitem">
+                  <svg class="icon menu-icon" aria-hidden="true">
+                    <use href="#i-done" />
+                  </svg>
+                  <span data-ar="تعليم كمقروء">Mark as read</span>
+                </button>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row unread">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-inventory-2" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                <span class="notification-message">
+                  <bdi data-ar="أضاف متجر تتابعه «Wireless headphones»">A shop you follow added “Wireless headphones”</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-20T07:00:00Z" data-ar="قبل 3 ساعات">3 hours ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row" type="button" role="menuitem">
+                  <svg class="icon menu-icon" aria-hidden="true">
+                    <use href="#i-done" />
+                  </svg>
+                  <span data-ar="تعليم كمقروء">Mark as read</span>
+                </button>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-key" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="notification-message">
+                  <bdi>Your API key 'Shop sync' was deleted</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-19T16:00:00Z" data-ar="أمس">yesterday</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-receipt-long" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="notification-message">
+                  <bdi>Your order #11 was created</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-17T12:00:00Z" data-ar="قبل 3 أيام">3 days ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- All read: no tint, no "Mark all as read" -->
+        <ul class="notifications-list" role="tabpanel" data-panel="read" hidden>
+          <li class="notification-row">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-receipt-long" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="notification-message">
+                  <bdi>Your order #12 was updated</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-20T09:55:00Z" data-ar="قبل 5 دقائق">5 minutes ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-inventory-2" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="notification-message">
+                  <bdi>Your product 'Desk lamp' was created</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-20T09:00:00Z" data-ar="قبل ساعة واحدة">1 hour ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-inventory-2" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="notification-message">
+                  <bdi data-ar="أضاف متجر تتابعه «Wireless headphones»">A shop you follow added “Wireless headphones”</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-20T07:00:00Z" data-ar="قبل 3 ساعات">3 hours ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-key" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="notification-message">
+                  <bdi>Your API key 'Shop sync' was deleted</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-19T16:00:00Z" data-ar="أمس">yesterday</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="notification-row">
+            <a class="notification-main" href="#">
+              <span class="notification-type" aria-hidden="true">
+                <svg class="icon">
+                  <use href="#i-receipt-long" />
+                </svg>
+              </span>
+              <span class="notification-text">
+                <span class="notification-message">
+                  <bdi>Your order #11 was created</bdi>
+                </span>
+                <time class="notification-time" datetime="2026-11-17T12:00:00Z" data-ar="قبل 3 أيام">3 days ago</time>
+              </span>
+            </a>
+            <div class="app-menu notification-menu">
+              <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-more-vert" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" role="menu" hidden>
+                <button class="menu-row danger" type="button" role="menuitem">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-delete" />
+                  </svg>
+                  <span data-ar="حذف">Delete</span>
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- No notifications -->
+        <div class="notifications-empty" role="tabpanel" data-panel="empty" hidden>
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-notifications" />
+          </svg>
+          <p class="notifications-empty-title" data-ar="لا إشعارات بعد">No notifications yet</p>
+          <p class="notifications-empty-lead" data-ar="عندما تنشئ منتجًا أو طلبًا أو تغيّره أو تحذفه، تراه هنا.">When you create, change or delete a product or an order, you see it here.</p>
+        </div>
+
+        <!-- "See all": opens /notifications. Not shown when there is none -->
+        <div class="notifications-foot" role="tabpanel" data-panel="unread read">
+          <hr class="divider my-1" />
+          <a class="see-all notifications-see-all" href="#">
+            <span data-ar="عرض الكل">See all</span>
+            <svg class="icon flip-rtl" aria-hidden="true">
+              <use href="#i-arrow-forward" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </template>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Notifications</h1>
+          <p class="demo-lead">
+            The bell in the header, for a signed-in user, the short list it opens, and the notifications page
+            (<code>/notifications</code>). The backend sends a notification for every create, update and delete (the subject's
+            notification module).
+          </p>
+          <ol class="rules">
+            <li><b>Signed in only.</b> A visitor has no notifications, so a visitor has no bell.</li>
+            <li><b>Just before the cart, on every screen.</b> Desktop and phone: the same place, next to the cart.</li>
+            <li><b>The unread count, with the cart's badge.</b> Hidden at 0, "9+" above 9. The count is in the bell's label too.</li>
+            <li><b>The app's menu.</b> The list opens in the menu panel under the bell. No new card, no new shadow.</li>
+            <li><b>A card links to its page.</b> Each notification is its own card: a type icon, the message, how long ago, and a primary tint and start line while unread. A click opens the order, the product or the settings page.</li>
+            <li><b>Never load them all.</b> The bell's list shows the newest 5. "See all" opens the page, which loads 10 at a time.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The bell and its list</h2>
+          <p class="demo-lead">
+            Desktop width, signed in, the list open. The buttons switch between some unread, all read, and none. The bell opens
+            and closes the list. The list has the newest 5, then "See all". Try Dark mode, العربية and Show parts.
+          </p>
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Which notifications">
+              <button type="button" role="tab" aria-selected="true" data-tab="unread" data-badge="3">3 unread</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="read" data-badge="0">All read</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="empty" data-badge="0">No notifications</button>
+            </div>
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span>souqcraft.local</span>
+              </div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+                <div class="page-content">
+                  <!-- 4 The page under the list -->
+                  <section class="section" data-part="4 Page">
+                    <div class="section-head">
+                      <h2 class="section-title" data-ar="اكتشف">Discover</h2>
+                    </div>
+                    <ul class="product-grid">
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-muted">
+                            <svg class="art" aria-hidden="true">
+                              <use href="#art-phone" />
+                            </svg>
+                          </div>
+                          <div class="product-info">
+                            <h3 class="product-name">
+                              <a class="product-link" href="#">Smartphone, 128 GB</a>
+                            </h3>
+                            <p class="product-seller">Aicha · Casablanca</p>
+                            <p class="product-price">$320.00</p>
+                          </div>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-primary">
+                            <svg class="art" aria-hidden="true">
+                              <use href="#art-headphones" />
+                            </svg>
+                          </div>
+                          <div class="product-info">
+                            <h3 class="product-name">
+                              <a class="product-link" href="#">Wireless headphones</a>
+                            </h3>
+                            <p class="product-seller">Karim · Rabat</p>
+                            <p class="product-price">$79.00</p>
+                          </div>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-muted">
+                            <svg class="art" aria-hidden="true">
+                              <use href="#art-bag" />
+                            </svg>
+                          </div>
+                          <div class="product-info">
+                            <h3 class="product-name">
+                              <a class="product-link" href="#">Leather backpack</a>
+                            </h3>
+                            <p class="product-seller">Youssef · Fes</p>
+                            <p class="product-price">$54.00</p>
+                          </div>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-primary">
+                            <svg class="art" aria-hidden="true">
+                              <use href="#art-shoe" />
+                            </svg>
+                          </div>
+                          <div class="product-info">
+                            <h3 class="product-name">
+                              <a class="product-link" href="#">Running shoes</a>
+                            </h3>
+                            <p class="product-seller">Salma · Tangier</p>
+                            <p class="product-price">$60.00</p>
+                          </div>
+                        </article>
+                      </li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts the numbers on the page.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Part</th>
+                  <th>Its job</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="part-number">1</span></td>
+                  <td><b>Header</b></td>
+                  <td>The shared header, signed in. The bell sits just before the cart</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">2</span></td>
+                  <td><b>Bell and badge</b></td>
+                  <td>Opens and closes the list. The cart's badge with the unread count, "9+" above 9, none at 0. The count is in its <code>aria-label</code> too</td>
+                  <td>the new count endpoint (one number, no list), then live: the realtime hub's <code>ReceivedNotification</code></td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">3</span></td>
+                  <td><b>List</b></td>
+                  <td>Title, "Mark all as read", the newest 5, then "See all". Each notification is a card: the type icon, the message, how long ago, a tint and a primary start line while unread. The card is a link to its page. A ⋮ menu at its end: Mark as read (unread only), Delete</td>
+                  <td><code>GET api/notifications?pageIndex=1&amp;pageSize=5</code> when the list opens; <code>PUT api/notifications/{id}/read</code>; <code>DELETE api/notifications/{id}</code></td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">4</span></td>
+                  <td><b>Page</b></td>
+                  <td>Any page. The list opens on top of it</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">5</span></td>
+                  <td><b>See all</b></td>
+                  <td>Opens the notifications page (section 06). Not shown when there is none</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">A notification is <code>Id</code>, <code>Message</code>, <code>IsRead</code>, <code>CreatedAt</code>, <code>Type</code> and <code>EntityId</code> (the last two are asked from the backend, section 10). The message is the API's own text: the app shows it as it is. The list is a page of the paged API: <code>{ pageIndex, pageSize, count, data }</code>, the same shape as the products.</p>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="place">
+          <h2 class="demo-title">03 · Where the bell goes</h2>
+          <p class="demo-lead">Just before the cart, on desktop and on phones. The cart never moves.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Who, where</th>
+                  <th>The end of the header, in order</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Visitor, desktop</td>
+                  <td>theme, language, cart | Log in, Register</td>
+                </tr>
+                <tr>
+                  <td>Visitor, phone</td>
+                  <td>cart, menu</td>
+                </tr>
+                <tr>
+                  <td>Signed in, desktop</td>
+                  <td>theme, language, <b>bell</b>, cart | avatar</td>
+                </tr>
+                <tr>
+                  <td>Signed in, phone</td>
+                  <td><b>bell</b>, cart, menu</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="rules">
+            <li><b>The cart keeps its place.</b> The cart is in every header, signed in or not. The bell comes only after you sign in. Before the cart, it is added on the side of the page links, and the cart stays where people already look for it.</li>
+            <li><b>The cart stays next to the edge on phones.</b> Bell, cart, menu: the cart is still second from the end, as for a visitor.</li>
+            <li><b>Outside the phone menu.</b> Like the cart, the bell is outside <code>.nav-tools</code> and <code>.auth-links</code>, so it shows under lg too. A number you have to open a menu to see is easy to miss.</li>
+            <li><b>Same button as the cart.</b> The round 40px icon button, icon 24, the same <code>aria-label</code> pattern: "Notifications, 3 unread". Its badge is the cart's badge (section 04).</li>
+          </ol>
+          <h3 class="text-lg font-bold">How you reach the page</h3>
+          <ol class="rules">
+            <li><b>"See all", at the bottom of the bell's list.</b> The one way in from the app.</li>
+            <li><b>No "Notifications" row in the user menu or the phone menu.</b> The bell is already in the bar at every width, one tap away, with its count. A row would be a second door to the same place.</li>
+            <li><b>The user menu stays about the account.</b> Profile, Settings, Admin (admins), Log out. The phone menu keeps the same rows.</li>
+            <li><b>The URL works on its own.</b> <code>/notifications</code> can be typed or kept as a bookmark. Signed out, the auth guard sends you to Log in, then back.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="badge">
+          <h2 class="demo-title">04 · The badge</h2>
+          <p class="demo-lead">The bell shows the unread count in the cart's badge.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">0 unread, 3 unread, 12 unread, then the cart</span>
+              <div class="demo-badges">
+                <button class="icon-btn" type="button" aria-label="Notifications">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-notifications" />
+                  </svg>
+                </button>
+                <button class="icon-btn" type="button" aria-label="Notifications, 3 unread">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-notifications" />
+                  </svg>
+                  <span class="badge" dir="ltr">3</span>
+                </button>
+                <button class="icon-btn" type="button" aria-label="Notifications, 12 unread">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-notifications" />
+                  </svg>
+                  <span class="badge" dir="ltr">9+</span>
+                </button>
+                <a class="icon-btn" href="#" aria-label="Shopping cart, 2 items">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-shopping-cart" />
+                  </svg>
+                  <span class="badge" dir="ltr">2</span>
+                </a>
+              </div>
+              <figcaption class="demo-caption">No badge at 0. The count from 1, "9+" above 9. The cart next to it: the same badge.</figcaption>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">The rules</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li>One badge for the bell and the cart: <code>.badge</code> (home.css). 20px high, round, primary, <code>text-xs</code>, on the button's top end corner.</li>
+                <li>Hidden at 0. "9+" above 9: the badge never grows past two characters.</li>
+                <li><code>dir="ltr"</code> on the badge, so Arabic shows "9+", not "+9".</li>
+                <li>The count is also in the button's <code>aria-label</code>: "Notifications, 3 unread". A screen reader reads the label.</li>
+              </ul>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="rows">
+          <h2 class="demo-title">05 · Cards and actions</h2>
+          <p class="demo-lead">The list in the app's menu panel, 384px wide. One card per notification, 8px apart. Text 14px, the message on 2 lines at most. Each card links to its page. A ⋮ button at the card's end opens a menu: Mark as read (unread only), then Delete in red.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">The first card under the pointer</span>
+              <section class="app-menu-panel notifications-panel demo-panel" aria-label="Notifications">
+                <div class="notifications-head">
+                  <h2 class="notifications-title" data-ar="الإشعارات">Notifications</h2>
+                  <button class="btn btn-text" type="button" data-ar="تعليم الكل كمقروء">Mark all as read</button>
+                </div>
+                <hr class="divider my-1" />
+                <ul class="notifications-list overflow-visible">
+                  <li class="notification-row unread demo-hover">
+                    <a class="notification-main" href="#">
+                      <span class="notification-type" aria-hidden="true">
+                        <svg class="icon">
+                          <use href="#i-receipt-long" />
+                        </svg>
+                      </span>
+                      <span class="notification-text">
+                        <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                        <span class="notification-message">
+                          <bdi>Your order #12 was updated</bdi>
+                        </span>
+                        <time class="notification-time" datetime="2026-11-20T09:55:00Z" data-ar="قبل 5 دقائق">5 minutes ago</time>
+                      </span>
+                    </a>
+                    <div class="app-menu notification-menu">
+                      <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu" hidden>
+                        <button class="menu-row" type="button" role="menuitem">
+                          <svg class="icon menu-icon" aria-hidden="true">
+                            <use href="#i-done" />
+                          </svg>
+                          <span data-ar="تعليم كمقروء">Mark as read</span>
+                        </button>
+                        <button class="menu-row danger" type="button" role="menuitem">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-delete" />
+                          </svg>
+                          <span data-ar="حذف">Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="notification-row">
+                    <a class="notification-main" href="#">
+                      <span class="notification-type" aria-hidden="true">
+                        <svg class="icon">
+                          <use href="#i-key" />
+                        </svg>
+                      </span>
+                      <span class="notification-text">
+                        <span class="notification-message">
+                          <bdi>Your API key 'Shop sync' was deleted</bdi>
+                        </span>
+                        <time class="notification-time" datetime="2026-11-19T16:00:00Z" data-ar="أمس">yesterday</time>
+                      </span>
+                    </a>
+                    <div class="app-menu notification-menu">
+                      <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu" hidden>
+                        <button class="menu-row danger" type="button" role="menuitem">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-delete" />
+                          </svg>
+                          <span data-ar="حذف">Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="notification-row">
+                    <div class="notification-main">
+                      <span class="notification-type" aria-hidden="true">
+                        <svg class="icon">
+                          <use href="#i-inventory-2" />
+                        </svg>
+                      </span>
+                      <span class="notification-text">
+                        <span class="notification-message">
+                          <bdi>Your product 'Football, size 5' was deleted</bdi>
+                        </span>
+                        <time class="notification-time" datetime="2026-11-10T08:00:00Z" data-ar="10 نوفمبر">10 Nov</time>
+                      </span>
+                    </div>
+                    <div class="app-menu notification-menu">
+                      <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu" hidden>
+                        <button class="menu-row danger" type="button" role="menuitem">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-delete" />
+                          </svg>
+                          <span data-ar="حذف">Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+              <figcaption class="demo-caption">The pointer is on the first card (unread): the whole card darkens, its ⋮ too. The second card is read and links to the API keys page: its menu has only Delete. The third card's product was deleted: no link, no hover background.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">The first card's ⋮ menu, open</span>
+              <section class="app-menu-panel notifications-panel demo-panel" aria-label="Notifications">
+                <div class="notifications-head">
+                  <h2 class="notifications-title" data-ar="الإشعارات">Notifications</h2>
+                  <button class="btn btn-text" type="button" data-ar="تعليم الكل كمقروء">Mark all as read</button>
+                </div>
+                <hr class="divider my-1" />
+                <ul class="notifications-list overflow-visible">
+                  <li class="notification-row unread">
+                    <a class="notification-main" href="#">
+                      <span class="notification-type" aria-hidden="true">
+                        <svg class="icon">
+                          <use href="#i-receipt-long" />
+                        </svg>
+                      </span>
+                      <span class="notification-text">
+                        <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                        <span class="notification-message">
+                          <bdi>Your order #12 was updated</bdi>
+                        </span>
+                        <time class="notification-time" datetime="2026-11-20T09:55:00Z" data-ar="قبل 5 دقائق">5 minutes ago</time>
+                      </span>
+                    </a>
+                    <div class="app-menu notification-menu">
+                      <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="true" data-row-menu>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu">
+                        <button class="menu-row" type="button" role="menuitem">
+                          <svg class="icon menu-icon" aria-hidden="true">
+                            <use href="#i-done" />
+                          </svg>
+                          <span data-ar="تعليم كمقروء">Mark as read</span>
+                        </button>
+                        <button class="menu-row danger" type="button" role="menuitem">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-delete" />
+                          </svg>
+                          <span data-ar="حذف">Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="notification-row">
+                    <a class="notification-main" href="#">
+                      <span class="notification-type" aria-hidden="true">
+                        <svg class="icon">
+                          <use href="#i-key" />
+                        </svg>
+                      </span>
+                      <span class="notification-text">
+                        <span class="notification-message">
+                          <bdi>Your API key 'Shop sync' was deleted</bdi>
+                        </span>
+                        <time class="notification-time" datetime="2026-11-19T16:00:00Z" data-ar="أمس">yesterday</time>
+                      </span>
+                    </a>
+                    <div class="app-menu notification-menu">
+                      <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu" hidden>
+                        <button class="menu-row danger" type="button" role="menuitem">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-delete" />
+                          </svg>
+                          <span data-ar="حذف">Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="notification-row">
+                    <div class="notification-main">
+                      <span class="notification-type" aria-hidden="true">
+                        <svg class="icon">
+                          <use href="#i-inventory-2" />
+                        </svg>
+                      </span>
+                      <span class="notification-text">
+                        <span class="notification-message">
+                          <bdi>Your product 'Football, size 5' was deleted</bdi>
+                        </span>
+                        <time class="notification-time" datetime="2026-11-10T08:00:00Z" data-ar="10 نوفمبر">10 Nov</time>
+                      </span>
+                    </div>
+                    <div class="app-menu notification-menu">
+                      <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu" hidden>
+                        <button class="menu-row danger" type="button" role="menuitem">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-delete" />
+                          </svg>
+                          <span data-ar="حذف">Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+              <figcaption class="demo-caption">Mark as read (unread cards only), then Delete in red. In the bell this panel is fixed and placed at the ⋮ (under it, or above it near the bottom of the screen), so the scrolling list never cuts it. Demo only: this list does not scroll, so here the panel simply sits under the ⋮.</figcaption>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">Rules</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Type</b>: a 40px circle at the row's start (<code>bg-on-surface/8</code>, the same for every type), icon 20 in <code>text-on-surface/70</code> (4.4:1 or more on the circle, light and dark, also on the unread tint; 3:1 is enough for an icon). The icon says the type, not a color. Hidden from screen readers: the message already says it.</li>
+                <li><b>One card per notification</b>: the "Card" of Foundations 03 (<code>bg-surface-container</code>, <code>border border-outline-variant</code>, <code>rounded-lg</code>, no shadow), <code>p-1</code> inside. 8px between cards (<code>gap-2</code>). No box around the list, no line between cards.</li>
+                <li><b>Unread</b>: the notice of Foundations 09: the primary tint (<code>bg-primary/10</code>) and a 2px primary line on the start side (<code>border-s-2 border-s-primary</code>; on the right in Arabic). The message in <code>font-medium</code>. A hidden "Unread:" for screen readers. Not color alone: the start line is twice as thick as the other sides, and the weight changes too.</li>
+                <li><b>No dot</b>: the start line already marks the card. The dot would say the same thing twice, and its 20px goes back to the message.</li>
+                <li><b>Time on the tint</b>: <code>text-on-surface/70</code>. <code>text-muted</code> on the tint is 4.1:1 in light mode, under the 4.5:1 of WCAG 1.4.3. On-surface/70 is 5.8:1 light and 6.1:1 dark (5.2:1 or more with the hover). The message is 10.8:1 or more.</li>
+                <li><b>Read</b>: the plain card, normal weight, time <code>text-sm text-muted</code>.</li>
+                <li><b>The whole card is a link</b> to its page (table below), like the product card (Home page): the link's layer (<code>after:absolute after:inset-0</code>) covers the card, and the actions sit above it. Click it: the page opens, the card becomes read (<code>PUT api/notifications/{id}/read</code>) and the list closes. Hover anywhere on the card, the actions too: <code>bg-on-surface/8</code> over the whole card. Keyboard: the shared focus ring around the whole card (<code>outline-2 outline-offset-2 outline-primary</code>), as on the product card.</li>
+                <li><b>The item is gone</b> (for example a deleted product): no link. A plain card, no hover background, no pointer; its ⋮ menu has only Delete.</li>
+                <li><b>Opening the list marks nothing.</b> You still see which ones are new.</li>
+                <li><b>⋮ menu, on every screen</b> (mouse, touch, phone): a ⋮ icon button (<code>more_vert</code>, <code>aria-label</code> "More actions", round 40px, <code>text-muted</code>) at the card's end, in the middle of its height. It sits above the link's layer, so it never opens the page. It opens the app's menu with the user menu's rows (<code>.menu-row</code>: 48px, text 16px, icon 20): "Mark as read" (icon <code>done</code>, unread cards only), then "Delete" in red (<code>.menu-row.danger</code>, like Log out).</li>
+                <li><b>In the bell, the ⋮ menu is never cut</b>: the list scrolls, and a menu inside it would be clipped. So its panel is <code>position: fixed</code>, placed at the ⋮ button when it opens: under it, or above it when the screen has no room under it. It lines up with the button's end side (left in Arabic). It closes when the list scrolls or the window changes size. This is what a menu "overlay" does (for example the Angular CDK overlay with a connected position and a fallback). On the page nothing scrolls inside, so there the menu is the app's menu as it is.</li>
+                <li><b>Read card</b>: its ⋮ menu has only Delete.</li>
+                <li><b>Delete</b>: the row goes at once, no confirmation: a notification is small and nothing else depends on it. If the request fails, the row comes back and a toast says why (Foundations 19).</li>
+                <li><b>Mark all as read</b>: the shared text button, in the head. Shown only while something is unread. The bell's badge goes away.</li>
+                <li><b>Time</b>: how long ago, in the app's language, from <code>CreatedAt</code> (the browser's <code>Intl.RelativeTimeFormat</code>, no package): "5 minutes ago", "yesterday". After 7 days, the date: "12 Nov".</li>
+                <li><b>Order</b>: newest first, as the API sends them. Only the newest 5 (<code>pageSize=5</code>). The panel never goes past the bottom of the screen, so the page never scrolls for it. On a short screen only the list scrolls inside the panel; the head and "See all" stay.</li>
+                <li><b>No "Today" and "Earlier" in the bell.</b> 5 rows and their times are enough, and the panel's height is short. The page has them (section 06).</li>
+                <li><b>See all</b>: the home page's "See all" link, as wide as the panel and 44px tall, under a divider. It opens <code>/notifications</code> and closes the list. Shown when there is at least one notification.</li>
+                <li><b>The list stays open</b> on "Mark all as read" and inside a card's ⋮ menu. It closes when a card opens its page, with the bell, a click outside, or Esc (the app's menu). Esc closes the ⋮ menu first.</li>
+                <li><b>Loading</b>: the first open shows the head and "Loading" (<code>nav.loading</code>) in muted text. <b>Error</b>: "Could not load notifications" and a "Try again" text button, in the same place as the empty state.</li>
+              </ul>
+            </figure>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th><code>Type</code></th>
+                  <th>Icon</th>
+                  <th>The row opens</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Order</code></td>
+                  <td><code>receipt_long</code></td>
+                  <td><code>/orders/{EntityId}</code></td>
+                </tr>
+                <tr>
+                  <td><code>Product</code></td>
+                  <td><code>inventory_2</code></td>
+                  <td><code>/shop/{EntityId}</code></td>
+                </tr>
+                <tr>
+                  <td><code>NewProduct</code> (a shop you follow added a product; the API sends <code>referenceId</code> and <code>referenceName</code>)</td>
+                  <td><code>inventory_2</code></td>
+                  <td><code>/shop/{referenceId}</code></td>
+                </tr>
+                <tr>
+                  <td><code>ApiKey</code></td>
+                  <td><code>key</code></td>
+                  <td><code>/account/settings/api-keys</code></td>
+                </tr>
+                <tr>
+                  <td><code>Account</code></td>
+                  <td><code>security</code></td>
+                  <td><code>/account/settings/security</code></td>
+                </tr>
+                <tr>
+                  <td>Order or Product, item gone (no <code>EntityId</code>)</td>
+                  <td>the same icon</td>
+                  <td>nothing: a plain row</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Size</th>
+                  <th>From</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bell</td>
+                  <td>round 40px, icon 24</td>
+                  <td>shared icon button, like the cart</td>
+                </tr>
+                <tr>
+                  <td>Badge</td>
+                  <td>20px high (<code>h-5 min-w-5</code>), round, primary, <code>text-xs</code>; "9+" above 9; <code>dir="ltr"</code></td>
+                  <td>the icon button's badge (the cart's), <code>.badge</code></td>
+                </tr>
+                <tr>
+                  <td>Panel</td>
+                  <td>384px wide (<code>w-96</code>), never past the bottom of the screen: at most <code>min(40rem, 100dvh - var(--header-height) - 0.75rem)</code> (the screen under the sticky header, minus the 4px top margin and an 8px gap; 40rem on tall screens; the 5 demo cards need about 502px). Shorter screens: only the list scrolls, the head and "See all" stay; <code>rounded-lg</code>, border, <code>bg-surface-container</code>, <code>shadow-lg</code>, <code>p-1</code></td>
+                  <td>the app's menu panel</td>
+                </tr>
+                <tr>
+                  <td>Head</td>
+                  <td>title <code>text-base font-medium</code>; Mark all as read 44px</td>
+                  <td>shared text button</td>
+                </tr>
+                <tr>
+                  <td>Card</td>
+                  <td><code>rounded-lg</code>, <code>border border-outline-variant</code>, <code>bg-surface-container</code>, <code>p-1</code>, 8px apart; unread <code>bg-primary/10</code> + <code>border-s-2 border-s-primary</code></td>
+                  <td>the Card of Foundations 03; unread = the notice of Foundations 09</td>
+                </tr>
+                <tr>
+                  <td>Link in the card</td>
+                  <td><code>min-h-12</code>, <code>px-3 py-2</code>, <code>gap-3</code>; bell: message <code>text-sm</code> on 2 lines at most (<code>line-clamp-2</code>), time <code>text-xs</code>; page: <code>text-base</code>, time <code>text-sm</code>; covers the card (<code>after:absolute after:inset-0</code>); card hover <code>bg-on-surface/8</code></td>
+                  <td>the product card's link (Home page)</td>
+                </tr>
+                <tr>
+                  <td>Type</td>
+                  <td>40px circle (<code>size-10 rounded-full</code>), <code>bg-on-surface/8</code>, icon 20 <code>text-on-surface/70</code></td>
+                  <td>the 40px of the icon button and the avatar</td>
+                </tr>
+                <tr>
+                  <td>Mark as read, Delete</td>
+                  <td>⋮ menu rows: <code>h-12 text-base</code>, icon 20 (<code>done</code>, <code>delete</code>); Delete <code>text-error</code></td>
+                  <td>the app's menu, the user menu's rows (Admin page, section 07)</td>
+                </tr>
+                <tr>
+                  <td>⋮</td>
+                  <td>round 40px, icon 24 (<code>more_vert</code>), <code>text-muted</code>; every screen; in the bell its menu panel is <code>fixed</code></td>
+                  <td>shared icon button</td>
+                </tr>
+                <tr>
+                  <td>See all</td>
+                  <td><code>min-h-11</code>, full width, <code>text-sm font-medium text-primary</code>, arrow 18</td>
+                  <td>the home page's "See all" link (<code>.see-all</code>)</td>
+                </tr>
+                <tr>
+                  <td>Empty</td>
+                  <td>icon 48 muted, title <code>text-base font-medium</code>, one line <code>text-sm text-muted</code>; no box, no button</td>
+                  <td>the shop's empty state, smaller</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="notifications-page">
+          <h2 class="demo-title">06 · The notifications page</h2>
+          <p class="demo-lead">
+            <code>/notifications</code>, signed in only. Every notification, 10 a page, newest first.
+            The head (title, All and Unread tabs, "Mark all as read") and the paginator are as wide as the page.
+            The list is in the middle: one card per notification, under "Today" and "Earlier".
+            The buttons switch between seven moments of the page. The tabs in the page work too.
+            Try Dark mode, العربية and Show parts.
+          </p>
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Which page state">
+              <button type="button" role="tab" aria-selected="true" data-tab="unread" data-badge="3" data-all="43" data-unread="3" data-url="notifications">3 unread</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="read" data-badge="0" data-all="43" data-unread="0" data-url="notifications">All read</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="filter" data-badge="3" data-all="43" data-unread="3" data-url="notifications?show=unread">Unread tab</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="filter-empty" data-badge="0" data-all="43" data-unread="0" data-url="notifications?show=unread">No unread left</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="empty" data-badge="0" data-url="notifications">No notifications</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="loading" data-badge="3" data-url="notifications">Loading</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="error" data-badge="3" data-url="notifications">Error</button>
+            </div>
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span>souqcraft.local/notifications</span>
+              </div>
+
+              <div id="page-mock" class="main-container @container/page" data-ui data-page-mock>
+              {{HEADER}}
+
+                <div class="page-content">
+                  <div class="notifications-page">
+                    <!-- The head: as wide as the page. Title on the start side, tabs and "Mark all as read" on the end side -->
+                    <div class="notifications-page-head">
+                      <h1 class="notifications-page-title" data-ar="الإشعارات" data-part="2 Title">Notifications</h1>
+                      <div class="notifications-tools" role="tabpanel" data-panel="unread read filter filter-empty loading error" data-part="3 Tabs">
+                        <div class="row-tabs" role="tablist" aria-label="Show">
+                          <button class="settings-link row-tab active" type="button" role="tab" aria-selected="true" data-tab="unread" data-page-tab="all">
+                            <span data-ar="الكل">All</span>
+                            <span class="settings-count" data-count="all">43</span>
+                          </button>
+                          <button class="settings-link row-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="filter" data-page-tab="unread">
+                            <span data-ar="غير المقروءة">Unread</span>
+                            <span class="settings-count" data-count="unread">3</span>
+                          </button>
+                        </div>
+                        <button class="btn btn-text" type="button" role="tabpanel" data-panel="unread filter" data-ar="تعليم الكل كمقروء">Mark all as read</button>
+                      </div>
+                    </div>
+
+                    <div class="notifications-results">
+                      <!-- The list: one card per notification, in the middle of the page -->
+                      <section class="notifications-column" aria-label="Notifications" role="tabpanel" data-panel="unread read filter filter-empty loading error" data-part="4 List">
+                        <div class="notifications-groups" role="tabpanel" data-panel="unread">
+                          <div class="notifications-group">
+                            <h2 class="notifications-group-title" id="today-unread" data-ar="اليوم">Today</h2>
+                            <ul class="notifications-list notifications-page-list" aria-labelledby="today-unread">
+                              <li class="notification-row unread">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-receipt-long" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                                    <span class="notification-message">
+                                      <bdi>Your order #12 was updated</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T09:55:00Z" data-ar="قبل 5 دقائق">5 minutes ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row" type="button" role="menuitem">
+                                      <svg class="icon menu-icon" aria-hidden="true">
+                                        <use href="#i-done" />
+                                      </svg>
+                                      <span data-ar="تعليم كمقروء">Mark as read</span>
+                                    </button>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row unread">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                                    <span class="notification-message">
+                                      <bdi>Your product 'Desk lamp' was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T09:00:00Z" data-ar="قبل ساعة واحدة">1 hour ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row" type="button" role="menuitem">
+                                      <svg class="icon menu-icon" aria-hidden="true">
+                                        <use href="#i-done" />
+                                      </svg>
+                                      <span data-ar="تعليم كمقروء">Mark as read</span>
+                                    </button>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row unread">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                                    <span class="notification-message">
+                                      <bdi data-ar="أضاف متجر تتابعه «Wireless headphones»">A shop you follow added “Wireless headphones”</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T07:00:00Z" data-ar="قبل 3 ساعات">3 hours ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row" type="button" role="menuitem">
+                                      <svg class="icon menu-icon" aria-hidden="true">
+                                        <use href="#i-done" />
+                                      </svg>
+                                      <span data-ar="تعليم كمقروء">Mark as read</span>
+                                    </button>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="notifications-group">
+                            <h2 class="notifications-group-title" id="earlier-unread" data-ar="أقدم">Earlier</h2>
+                            <ul class="notifications-list notifications-page-list" aria-labelledby="earlier-unread">
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-key" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your API key 'Shop sync' was deleted</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-19T16:00:00Z" data-ar="أمس">yesterday</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-receipt-long" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your order #11 was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-17T12:00:00Z" data-ar="قبل 3 أيام">3 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-security" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Two-factor authentication was turned on</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-16T10:00:00Z" data-ar="قبل 4 أيام">4 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your product 'Leather backpack' was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-15T14:00:00Z" data-ar="قبل 5 أيام">5 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-receipt-long" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your order #10 was updated</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-14T09:00:00Z" data-ar="قبل 6 أيام">6 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-key" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your API key 'Shop sync' was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-12T08:00:00Z" data-ar="12 نوفمبر">12 Nov</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <div class="notification-main">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your product 'Football, size 5' was deleted</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-10T08:00:00Z" data-ar="10 نوفمبر">10 Nov</time>
+                                  </span>
+                                </div>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="notifications-groups" role="tabpanel" data-panel="read" hidden>
+                          <div class="notifications-group">
+                            <h2 class="notifications-group-title" id="today-read" data-ar="اليوم">Today</h2>
+                            <ul class="notifications-list notifications-page-list" aria-labelledby="today-read">
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-receipt-long" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your order #12 was updated</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T09:55:00Z" data-ar="قبل 5 دقائق">5 minutes ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your product 'Desk lamp' was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T09:00:00Z" data-ar="قبل ساعة واحدة">1 hour ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi data-ar="أضاف متجر تتابعه «Wireless headphones»">A shop you follow added “Wireless headphones”</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T07:00:00Z" data-ar="قبل 3 ساعات">3 hours ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="notifications-group">
+                            <h2 class="notifications-group-title" id="earlier-read" data-ar="أقدم">Earlier</h2>
+                            <ul class="notifications-list notifications-page-list" aria-labelledby="earlier-read">
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-key" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your API key 'Shop sync' was deleted</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-19T16:00:00Z" data-ar="أمس">yesterday</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-receipt-long" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your order #11 was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-17T12:00:00Z" data-ar="قبل 3 أيام">3 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-security" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Two-factor authentication was turned on</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-16T10:00:00Z" data-ar="قبل 4 أيام">4 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your product 'Leather backpack' was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-15T14:00:00Z" data-ar="قبل 5 أيام">5 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-receipt-long" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your order #10 was updated</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-14T09:00:00Z" data-ar="قبل 6 أيام">6 days ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-key" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your API key 'Shop sync' was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-12T08:00:00Z" data-ar="12 نوفمبر">12 Nov</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row">
+                                <div class="notification-main">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="notification-message">
+                                      <bdi>Your product 'Football, size 5' was deleted</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-10T08:00:00Z" data-ar="10 نوفمبر">10 Nov</time>
+                                  </span>
+                                </div>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="notifications-groups" role="tabpanel" data-panel="filter" hidden>
+                          <div class="notifications-group">
+                            <h2 class="notifications-group-title" id="today-filter" data-ar="اليوم">Today</h2>
+                            <ul class="notifications-list notifications-page-list" aria-labelledby="today-filter">
+                              <li class="notification-row unread">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-receipt-long" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                                    <span class="notification-message">
+                                      <bdi>Your order #12 was updated</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T09:55:00Z" data-ar="قبل 5 دقائق">5 minutes ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row" type="button" role="menuitem">
+                                      <svg class="icon menu-icon" aria-hidden="true">
+                                        <use href="#i-done" />
+                                      </svg>
+                                      <span data-ar="تعليم كمقروء">Mark as read</span>
+                                    </button>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row unread">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                                    <span class="notification-message">
+                                      <bdi>Your product 'Desk lamp' was created</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T09:00:00Z" data-ar="قبل ساعة واحدة">1 hour ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row" type="button" role="menuitem">
+                                      <svg class="icon menu-icon" aria-hidden="true">
+                                        <use href="#i-done" />
+                                      </svg>
+                                      <span data-ar="تعليم كمقروء">Mark as read</span>
+                                    </button>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li class="notification-row unread">
+                                <a class="notification-main" href="#">
+                                  <span class="notification-type" aria-hidden="true">
+                                    <svg class="icon">
+                                      <use href="#i-inventory-2" />
+                                    </svg>
+                                  </span>
+                                  <span class="notification-text">
+                                    <span class="sr-only" data-ar="غير مقروء:">Unread:</span>
+                                    <span class="notification-message">
+                                      <bdi data-ar="أضاف متجر تتابعه «Wireless headphones»">A shop you follow added “Wireless headphones”</bdi>
+                                    </span>
+                                    <time class="notification-time" datetime="2026-11-20T07:00:00Z" data-ar="قبل 3 ساعات">3 hours ago</time>
+                                  </span>
+                                </a>
+                                <div class="app-menu notification-menu">
+                                  <button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-row-menu>
+                                    <svg class="icon" aria-hidden="true">
+                                      <use href="#i-more-vert" />
+                                    </svg>
+                                  </button>
+                                  <div class="app-menu-panel" role="menu" hidden>
+                                    <button class="menu-row" type="button" role="menuitem">
+                                      <svg class="icon menu-icon" aria-hidden="true">
+                                        <use href="#i-done" />
+                                      </svg>
+                                      <span data-ar="تعليم كمقروء">Mark as read</span>
+                                    </button>
+                                    <button class="menu-row danger" type="button" role="menuitem">
+                                      <svg class="icon" aria-hidden="true">
+                                        <use href="#i-delete" />
+                                      </svg>
+                                      <span data-ar="حذف">Delete</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="empty-state" role="tabpanel" data-panel="filter-empty" hidden>
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-done-all" />
+                          </svg>
+                          <h2 class="empty-title" data-ar="لا إشعارات غير مقروءة">No unread notifications</h2>
+                          <p class="empty-lead" data-ar="قرأتها كلها.">You have read them all.</p>
+                          <button class="btn btn-filled" type="button" data-go="read" data-ar="عرض الكل">Show all</button>
+                        </div>
+                        <ul class="notifications-list notifications-page-list" role="tabpanel" data-panel="loading" hidden aria-busy="true" aria-label="Loading notifications">
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                          <li class="notification-row">
+                            <div class="notification-main">
+                              <span class="notification-type skeleton" aria-hidden="true"></span>
+                              <span class="notification-text notification-skeleton">
+                                <span class="skeleton h-4 w-3/4"></span>
+                                <span class="skeleton h-3 w-24"></span>
+                              </span>
+                            </div>
+                          </li>
+                        </ul>
+                        <div class="error-inline" role="tabpanel" data-panel="error" hidden>
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-wifi-off" />
+                          </svg>
+                          <p class="error-inline-title" data-ar="تعذّر تحميل الإشعارات">Could not load notifications</p>
+                          <p class="error-inline-lead" data-ar="تحقق من اتصالك ثم أعد المحاولة.">Check your connection, then try again.</p>
+                          <button class="btn" type="button">
+                            <svg class="icon" aria-hidden="true">
+                              <use href="#i-refresh" />
+                            </svg>
+                            <span data-ar="حاول مرة أخرى">Try again</span>
+                          </button>
+                        </div>
+                      </section>
+                      <!-- None at all: the shop's empty state, in the middle like the list -->
+                      <div class="empty-state notifications-column" role="tabpanel" data-panel="empty" hidden>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-notifications" />
+                        </svg>
+                        <h2 class="empty-title" data-ar="لا إشعارات بعد">No notifications yet</h2>
+                        <p class="empty-lead" data-ar="عندما تنشئ منتجًا أو طلبًا أو تغيّره أو تحذفه، تراه هنا.">When you create, change or delete a product or an order, you see it here.</p>
+                      </div>
+                      <!-- The paginator: as wide as the page, like the head -->
+                      <div class="pager" role="tabpanel" data-panel="unread read" data-part="5 Pages">
+                        <p class="pager-range" data-ar="1 – 10 من 43">1 – 10 of 43</p>
+                        <nav class="pager-pages" aria-label="Pages">
+                          <button class="icon-btn" type="button" aria-label="Previous page" disabled>
+                            <svg class="icon flip-rtl" aria-hidden="true">
+                              <use href="#i-chevron-left" />
+                            </svg>
+                          </button>
+                          <button class="pager-page" type="button" aria-label="Page 1 of 5" aria-current="page">1</button>
+                          <button class="pager-page" type="button" aria-label="Page 2 of 5">2</button>
+                          <button class="pager-page" type="button" aria-label="Page 3 of 5">3</button>
+                          <button class="pager-page" type="button" aria-label="Page 4 of 5">4</button>
+                          <button class="pager-page" type="button" aria-label="Page 5 of 5">5</button>
+                          <span class="pager-compact" data-ar="الصفحة 1 من 5">Page 1 of 5</span>
+                          <button class="icon-btn" type="button" aria-label="Next page">
+                            <svg class="icon flip-rtl" aria-hidden="true">
+                              <use href="#i-chevron-right" />
+                            </svg>
+                          </button>
+                        </nav>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="page-rules">
+          <h2 class="demo-title">07 · Page rules</h2>
+          <p class="demo-lead">The page's parts, its paging and its filter. Everything else is the bell's rows (section 05).</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Part</th>
+                  <th>Its job</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="part-number">1</span>
+                  </td>
+                  <td>
+                    <b>Header</b>
+                  </td>
+                  <td>The shared header, signed in</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="part-number">2</span>
+                  </td>
+                  <td>
+                    <b>Title</b>
+                  </td>
+                  <td>"Notifications", the shop title's size, on the start side of the head, under the logo. The counts are in the tabs</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="part-number">3</span>
+                  </td>
+                  <td>
+                    <b>Tabs</b>
+                  </td>
+                  <td>The end side of the head. "All 43" and "Unread 3" (the settings tabs, Foundations 22, count after the word, hidden at 0), then "Mark all as read", only while something is unread. None at all: no tabs</td>
+                  <td>All: <code>count</code> of the page answer; Unread: the count endpoint; <code>unreadOnly=true</code>; <code>PUT api/notifications/read</code></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="part-number">4</span>
+                  </td>
+                  <td>
+                    <b>List</b>
+                  </td>
+                  <td>In the middle (768px at most). "Today", then "Earlier". The bell's cards, 8px apart, newest first, 10 a page</td>
+                  <td><code>GET api/notifications?pageIndex=1&amp;pageSize=10</code></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="part-number">5</span>
+                  </td>
+                  <td>
+                    <b>Pages</b>
+                  </td>
+                  <td>The shop's paginator, as wide as the page. Only with more than one page</td>
+                  <td><code>pageIndex</code>, <code>count</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="rules">
+            <li><b>10 a page.</b> A row is about 70px, so 10 rows, the title, the tabs and the paginator fit about one laptop screen. 10 is also the admin's user list, the other row list with pages. No "Per page" menu: the page has one job.</li>
+            <li><b>The shop's paginator, with no top line.</b> Under the list. The range at the start, the numbers, "Page 1 of 5" on phones, Previous disabled on page 1. 10 or fewer: no paginator. A new page scrolls to the top of the list, and the old rows stay at 60% until the new ones come (the shop's rule).</li>
+            <li><b>Two widths.</b> The head and the paginator are as wide as the page content (the app's main container, <code>max-w-screen-xl px-4</code>): the title starts under the logo, the tabs end under the header's end. The list is a column of 768px at most (<code>max-w-3xl mx-auto</code>), in the middle.</li>
+            <li><b>No lines on the page.</b> No line under the head, no line above the paginator (the shop's <code>border-t</code> is off here), no box around the list. The only borders are the cards' own.</li>
+            <li><b>Why a column.</b> A card is read from its type icon to its actions; across 1280px, "Delete" would be far from its message. On phones everything is full width.</li>
+            <li><b>One card per notification</b> (section 05): the "Card" of Foundations 03, 8px apart (<code>gap-2</code>). The cards touch the column's edges.</li>
+            <li><b>Today and Earlier.</b> A small muted label (<code>text-sm font-bold text-muted</code>, like the shop's filter titles) above each group of cards, 8px over its first card. 24px between the groups (<code>gap-6</code>), no line and no box: each label is closer to its own cards. "Today" is the user's own day, from <code>CreatedAt</code> in the browser's time zone. A group with no cards has no label.</li>
+            <li><b>Tabs: All, Unread.</b> The settings tab (Foundations 22) in a row at every width: no icon, 40px, the count after the word (<code>.settings-count</code>, always shown, hidden at 0). On phones the tabs and "Mark all as read" go on their own line, under the title. The active tab has the primary tint and <code>aria-selected="true"</code>.</li>
+            <li><b>Page and tab in the URL</b>: <code>?page=2&amp;show=unread</code>, left out when 1 and All. Back and reload keep them. A new tab goes back to page 1.</li>
+            <li><b>Mark all as read</b> marks every page, not only this one (one request). The tints and start lines go, the button goes, the bell's badge goes, the Unread count goes.</li>
+            <li><b>Click a row</b>: its page opens and the row becomes read, as in the bell's list. <b>Mark as read</b> (in the card's ⋮ menu): the card becomes read and stays. On the Unread tab it stays (now read) until you change page or reload: nothing moves under your finger.</li>
+            <li><b>Delete</b>: as in the bell's list, then the page loads again, so the next row moves up and the counts and range change. The last row of the last page: go to the page before.</li>
+            <li><b>A new notification</b> (the hub): on page 1 of All, on top, and the page keeps 10 rows. On other pages, only the bell's badge and the counts change.</li>
+            <li><b>Loading</b>: the first load shows the title, the tabs without counts, and 10 grey cards (the shop's <code>.skeleton</code>: a grey circle and two grey lines), no labels, no paginator. Never "No notifications" while loading.</li>
+            <li><b>None at all</b>: the title and its line, no tabs, no box, only the shop's empty state (dashed box, in the middle column), with no button. <b>No unread left</b> (Unread tab): the tabs stay, and the column shows the same empty state with "Show all" (filled), which opens All. <b>Error</b>: the tabs without counts, and the shop's inline error with "Try again" in the column (Shop page, section 09). Both keep their own dashed box, as in the shop.</li>
+            <li><b>Signed in only</b>: the auth guard, like checkout.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">08 · Phone</h2>
+          <p class="demo-lead">
+            390px wide. First the bell's list: the bell is in the bar (logo, bell, cart, menu), and the list takes the header's
+            width, 8px from each side, so it never leaves the screen. Then the notifications page. Nothing scrolls sideways.
+          </p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col gap-4">
+              <div class="demo-tabs" role="tablist" aria-label="Which notifications, phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="unread" data-badge="3">3 unread</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="read" data-badge="0">All read</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="empty" data-badge="0">No notifications</button>
+              </div>
+              <div class="phone">
+                <div id="phone-screen" class="phone-screen"></div>
+              </div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Part</th>
+                    <th>Phone</th>
+                    <th>sm 640 and up</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bell</td>
+                    <td>in the bar, before the cart</td>
+                    <td>the same</td>
+                  </tr>
+                  <tr>
+                    <td>Panel</td>
+                    <td>under the header, 8px from each side (<code>inset-s-2 inset-e-2</code>)</td>
+                    <td>384px, under the bell, on its end side</td>
+                  </tr>
+                  <tr>
+                    <td>Rows</td>
+                    <td>the same cards: a link, a ⋮ menu at the end</td>
+                    <td>the same</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col gap-4">
+              <div class="demo-tabs" role="tablist" aria-label="Which page state, phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="unread" data-badge="3" data-all="43" data-unread="3" data-url="notifications">3 unread</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="read" data-badge="0" data-all="43" data-unread="0" data-url="notifications">All read</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="filter" data-badge="3" data-all="43" data-unread="3" data-url="notifications?show=unread">Unread tab</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="filter-empty" data-badge="0" data-all="43" data-unread="0" data-url="notifications?show=unread">No unread left</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="empty" data-badge="0" data-url="notifications">No notifications</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="loading" data-badge="3" data-url="notifications">Loading</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="error" data-badge="3" data-url="notifications">Error</button>
+              </div>
+              <div class="phone">
+                <div id="page-phone-screen" class="phone-screen"></div>
+              </div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Page part</th>
+                    <th>Phone</th>
+                    <th>sm 640 and up</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Title and tabs</td>
+                    <td>the title, then a line with the tabs at the start and "Mark all as read" at the end</td>
+                    <td>one line: the title on the start side, the tabs and "Mark all as read" on the end side</td>
+                  </tr>
+                  <tr>
+                    <td>Rows</td>
+                    <td>one card per notification, the full width, a ⋮ menu at the end</td>
+                    <td>a column of 768px at most, in the middle; the same cards</td>
+                  </tr>
+                  <tr>
+                    <td>Paginator</td>
+                    <td>arrows and "Page 1 of 5" (the shop's)</td>
+                    <td>the range, then the numbers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">09 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The bell stays before the cart</b>, so in Arabic it is on the cart's right. Logical classes flip it with no extra CSS.</li>
+            <li><b>The card's type circle and its unread line are on the start side</b> (right), the ⋮ on the end side (left); its menu lines up with the ⋮'s left side. On the page, the title is on the right and the tabs on the left. The bell's badge is on its top end corner (top left) and still reads "9+". The panel lines up with the bell's left side.</li>
+            <li><b>The message is the API's text</b>, in the language the backend wrote it. It sits in a <code>bdi</code>, so an English message keeps its word order and still lines up on the right with its time.</li>
+            <li><b>The time is in the app's language</b>: "قبل 5 دقائق". Use the locale <code>ar-u-nu-latn</code>, so the digits are the same 0–9 as the tab counts and the prices.</li>
+            <li><b>Bell, ⋮, done, delete and the type icons don't flip</b>: they have no direction. The arrows of "See all" and of the pager do (<code>flip-rtl</code>).</li>
+            <li><b>The page's numbers stay 0–9</b>: "الكل 43", "1 – 10 من 43", "الصفحة 1 من 5", like the shop.</li>
+            <li><b>The group labels are the app's words</b>: "اليوم" and "أقدم".</li>
+          </ol>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">10 · Changes to today's files</h2>
+          <p class="demo-lead">The backend has the notifications already (<code>NotificationsController</code>, the realtime hub). The client has nothing yet. The paged list and the count are new in the backend (backend A).</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>layout/header</code></td>
+                  <td>the bell and its list, just before the cart, outside <code>.nav-tools</code> and <code>.auth-links</code>; signed in only. Its badge is the cart's: the unread count, "9+" above 9, none at 0</td>
+                </tr>
+                <tr>
+                  <td>new notifications service</td>
+                  <td>unread count (the count endpoint, after sign-in); the bell's list (<code>GET api/notifications?pageIndex=1&amp;pageSize=5</code> when it opens); one page for the page (<code>pageIndex</code>, <code>pageSize=10</code>, <code>unreadOnly=true</code> for the Unread tab), typed with the app's <code>Pagination</code>; mark read; delete; listen to the hub's <code>ReceivedNotification</code> (count + 1, new row on top of the bell's list and of page 1); clear all on log out</td>
+                </tr>
+                <tr>
+                  <td><code>app.routes.ts</code></td>
+                  <td><code>notifications</code>, with the auth guard (like checkout)</td>
+                </tr>
+                <tr>
+                  <td>new <code>features/notifications</code></td>
+                  <td>the page (section 06): the head (title; All and Unread tabs with counts; "Mark all as read"); the list in the middle: "Today" and "Earlier", one card per notification; the shared empty state; the shared paginator. Page and tab in the URL: <code>?page=2&amp;show=unread</code></td>
+                </tr>
+                <tr>
+                  <td><code>shared/components/menu</code></td>
+                  <td>a way to stay open on clicks inside the panel (today every click in the panel closes it); a card's link still closes it. A "fixed" way for the bell's ⋮ menus: the panel is placed at the trigger when it opens, under it or above it, and closes when the list scrolls (the list would cut an <code>absolute</code> panel). The menu rows (<code>.menu-row</code>, today in <code>user-menu.css</code>) move here, with <code>.danger</code> for Delete (today <code>.logout</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>public/icons</code></td>
+                  <td>add <code>notifications</code> (the bell), <code>more_vert</code> (⋮), <code>done</code> (Mark as read), <code>done_all</code> (the empty Unread tab), <code>receipt_long</code> (order) and <code>inventory_2</code> (product). <code>key</code> and <code>security</code> are there</td>
+                </tr>
+                <tr>
+                  <td>backend <code>CreatedAt</code></td>
+                  <td>send it as UTC with a "Z" (for example <code>2026-11-20T09:55:00Z</code>). Read from the database, it has no "Z" today, so the browser takes it as local time and "how long ago" is wrong by the time zone</td>
+                </tr>
+                <tr>
+                  <td>backend <code>GET api/notifications</code></td>
+                  <td>paged: <code>?pageIndex=1&amp;pageSize=10</code>, returns <code>{ pageIndex, pageSize, count, data }</code> like the products. Keep <code>unreadOnly</code>: the page's Unread tab uses it</td>
+                </tr>
+                <tr>
+                  <td>backend <code>Notification</code></td>
+                  <td>two new fields: <code>Type</code> (<code>Order</code>, <code>Product</code>, <code>ApiKey</code>, <code>Account</code>) and <code>EntityId</code> (the order or product id; none for ApiKey and Account, and none when the item is deleted). In the DTO too. The row's icon and link come from them</td>
+                </tr>
+                <tr>
+                  <td><code>app.routes.ts</code>, orders</td>
+                  <td><code>/orders/{id}</code> (the order page, Orders page) must exist before Order rows can link to it</td>
+                </tr>
+                <tr>
+                  <td>backend, count</td>
+                  <td>a new endpoint that returns only the number of unread notifications, for the bell's badge and the Unread tab's count</td>
+                </tr>
+                <tr>
+                  <td>backend, mark all</td>
+                  <td><code>PUT api/notifications/read</code>: mark all as read in one request. Needed now: the app holds one page, not every unread row, so it cannot send one <code>PUT</code> per row</td>
+                </tr>
+                <tr>
+                  <td><code>shared/components/icon-button</code></td>
+                  <td>the badge gets <code>dir="ltr"</code>, so "9+" stays "9+" in Arabic, on the cart and on the bell (section 04)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>en</th>
+                  <th>fr</th>
+                  <th>ar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>notifications.title</code></td>
+                  <td>Notifications</td>
+                  <td>Notifications</td>
+                  <td>الإشعارات</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.bell</code></td>
+                  <td>Notifications, {{count}} unread</td>
+                  <td>Notifications, {{count}} non lues</td>
+                  <td>الإشعارات، {{count}} غير مقروءة</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.markAllRead</code></td>
+                  <td>Mark all as read</td>
+                  <td>Tout marquer comme lu</td>
+                  <td>تعليم الكل كمقروء</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.unread</code></td>
+                  <td>Unread:</td>
+                  <td>Non lue :</td>
+                  <td>غير مقروء:</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.today</code></td>
+                  <td>Today</td>
+                  <td>Aujourd'hui</td>
+                  <td>اليوم</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.earlier</code></td>
+                  <td>Earlier</td>
+                  <td>Plus anciennes</td>
+                  <td>أقدم</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.more</code></td>
+                  <td>More actions</td>
+                  <td>Plus d'actions</td>
+                  <td>إجراءات أخرى</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.markRead</code></td>
+                  <td>Mark as read</td>
+                  <td>Marquer comme lue</td>
+                  <td>تعليم كمقروء</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.delete</code></td>
+                  <td>Delete</td>
+                  <td>Supprimer</td>
+                  <td>حذف</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.empty</code></td>
+                  <td>No notifications yet</td>
+                  <td>Aucune notification pour l'instant</td>
+                  <td>لا إشعارات بعد</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.emptyLead</code></td>
+                  <td>When you create, change or delete a product or an order, you see it here.</td>
+                  <td>Quand vous créez, modifiez ou supprimez un produit ou une commande, vous le voyez ici.</td>
+                  <td>عندما تنشئ منتجًا أو طلبًا أو تغيّره أو تحذفه، تراه هنا.</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.seeAll</code></td>
+                  <td>See all</td>
+                  <td>Tout voir</td>
+                  <td>عرض الكل</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.all</code> / <code>notifications.unreadOnly</code> (the tabs)</td>
+                  <td>All / Unread</td>
+                  <td>Toutes / Non lues</td>
+                  <td>الكل / غير المقروءة</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.noUnread</code></td>
+                  <td>No unread notifications</td>
+                  <td>Aucune notification non lue</td>
+                  <td>لا إشعارات غير مقروءة</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.noUnreadLead</code></td>
+                  <td>You have read them all.</td>
+                  <td>Vous les avez toutes lues.</td>
+                  <td>قرأتها كلها.</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.showAll</code></td>
+                  <td>Show all</td>
+                  <td>Tout afficher</td>
+                  <td>عرض الكل</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.loadError</code></td>
+                  <td>Could not load notifications</td>
+                  <td>Impossible de charger les notifications</td>
+                  <td>تعذّر تحميل الإشعارات</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.retry</code></td>
+                  <td>Try again</td>
+                  <td>Réessayer</td>
+                  <td>حاول مرة أخرى</td>
+                </tr>
+                <tr>
+                  <td><code>notifications.types.NewProduct</code></td>
+                  <td>A shop you follow added “{{name}}”</td>
+                  <td>Une boutique que vous suivez a ajouté « {{name}} »</td>
+                  <td>أضاف متجر تتابعه «{{name}}»</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">In <code>notifications.types.NewProduct</code>, <code>{{name}}</code> is the API's <code>referenceName</code>, shown as it is (never translated). The times need no keys: <code>Intl.RelativeTimeFormat</code> in the app's language. The pager's words are the shop's keys. The tab counts are numbers, no key.</p>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">11 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Header, with the bell</td>
+                  <td>Home page section 04, Profile and settings part 1</td>
+                </tr>
+                <tr>
+                  <td>Icon button and its badge</td>
+                  <td>shared: the cart and the bell, <code>.badge</code> in home.css</td>
+                </tr>
+                <tr>
+                  <td>Menu and its panel</td>
+                  <td>the app's menu (<code>.app-menu</code>, <code>.app-menu-panel</code> in home.css)</td>
+                </tr>
+                <tr>
+                  <td>Text button</td>
+                  <td>shared button</td>
+                </tr>
+                <tr>
+                  <td>Toast (delete failed)</td>
+                  <td>Foundations 19</td>
+                </tr>
+                <tr>
+                  <td>"See all" link</td>
+                  <td>Home page (<code>.see-all</code>)</td>
+                </tr>
+                <tr>
+                  <td>All and Unread tabs, with counts</td>
+                  <td>the row tabs, Foundations 22 (<code>.row-tabs</code>, <code>.row-tab</code>, <code>.settings-link</code>, <code>.settings-count</code>, profile.css region <code>row-tabs.css</code>)</td>
+                </tr>
+                <tr>
+                  <td>The notification card</td>
+                  <td>"Card", Foundations 03; unread: the notice, Foundations 09</td>
+                </tr>
+                <tr>
+                  <td>⋮ menu (Mark as read, Delete)</td>
+                  <td>shared icon button</td>
+                </tr>
+                <tr>
+                  <td>The card link and its keyboard ring around the card</td>
+                  <td>the product card (Home page)</td>
+                </tr>
+                <tr>
+                  <td>Today and Earlier labels</td>
+                  <td>the shop's filter titles (Shop page), muted</td>
+                </tr>
+                <tr>
+                  <td>⋮ menu rows (Mark as read, Delete)</td>
+                  <td>the user menu's rows, <code>.menu-row</code> (Admin page, section 07; admin.css)</td>
+                </tr>
+                <tr>
+                  <td>Paginator, empty state, skeleton</td>
+                  <td>Shop page, sections 08 and 09</td>
+                </tr>
+                <tr>
+                  <td>The bell's list, its rows, its empty state; the notifications page</td>
+                  <td>this page</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>notifications.css</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code data-region="notifications.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>notifications-page.css</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code data-region="notifications-page.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>row-tabs.css · shared, profile.css</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code data-region="row-tabs.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>the bell and its list (plain HTML)</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code>&lt;!-- In the header, just before the cart. Signed in only --&gt;
+&lt;div class="app-menu notifications-menu"&gt;
+  &lt;button class="icon-btn" type="button" aria-label="Notifications, 3 unread" aria-expanded="true"&gt;
+    &lt;svg class="icon" aria-hidden="true"&gt;
+      &lt;use href="#i-notifications" /&gt;
+    &lt;/svg&gt;
+    &lt;!-- Only while something is unread. "9+" above 9. The count is in the aria-label too --&gt;
+    &lt;span class="badge" dir="ltr"&gt;3&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;section class="app-menu-panel notifications-panel" aria-label="Notifications"&gt;
+    &lt;div class="notifications-head"&gt;
+      &lt;h2 class="notifications-title"&gt;Notifications&lt;/h2&gt;
+      &lt;button class="btn btn-text" type="button"&gt;Mark all as read&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;hr class="divider my-1" /&gt;
+
+    &lt;ul class="notifications-list"&gt;
+      &lt;!-- Unread, with a page: the card is a link. Tint, start line, medium weight --&gt;
+      &lt;li class="notification-row unread"&gt;
+        &lt;a class="notification-main" href="/orders/12"&gt;
+          &lt;span class="notification-type" aria-hidden="true"&gt;
+            &lt;svg class="icon"&gt;
+              &lt;use href="#i-receipt-long" /&gt;
+            &lt;/svg&gt;
+          &lt;/span&gt;
+          &lt;span class="notification-text"&gt;
+            &lt;span class="sr-only"&gt;Unread:&lt;/span&gt;
+            &lt;span class="notification-message"&gt;
+              &lt;bdi&gt;Your order #12 was updated&lt;/bdi&gt;
+            &lt;/span&gt;
+            &lt;time class="notification-time" datetime="2026-11-20T09:55:00Z"&gt;5 minutes ago&lt;/time&gt;
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;!-- Above the link's layer: never opens the page --&gt;
+        &lt;div class="app-menu notification-menu"&gt;
+          &lt;button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false"&gt;
+            &lt;svg class="icon" aria-hidden="true"&gt;
+              &lt;use href="#i-more-vert" /&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class="app-menu-panel" role="menu" hidden&gt;
+            &lt;button class="menu-row" type="button" role="menuitem"&gt;
+              &lt;svg class="icon menu-icon" aria-hidden="true"&gt;
+                &lt;use href="#i-done" /&gt;
+              &lt;/svg&gt;
+              &lt;span&gt;Mark as read&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;button class="menu-row danger" type="button" role="menuitem"&gt;
+              &lt;svg class="icon" aria-hidden="true"&gt;
+                &lt;use href="#i-delete" /&gt;
+              &lt;/svg&gt;
+              &lt;span&gt;Delete&lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+
+      &lt;!-- Read, the item is gone: a div, no link, no "Unread:". Only Delete --&gt;
+      &lt;li class="notification-row"&gt;
+        &lt;div class="notification-main"&gt;
+          &lt;span class="notification-type" aria-hidden="true"&gt;
+            &lt;svg class="icon"&gt;
+              &lt;use href="#i-inventory-2" /&gt;
+            &lt;/svg&gt;
+          &lt;/span&gt;
+          &lt;span class="notification-text"&gt;
+            &lt;span class="notification-message"&gt;
+              &lt;bdi&gt;Your product 'Football, size 5' was deleted&lt;/bdi&gt;
+            &lt;/span&gt;
+            &lt;time class="notification-time" datetime="2026-11-10T08:00:00Z"&gt;10 Nov&lt;/time&gt;
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;!-- Above the link's layer: never opens the page --&gt;
+        &lt;div class="app-menu notification-menu"&gt;
+          &lt;button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false"&gt;
+            &lt;svg class="icon" aria-hidden="true"&gt;
+              &lt;use href="#i-more-vert" /&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class="app-menu-panel" role="menu" hidden&gt;
+            &lt;button class="menu-row danger" type="button" role="menuitem"&gt;
+              &lt;svg class="icon" aria-hidden="true"&gt;
+                &lt;use href="#i-delete" /&gt;
+              &lt;/svg&gt;
+              &lt;span&gt;Delete&lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;!-- Instead of the list, when there is none --&gt;
+    &lt;div class="notifications-empty"&gt;
+      &lt;svg class="icon" aria-hidden="true"&gt;
+        &lt;use href="#i-notifications" /&gt;
+      &lt;/svg&gt;
+      &lt;p class="notifications-empty-title"&gt;No notifications yet&lt;/p&gt;
+      &lt;p class="notifications-empty-lead"&gt;When you create, change or delete a product or an order, you see it here.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- At least one notification: "See all" opens /notifications --&gt;
+    &lt;div class="notifications-foot"&gt;
+      &lt;hr class="divider my-1" /&gt;
+      &lt;a class="see-all notifications-see-all" href="/notifications"&gt;
+        &lt;span&gt;See all&lt;/span&gt;
+        &lt;svg class="icon flip-rtl" aria-hidden="true"&gt;
+          &lt;use href="#i-arrow-forward" /&gt;
+        &lt;/svg&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>the notifications page (plain HTML)</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code>&lt;!-- /notifications, inside the app's page content (max-w-screen-xl px-4) --&gt;
+&lt;div class="notifications-page"&gt;
+  &lt;!-- The head: as wide as the page, no line under it --&gt;
+  &lt;div class="notifications-page-head"&gt;
+    &lt;h1 class="notifications-page-title"&gt;Notifications&lt;/h1&gt;
+    &lt;div class="notifications-tools"&gt;
+      &lt;div class="row-tabs" role="tablist" aria-label="Show"&gt;
+        &lt;button class="settings-link row-tab active" type="button" role="tab" aria-selected="true"&gt;
+          &lt;span&gt;All&lt;/span&gt;
+          &lt;span class="settings-count"&gt;43&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button class="settings-link row-tab" type="button" role="tab" aria-selected="false" tabindex="-1"&gt;
+          &lt;span&gt;Unread&lt;/span&gt;
+          &lt;!-- Hidden at 0 --&gt;
+          &lt;span class="settings-count"&gt;3&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;!-- Only while something is unread --&gt;
+      &lt;button class="btn btn-text" type="button"&gt;Mark all as read&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="notifications-results"&gt;
+    &lt;!-- The list: in the middle, 768px at most. One card per notification --&gt;
+    &lt;section class="notifications-column" aria-label="Notifications"&gt;
+      &lt;div class="notifications-groups" role="tabpanel"&gt;
+        &lt;div class="notifications-group"&gt;
+          &lt;h2 class="notifications-group-title" id="group-today"&gt;Today&lt;/h2&gt;
+          &lt;ul class="notifications-list notifications-page-list" aria-labelledby="group-today"&gt;
+            &lt;!-- The bell's cards --&gt;
+            &lt;li class="notification-row unread"&gt;
+              &lt;a class="notification-main" href="/orders/12"&gt;
+                &lt;span class="notification-type" aria-hidden="true"&gt;
+                  &lt;svg class="icon"&gt;
+                    &lt;use href="#i-receipt-long" /&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+                &lt;span class="notification-text"&gt;
+                  &lt;span class="sr-only"&gt;Unread:&lt;/span&gt;
+                  &lt;span class="notification-message"&gt;
+                    &lt;bdi&gt;Your order #12 was updated&lt;/bdi&gt;
+                  &lt;/span&gt;
+                  &lt;time class="notification-time" datetime="2026-11-20T09:55:00Z"&gt;5 minutes ago&lt;/time&gt;
+                &lt;/span&gt;
+              &lt;/a&gt;
+              &lt;!-- Above the link's layer: never opens the page --&gt;
+              &lt;div class="app-menu notification-menu"&gt;
+                &lt;button class="icon-btn notification-more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false"&gt;
+                  &lt;svg class="icon" aria-hidden="true"&gt;
+                    &lt;use href="#i-more-vert" /&gt;
+                  &lt;/svg&gt;
+                &lt;/button&gt;
+                &lt;div class="app-menu-panel" role="menu" hidden&gt;
+                  &lt;button class="menu-row" type="button" role="menuitem"&gt;
+                    &lt;svg class="icon menu-icon" aria-hidden="true"&gt;
+                      &lt;use href="#i-done" /&gt;
+                    &lt;/svg&gt;
+                    &lt;span&gt;Mark as read&lt;/span&gt;
+                  &lt;/button&gt;
+                  &lt;button class="menu-row danger" type="button" role="menuitem"&gt;
+                    &lt;svg class="icon" aria-hidden="true"&gt;
+                      &lt;use href="#i-delete" /&gt;
+                    &lt;/svg&gt;
+                    &lt;span&gt;Delete&lt;/span&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class="notifications-group"&gt;
+          &lt;h2 class="notifications-group-title" id="group-earlier"&gt;Earlier&lt;/h2&gt;
+          &lt;ul class="notifications-list notifications-page-list" aria-labelledby="group-earlier"&gt;
+            &lt;!-- The same cards --&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- First load: 10 grey cards instead of the groups; the tabs have no counts --&gt;
+      &lt;ul class="notifications-list notifications-page-list" aria-busy="true" aria-label="Loading notifications"&gt;
+        &lt;li class="notification-row"&gt;
+          &lt;div class="notification-main"&gt;
+            &lt;span class="notification-type skeleton" aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;span class="notification-text notification-skeleton"&gt;
+              &lt;span class="skeleton h-4 w-3/4"&gt;&lt;/span&gt;
+              &lt;span class="skeleton h-3 w-24"&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;!-- Unread tab, none left: the shop's empty state --&gt;
+      &lt;div class="empty-state"&gt;
+        &lt;svg class="icon" aria-hidden="true"&gt;
+          &lt;use href="#i-done-all" /&gt;
+        &lt;/svg&gt;
+        &lt;h2 class="empty-title"&gt;No unread notifications&lt;/h2&gt;
+        &lt;p class="empty-lead"&gt;You have read them all.&lt;/p&gt;
+        &lt;button class="btn btn-filled" type="button"&gt;Show all&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Error: the shop's inline error --&gt;
+      &lt;div class="error-inline"&gt;
+        &lt;svg class="icon" aria-hidden="true"&gt;
+          &lt;use href="#i-wifi-off" /&gt;
+        &lt;/svg&gt;
+        &lt;p class="error-inline-title"&gt;Could not load notifications&lt;/p&gt;
+        &lt;p class="error-inline-lead"&gt;Check your connection, then try again.&lt;/p&gt;
+        &lt;button class="btn" type="button"&gt;
+          &lt;svg class="icon" aria-hidden="true"&gt;
+            &lt;use href="#i-refresh" /&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;Try again&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- None at all: no tabs, only the shop's empty state, no button --&gt;
+    &lt;div class="empty-state notifications-column"&gt;
+      &lt;svg class="icon" aria-hidden="true"&gt;
+        &lt;use href="#i-notifications" /&gt;
+      &lt;/svg&gt;
+      &lt;h2 class="empty-title"&gt;No notifications yet&lt;/h2&gt;
+      &lt;p class="empty-lead"&gt;When you create, change or delete a product or an order, you see it here.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- More than one page: the shop's paginator, as wide as the page, no top line (Shop page, section 08) --&gt;
+    &lt;div class="pager"&gt;
+      &lt;p class="pager-range"&gt;1 – 10 of 43&lt;/p&gt;
+      &lt;nav class="pager-pages" aria-label="Pages"&gt;&lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

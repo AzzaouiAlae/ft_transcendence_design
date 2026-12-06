@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft home page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, like public/icons) and drawings that stand in for product photos -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" /></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" /></symbol>
+      <symbol id="i-notifications" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" /></symbol>
+      <symbol id="i-package" viewBox="0 0 24 24"><path d="M11,19.43V12.58L5,9.1v6.85l6,3.48Zm2,0l6-3.48V9.1l-6,3.47v6.85Zm-2,2.3L4,17.7q-0.47-0.27-0.74-0.72Q3,16.52 3,15.98V8.02q0-0.55 0.26-1T4,6.3l7-4.03Q11.48,2 12,2q0.53,0 1,0.27L20,6.3q0.48,0.27 0.74,0.72t0.26,1v7.95q0,0.55-0.26,1T20,17.7l-7,4.03Q12.53,22 12,22t-1-0.27Zm5-13.2l1.93-1.1L12,4L10.05,5.13L16,8.52Zm-4,2.33l1.95-1.13L8.03,6.3L6.08,7.43L12,10.85Z"/></symbol>
+      <symbol id="i-sell" viewBox="0 0 24 24"><path d="m21.41 11.41-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z"/></symbol>
+      <symbol id="i-group" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+      <symbol id="i-add-cart" viewBox="0 0 24 24"><path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-9.83-3.25.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4h-.01l-1.1 2-2.76 5H8.53l-.13-.27L6.16 6l-.95-2-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.25-.11-.25-.25z" /></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></symbol>
+      <symbol id="i-dark" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" /></symbol>
+      <symbol id="i-light" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" /></symbol>
+      <symbol id="i-verified" viewBox="0 0 24 24"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z" /></symbol>
+      <symbol id="i-person-add" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></symbol>
+      <symbol id="i-storefront" viewBox="0 0 24 24"><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z" /></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></symbol>
+      <symbol id="i-login" viewBox="0 0 24 24"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z" /></symbol>
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" /></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" /></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="m17 7-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" /></symbol>
+
+      <symbol id="art-bowl" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M16 50h88c0 26-18 42-44 42S16 76 16 50z" />
+        <ellipse cx="60" cy="50" rx="44" ry="9" fill="currentColor" />
+        <ellipse cx="60" cy="50" rx="37" ry="5.5" style="fill: var(--art-detail)" opacity=".55" />
+        <path fill="currentColor" d="M46 91h28v7H46z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M28 66c16 8 48 8 64 0M38 80c12 5 32 5 44 0" />
+      </symbol>
+      <symbol id="art-teapot" viewBox="0 0 120 120">
+        <circle cx="60" cy="16" r="4" fill="currentColor" />
+        <path fill="currentColor" d="M60 20c-8 0-13 6-14 14h28c-1-8-6-14-14-14z" />
+        <path fill="currentColor" d="M46 36h28v6H46z" />
+        <path fill="currentColor" d="M48 44h24c6 6 12 16 12 28 0 12-6 20-12 24H48c-6-4-12-12-12-24 0-12 6-22 12-28z" />
+        <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M82 54c12 0 16 8 14 18-2 9-8 14-14 16" />
+        <path fill="currentColor" d="M40 70c-10-2-18-14-22-28l5-2c4 10 10 18 19 20z" />
+        <path fill="currentColor" d="M44 96h32v6H44z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M42 66c12 5 24 5 36 0M44 80c11 4 21 4 32 0" />
+      </symbol>
+      <symbol id="art-bag" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="5" d="M44 46V36c0-10 7-16 16-16s16 6 16 16v10" />
+        <rect x="24" y="44" width="72" height="58" rx="10" fill="currentColor" />
+        <path style="fill: var(--art-detail)" opacity=".35" d="M24 54c0-6 4-10 10-10h52c6 0 10 4 10 10v6c-10 10-24 14-36 14s-26-4-36-14z" />
+        <circle cx="60" cy="74" r="4.5" style="fill: var(--art-detail)" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2" stroke-dasharray="3 4" d="M32 94h56" />
+      </symbol>
+      <symbol id="art-phone" viewBox="0 0 120 120">
+        <rect x="38" y="12" width="44" height="96" rx="8" fill="currentColor" />
+        <rect x="43" y="22" width="34" height="70" rx="2" style="fill: var(--art-detail)" opacity=".85" />
+        <circle cx="60" cy="100" r="3" style="fill: var(--art-detail)" />
+      </symbol>
+      <symbol id="art-headphones" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M28 72V58a32 32 0 0 1 64 0v14" />
+        <rect x="20" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <rect x="80" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M30 74v16M90 74v16" />
+      </symbol>
+      <symbol id="art-shoe" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M12 86V50c0-4 3-6 7-5l19 5c6 2 12 1 16-3l6-6c10 14 26 22 44 26 6 1 10 6 10 12v7z" />
+        <path fill="currentColor" d="M12 90h102v6c0 4-3 7-7 7H19c-4 0-7-3-7-7z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M60 52l8 8M68 47l8 8M76 44l8 8M12 90h102" />
+      </symbol>
+      <symbol id="art-ball" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="44" fill="currentColor" />
+        <path style="fill: var(--art-detail)" d="M60 44l16 11-6 19H50l-6-19z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" d="M60 44V17M76 55l25-9M70 74l15 22M50 74 35 96M44 55l-25-9" />
+      </symbol>
+      <symbol id="art-book" viewBox="0 0 120 120">
+        <rect x="28" y="14" width="64" height="92" rx="4" fill="currentColor" />
+        <rect x="28" y="14" width="10" height="92" rx="3" style="fill: var(--art-detail)" opacity=".35" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" stroke-linecap="round" d="M50 38h30M50 48h22" />
+      </symbol>
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="index.html" data-foundations>Foundations</a>
+            <a href="home.html" aria-current="page">Home page</a>
+            <a href="shop.html">Shop page</a>
+            <a href="profile.html">Profile and settings</a>
+            <a href="auth.html">Log in and Register</a>
+            <a href="errors.html">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#header">04 header</a>
+          <a href="#hero">05 hero</a>
+          <a href="#categories">06 shop by category</a>
+          <a href="#product-card">07 product card</a>
+          <a href="#sellers">08 sellers</a>
+          <a href="#trust">09 why + sell</a>
+          <a href="#footer">10 footer</a>
+          <a href="#phone">11 phone</a>
+          <a href="#arabic">12 Arabic</a>
+          <a href="#changes">13 changes</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Home page</h1>
+          <p class="demo-lead">
+            The home page has one job: take a visitor to a product in one click. It uses only the
+            Foundations (colors, type, spacing, states) and builds on what the app has today: the
+            header, the footer and the product card, with the fixes listed in section 13.
+          </p>
+          <ol class="rules">
+            <li><b>One filled button per area.</b> Search in the hero, Start selling in the seller band. Everything else is outlined or text.</li>
+            <li><b>One edge for the whole page.</b> Header, content and footer all use <code>max-w-screen-xl px-4</code>.</li>
+            <li><b>Logical sides only</b> (<code>ps-</code>, <code>ms-</code>, <code>start-</code>, <code>border-s</code>), so the page flips for Arabic with no extra CSS.</li>
+            <li><b>Shadows only on things that float.</b> Cards and the header use a soft border.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            The whole page at desktop width. Try Dark mode, العربية and Show parts at the top. The
+            theme and language buttons in the page's own header work too.
+          </p>
+
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local</span></div>
+
+            <div id="mock" class="main-container @container/page" data-ui>
+              <!-- 1 Header -->
+              <header class="header" data-part="1 Header">
+                <div class="header-content">
+                  <a class="logo" href="#" aria-label="SouqCraft">
+                    <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                      <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                      <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                      <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                    </svg>
+                  </a>
+                  <nav class="nav-links" aria-label="Main">
+                    <a class="nav-link active" href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <div class="nav-actions">
+                    <div class="nav-tools">
+                      <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                        <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light" /></svg>
+                        <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang>
+                        <svg class="icon" aria-hidden="true"><use href="#i-language" /></svg>
+                      </button>
+                    </div>
+                    <a class="icon-btn" href="#" aria-label="Shopping cart, 2 items">
+                      <svg class="icon" aria-hidden="true"><use href="#i-cart" /></svg>
+                      <span class="badge" dir="ltr">2</span>
+                    </a>
+                    <div class="auth-links">
+                      <span class="separator"></span>
+                      <a class="btn btn-text" href="#"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-login" /></svg><span data-ar="تسجيل الدخول">Log in</span></a>
+                      <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-person-add" /></svg><span data-ar="إنشاء حساب">Register</span></a>
+                    </div>
+                    <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="page-content">
+                <main class="home">
+                  <!-- 2 Hero -->
+                  <section class="hero" data-part="2 Hero">
+                    <div class="hero-text">
+                      <h1 class="hero-title" data-ar="بِع واشترِ من أشخاص يمكنك التحدث إليهم">Buy and sell, from people you can talk to</h1>
+                      <p class="hero-lead" data-ar="منتجات جديدة ومستعملة من بائعين مستقلين. اسأل البائع عن كل ما تريد، ثم ادفع بأمان عبر الإنترنت.">
+                        New and used products from independent sellers. Ask the seller your questions,
+                        then pay safely online.
+                      </p>
+                      <form class="hero-search" role="search">
+                        <label class="sr-only" for="hero-search-input" data-ar="ابحث عن منتج">Search products</label>
+                        <input id="hero-search-input" class="app-input search-input" type="search" name="search" placeholder="Search phones, shoes, books…" data-ar-placeholder="ابحث عن هواتف، أحذية، كتب…" />
+                        <button class="btn btn-filled" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><span data-ar="بحث">Search</span></button>
+                      </form>
+                      <div class="popular">
+                        <span class="popular-label" data-ar="الأكثر طلبًا:">Popular:</span>
+                        <a class="chip" href="#" data-ar="هواتف">Phones</a>
+                        <a class="chip" href="#" data-ar="أحذية">Shoes</a>
+                        <a class="chip" href="#" data-ar="سماعات">Headphones</a>
+                        <a class="chip" href="#" data-ar="كتب">Books</a>
+                      </div>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                      <div class="arch arch-short"><svg class="art"><use href="#art-bag" /></svg></div>
+                      <div class="arch arch-tall">
+                        <svg class="art"><use href="#art-phone" /></svg>
+                        <span class="seller-tag"><span class="seller-tag-avatar">A</span>Aicha · Casablanca</span>
+                      </div>
+                      <div class="arch arch-mid"><svg class="art"><use href="#art-headphones" /></svg></div>
+                    </div>
+                  </section>
+
+                  <!-- 3 Shop by category -->
+                  <section class="section" data-part="3 Shop by category">
+                    <div class="section-head">
+                      <h2 class="section-title" data-ar="تسوّق حسب الفئة">Shop by category</h2>
+                      <a class="see-all" href="#"><span data-ar="كل المنتجات">All products</span><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                    </div>
+                    <ul class="category-grid">
+                      <li><a class="category-tile" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></span><span class="category-name" data-ar="إلكترونيات">Electronics</span></a></li>
+                      <li><a class="category-tile" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></span><span class="category-name" data-ar="أزياء">Fashion</span></a></li>
+                      <li><a class="category-tile" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-shoe" /></svg></span><span class="category-name" data-ar="أحذية">Shoes</span></a></li>
+                      <li><a class="category-tile" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-teapot" /></svg></span><span class="category-name" data-ar="المنزل والمطبخ">Home &amp; kitchen</span></a></li>
+                      <li><a class="category-tile" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-ball" /></svg></span><span class="category-name" data-ar="رياضة">Sports</span></a></li>
+                      <li><a class="category-tile" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></span><span class="category-name" data-ar="كتب">Books</span></a></li>
+                    </ul>
+                  </section>
+
+                  <!-- 4 Discover -->
+                  <section class="section" data-part="4 Discover">
+                    <div class="section-head">
+                      <h2 class="section-title" data-ar="اكتشف">Discover</h2>
+                      <a class="see-all" href="#"><span data-ar="عرض الكل">See all</span><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                    </div>
+                    <ul class="product-grid">
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Smartphone, 128 GB</a></h3>
+                            <p class="product-seller">Aicha · Casablanca</p>
+                            <p class="product-price">$320.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3>
+                            <p class="product-seller">Karim · Rabat</p>
+                            <p class="product-price">$79.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-shoe" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Running shoes, size 42</a></h3>
+                            <p class="product-seller">Youssef · Agadir</p>
+                            <p class="product-price">$65.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Leather shoulder bag</a></h3>
+                            <p class="product-seller">Salma · Fes</p>
+                            <p class="product-price">$95.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-bowl" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Ceramic bowl set, 4 pieces</a></h3>
+                            <p class="product-seller">Hamid · Tangier</p>
+                            <p class="product-price">$24.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-teapot" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Steel teapot, 1 L</a></h3>
+                            <p class="product-seller">Omar · Marrakech</p>
+                            <p class="product-price">$30.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-ball" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Football, size 5</a></h3>
+                            <p class="product-seller">Youssef · Agadir</p>
+                            <p class="product-price">$22.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="product-card">
+                          <div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div>
+                          <div class="product-info">
+                            <h3 class="product-name"><a class="product-link" href="#">Paperback novel</a></h3>
+                            <p class="product-seller">Nadia · Tetouan</p>
+                            <p class="product-price">$12.00</p>
+                          </div>
+                          <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </article>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <!-- 5 Meet the sellers -->
+                  <section class="section" data-part="5 Meet the sellers">
+                    <div class="section-head">
+                      <h2 class="section-title" data-ar="تعرّف على البائعين">Meet the sellers</h2>
+                    </div>
+                    <ul class="seller-grid">
+                      <li>
+                        <article class="seller-card">
+                          <div class="seller-head">
+                            <span class="seller-avatar">A</span>
+                            <div>
+                              <h3 class="seller-name"><a class="seller-link" href="#">Aicha Benali</a></h3>
+                              <p class="seller-meta"><span data-ar="إلكترونيات">Electronics</span> · Casablanca</p>
+                              <p class="seller-meta"><span data-ar="24 منتجًا">24 products</span></p>
+                            </div>
+                          </div>
+                          <div class="seller-items" aria-hidden="true">
+                            <span class="seller-thumb art-primary"><svg class="art"><use href="#art-phone" /></svg></span>
+                            <span class="seller-thumb art-muted"><svg class="art"><use href="#art-headphones" /></svg></span>
+                            <span class="seller-thumb art-primary"><svg class="art"><use href="#art-phone" /></svg></span>
+                          </div>
+                          <div class="seller-actions">
+                            <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg><span data-ar="مراسلة">Message</span></button>
+                          </div>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="seller-card">
+                          <div class="seller-head">
+                            <span class="seller-avatar">Y</span>
+                            <div>
+                              <h3 class="seller-name"><a class="seller-link" href="#">Youssef Amrani</a></h3>
+                              <p class="seller-meta"><span data-ar="رياضة">Sports</span> · Agadir</p>
+                              <p class="seller-meta"><span data-ar="12 منتجًا">12 products</span></p>
+                            </div>
+                          </div>
+                          <div class="seller-items" aria-hidden="true">
+                            <span class="seller-thumb art-muted"><svg class="art"><use href="#art-shoe" /></svg></span>
+                            <span class="seller-thumb art-primary"><svg class="art"><use href="#art-ball" /></svg></span>
+                            <span class="seller-thumb art-muted"><svg class="art"><use href="#art-shoe" /></svg></span>
+                          </div>
+                          <div class="seller-actions">
+                            <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg><span data-ar="مراسلة">Message</span></button>
+                          </div>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="seller-card">
+                          <div class="seller-head">
+                            <span class="seller-avatar">S</span>
+                            <div>
+                              <h3 class="seller-name"><a class="seller-link" href="#">Salma Idrissi</a></h3>
+                              <p class="seller-meta"><span data-ar="أزياء">Fashion</span> · Fes</p>
+                              <p class="seller-meta"><span data-ar="31 منتجًا">31 products</span></p>
+                            </div>
+                          </div>
+                          <div class="seller-items" aria-hidden="true">
+                            <span class="seller-thumb art-primary"><svg class="art"><use href="#art-bag" /></svg></span>
+                            <span class="seller-thumb art-muted"><svg class="art"><use href="#art-bag" /></svg></span>
+                            <span class="seller-thumb art-primary"><svg class="art"><use href="#art-shoe" /></svg></span>
+                          </div>
+                          <div class="seller-actions">
+                            <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg><span data-ar="مراسلة">Message</span></button>
+                          </div>
+                        </article>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <!-- 6 Why SouqCraft -->
+                  <section class="section" data-part="6 Why SouqCraft">
+                    <h2 class="section-title" data-ar="لماذا تشتري من SouqCraft؟">Why buy on SouqCraft</h2>
+                    <ul class="why-grid">
+                      <li class="why-item">
+                        <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-verified" /></svg></span>
+                        <h3 class="why-title" data-ar="اعرف البائع">Know the seller</h3>
+                        <p class="why-text" data-ar="كل صفحة منتج تُظهر من يبيعه وأين.">Each product page shows who sells it and where.</p>
+                      </li>
+                      <li class="why-item">
+                        <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></span>
+                        <h3 class="why-title" data-ar="اسأل قبل أن تشتري">Ask before you buy</h3>
+                        <p class="why-text" data-ar="راسل البائع بشأن المقاس أو الحالة أو التوصيل.">Message the seller about size, condition or delivery.</p>
+                      </li>
+                      <li class="why-item">
+                        <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+                        <h3 class="why-title" data-ar="دفع آمن">Safe payment</h3>
+                        <p class="why-text" data-ar="تتولى Stripe معالجة بطاقتك. لا نرى رقمها ولا نحفظه.">Stripe handles your card. We never see or store its number.</p>
+                      </li>
+                      <li class="why-item">
+                        <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-language" /></svg></span>
+                        <h3 class="why-title" data-ar="بلغتك">In your language</h3>
+                        <p class="why-text" data-ar="English وFrançais والعربية، مع الكتابة من اليمين إلى اليسار.">English, Français and العربية, right to left included.</p>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <!-- 7 Sell on SouqCraft -->
+                  <section class="sell" data-part="7 Sell on SouqCraft">
+                    <div class="sell-text">
+                      <h2 class="sell-title" data-ar="هل لديك شيء تبيعه؟">Have something to sell?</h2>
+                      <p class="sell-lead" data-ar="افتح متجرك في دقائق. أضف منتجاتك، وتحدّث مع المشترين، واحصل على أموالك عبر Stripe.">
+                        Open a shop in a few minutes. Add your products, talk with buyers, and get paid through Stripe.
+                      </p>
+                      <ol class="sell-steps">
+                        <li class="sell-step"><span class="step-number">1</span><span data-ar="أنشئ حسابًا">Create an account</span></li>
+                        <li class="sell-step"><span class="step-number">2</span><span data-ar="أضف منتجاتك">Add your products</span></li>
+                        <li class="sell-step"><span class="step-number">3</span><span data-ar="احصل على أموالك">Get paid</span></li>
+                      </ol>
+                    </div>
+                    <a class="btn btn-filled sell-btn" href="#" data-ar="ابدأ البيع">Start selling</a>
+                  </section>
+                </main>
+              </div>
+
+              <!-- 8 Footer -->
+              <footer class="footer" data-part="8 Footer">
+                <div class="footer-content">
+                  <div class="footer-top">
+                    <div class="footer-brand">
+                      <a class="logo w-fit" href="#" aria-label="SouqCraft">
+                        <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                          <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                          <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                          <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                        </svg>
+                      </a>
+                      <p class="footer-tagline" data-ar="سوق يمكن لأي شخص أن يبيع ويشتري فيه، أُنجز ضمن مشروع ft_transcendence في مدرسة 42.">A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.</p>
+                    </div>
+                    <nav class="link-group" aria-label="Explore">
+                      <h2 class="link-group-title" data-ar="استكشف">Explore</h2>
+                      <a class="footer-link" href="#" data-ar="الرئيسية">Home</a>
+                      <a class="footer-link" href="#" data-ar="المتجر">Shop</a>
+                      <a class="footer-link" href="about.html#contact" data-ar="اتصل بنا">Contact</a>
+                    </nav>
+                    <nav class="link-group" aria-label="Account">
+                      <h2 class="link-group-title" data-ar="الحساب">Account</h2>
+                      <a class="footer-link" href="#" data-ar="تسجيل الدخول">Log in</a>
+                      <a class="footer-link" href="#" data-ar="إنشاء حساب">Register</a>
+                      <a class="footer-link" href="#" data-ar="عربة التسوق">Shopping cart</a>
+                      <a class="footer-link" href="#" data-ar="بِع على SouqCraft">Sell on SouqCraft</a>
+                    </nav>
+                  </div>
+                  <div class="footer-bottom">
+                    <p>© 2026 SouqCraft · <a class="footer-link" href="#" data-ar="رخصة MIT">MIT License</a></p>
+                    <nav class="legal-links" aria-label="Legal">
+                      <a class="footer-link" href="#" data-ar="سياسة الخصوصية">Privacy Policy</a>
+                      <a class="footer-link" href="#" data-ar="شروط الخدمة">Terms of Service</a>
+                    </nav>
+                  </div>
+                </div>
+              </footer>
+            </div>
+          </div>
+          <p class="demo-caption">The product photos are drawings here. In the app they are the sellers' photos.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">
+            Eight parts, top to bottom. "Show parts" at the top puts these numbers on the page.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th><th>In the app</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>Find the shop, the cart and your account</td><td>cart count</td><td><code>layout/header</code> (shared)</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Hero</b></td><td>Say what SouqCraft is, start a search</td><td>i18n text, popular types</td><td><code>features/home</code> (new)</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Shop by category</b></td><td>Jump into one category</td><td><code>GET /api/products/types</code> (exists)</td><td><code>features/home</code></td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Discover</b></td><td>Show real products</td><td>8 products from the home list (exists)</td><td>the product card (shared)</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Meet the sellers</b></td><td>Show the people behind the products</td><td>seller profiles (not built): hide the part while the list is empty</td><td><code>features/home</code></td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Why SouqCraft</b></td><td>Answer "can I trust this site?"</td><td>i18n text</td><td><code>features/home</code></td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>Sell on SouqCraft</b></td><td>Bring in new sellers</td><td>i18n text. Visitor: link to Register. Signed in: link to your seller profile</td><td><code>features/home</code></td></tr>
+                <tr><td><span class="part-number">8</span></td><td><b>Footer</b></td><td>Links, legal pages, license</td><td>none</td><td><code>layout/footer</code> (shared)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout and spacing</h2>
+          <p class="demo-lead">
+            Space follows the 4px scale (Foundations 13): small inside a group, big between groups.
+            The type scale is Tailwind's (Foundations 12).
+          </p>
+          <div class="demo-grid">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Space</th><th>Class</th><th>Size</th></tr></thead>
+                <tbody>
+                  <tr><td>Page width and sides</td><td><code>max-w-screen-xl px-4</code></td><td>1280px, 16px</td></tr>
+                  <tr><td>Header height</td><td><code>h-16</code></td><td>64px</td></tr>
+                  <tr><td>Below the header / above the footer</td><td><code>pt-6</code> / <code>pb-16</code></td><td>24px / 64px</td></tr>
+                  <tr><td>Between parts</td><td><code>gap-12 lg:gap-16</code></td><td>48px, 64px</td></tr>
+                  <tr><td>Title to content</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Between cards</td><td><code>gap-3 sm:gap-6</code></td><td>12px, 24px</td></tr>
+                  <tr><td>Inside a card</td><td><code>p-3 gap-3</code> (product), <code>p-4 gap-4</code> (seller)</td><td>12px, 16px</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Text</th><th>Class</th></tr></thead>
+                <tbody>
+                  <tr><td>Hero title (h1)</td><td><code>text-4xl sm:text-5xl font-extrabold tracking-tight</code></td></tr>
+                  <tr><td>Part title (h2)</td><td><code>text-2xl font-bold tracking-tight</code></td></tr>
+                  <tr><td>Card title (h3)</td><td><code>font-semibold</code> (14px)</td></tr>
+                  <tr><td>Hero lead, seller lead</td><td><code>text-base</code>, lead is <code>text-muted</code></td></tr>
+                  <tr><td>Body</td><td><code>text-sm</code> (inherited from <code>body</code>)</td></tr>
+                  <tr><td>Seller line, footer bottom</td><td><code>text-xs text-muted</code></td></tr>
+                  <tr><td>Price</td><td><code>text-base font-medium tabular-nums</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>app.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="app.css">.main-container {
+  @apply flex min-h-dvh flex-col;
+}
+
+.page-content {
+  @apply mx-auto w-full max-w-screen-xl flex-1 px-4 pt-6 pb-16;
+}</code></pre>
+            </figure>
+          </div>
+          <figure class="code-block">
+            <figcaption class="code-head"><b>home.css · page and part titles</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+            <pre><code data-region="home-page">.home {
+  @apply flex flex-col gap-12 lg:gap-16;
+}
+
+.section {
+  @apply flex flex-col gap-6;
+}
+
+.section-head {
+  @apply flex items-end justify-between gap-4;
+}
+
+.section-title {
+  @apply text-2xl font-bold tracking-tight text-balance;
+}
+
+.see-all {
+  --icon-size: 1.125rem;
+  @apply inline-flex shrink-0 items-center gap-1 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline;
+}
+
+/* Arrows point the other way in Arabic */
+.flip-rtl {
+  @apply rtl:-scale-x-100;
+}</code></pre>
+          </figure>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="header">
+          <h2 class="demo-title">04 · Header</h2>
+          <p class="demo-lead">Same parts as today, calmer, and the cart stays on phones.</p>
+          <div class="demo-grid">
+            <figure class="demo-example demo-wide no-stick">
+              <span class="demo-label demo-bad">Before: today</span>
+              <div class="w-full p-3 text-lg shadow-md">
+                <div class="flex items-center justify-between">
+                  <svg class="h-11 w-auto" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                    <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                    <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                    <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                  </svg>
+                  <span class="icon-btn lg:hidden"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></span>
+                  <div class="hidden gap-5 uppercase lg:flex"><span>Home</span><span>Shop</span><span>Contact</span></div>
+                  <div class="hidden items-center gap-5 lg:flex">
+                    <span class="icon-btn"><svg class="icon" aria-hidden="true"><use href="#i-light" /></svg></span>
+                    <span class="icon-btn"><svg class="icon" aria-hidden="true"><use href="#i-language" /></svg></span>
+                    <span class="icon-btn"><svg class="icon" aria-hidden="true"><use href="#i-cart" /></svg><span class="badge">0</span></span>
+                    <span class="h-8 w-px bg-current opacity-20"></span>
+                    <span class="btn">Login</span>
+                    <span class="btn">Registration</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">text-lg shadow-md · uppercase links · two equal buttons · badge "0" · on phones only the logo and the menu</figcaption>
+            </figure>
+
+            <figure class="demo-example demo-wide no-stick" data-ui>
+              <span class="demo-label demo-good">After: guest</span>
+              <header class="header">
+                <div class="header-content">
+                  <a class="logo" href="#" aria-label="SouqCraft">
+                    <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                      <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                      <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                      <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                    </svg>
+                  </a>
+                  <nav class="nav-links" aria-label="Main">
+                    <a class="nav-link active" href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <div class="nav-actions">
+                    <div class="nav-tools">
+                      <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                        <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light" /></svg>
+                        <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang><svg class="icon" aria-hidden="true"><use href="#i-language" /></svg></button>
+                    </div>
+                    <a class="icon-btn" href="#" aria-label="Shopping cart, 2 items"><svg class="icon" aria-hidden="true"><use href="#i-cart" /></svg><span class="badge" dir="ltr">2</span></a>
+                    <div class="auth-links">
+                      <span class="separator"></span>
+                      <a class="btn btn-text" href="#"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-login" /></svg><span data-ar="تسجيل الدخول">Log in</span></a>
+                      <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-person-add" /></svg><span data-ar="إنشاء حساب">Register</span></a>
+                    </div>
+                    <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                  </div>
+                </div>
+              </header>
+              <figcaption class="demo-caption">border-b border-outline-variant bg-surface · text-sm links, the current one bg-primary/10 text-primary · icon 20 before each word (Foundations 15) · Log in: text button · Register: outlined</figcaption>
+            </figure>
+
+            <figure class="demo-example demo-wide no-stick" data-ui>
+              <span class="demo-label demo-good">After: signed in</span>
+              <header class="header">
+                <div class="header-content">
+                  <a class="logo" href="#" aria-label="SouqCraft">
+                    <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                      <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                      <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                      <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                    </svg>
+                  </a>
+                  <nav class="nav-links" aria-label="Main">
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="nav-link active" href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-badge" /></svg><span data-ar="ملف البائع">Seller profile</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <div class="nav-actions">
+                    <div class="nav-tools">
+                      <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                        <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light" /></svg>
+                        <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang><svg class="icon" aria-hidden="true"><use href="#i-language" /></svg></button>
+                    </div>
+                    <div class="app-menu">
+                      <button class="icon-btn" type="button" aria-label="Notifications, 3 unread" aria-expanded="false">
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-notifications" />
+                        </svg>
+                        <span class="badge" dir="ltr">3</span>
+                      </button>
+                    </div>
+                    <a class="icon-btn" href="#" aria-label="Shopping cart, 12 items"><svg class="icon" aria-hidden="true"><use href="#i-cart" /></svg><span class="badge" dir="ltr">9+</span></a>
+                    <div class="auth-links">
+                      <span class="separator"></span>
+                      <button class="avatar-btn" type="button" aria-label="Account menu">
+                        <span class="user-avatar">S</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-drop" /></svg>
+                      </button>
+                    </div>
+                    <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                  </div>
+                </div>
+              </header>
+              <figcaption class="demo-caption">Seller profile: only when signed in, between Shop and About, icon badge · .user-avatar: size-10 rounded-full, the small avatar (Foundations 21: 40, 64, 80) · cart badge "9+" above 9 · the notification bell just before the cart, signed in only, with the same badge as the cart: the unread count, hidden at 0, "9+" above 9 (<a class="underline" href="notifications.html">Notifications</a>)</figcaption>
+            </figure>
+            <figure class="demo-example no-stick" data-ui>
+              <span class="demo-label demo-good">After: phone menu, guest</span>
+              <div class="phone-menu-frame">
+                <div class="sidenav">
+                  <div class="sidenav-header">
+                    <span class="sidenav-title">SouqCraft</span>
+                    <button class="icon-btn" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+                  </div>
+                  <nav class="sidenav-links" aria-label="Main">
+                    <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="sidenav-link active" href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <hr class="divider" />
+                  <a class="sidenav-link" href="#"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-login" /></svg><span data-ar="تسجيل الدخول">Log in</span></a>
+                  <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-person-add" /></svg><span data-ar="إنشاء حساب">Register</span></a>
+                  <hr class="divider" />
+                  <button class="sidenav-link" type="button" data-toggle-theme><svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light" /></svg><svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark" /></svg><span data-ar="المظهر">Theme</span></button>
+                  <button class="sidenav-link" type="button" data-toggle-lang><svg class="icon" aria-hidden="true"><use href="#i-language" /></svg><span data-ar="اللغة">Language</span></button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">.sidenav-link: h-12 gap-4 rounded-md · icon 24 before every word · current page bg-primary/10 text-primary</figcaption>
+            </figure>
+
+            <figure class="demo-example no-stick" data-ui>
+              <span class="demo-label demo-good">After: phone menu, signed in</span>
+              <div class="phone-menu-frame">
+                <div class="sidenav">
+                  <div class="sidenav-header">
+                    <span class="sidenav-title">SouqCraft</span>
+                    <button class="icon-btn" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+                  </div>
+                  <nav class="sidenav-links" aria-label="Main">
+                    <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="sidenav-link active" href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-badge" /></svg><span data-ar="ملف البائع">Seller profile</span></a>
+                    <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <hr class="divider" />
+                  <a class="sidenav-link" href="#">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-package" />
+                    </svg>
+                    <span data-ar="طلباتي">My orders</span>
+                  </a>
+                  <a class="sidenav-link" href="#">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-sell" />
+                    </svg>
+                    <span data-ar="المبيعات">Sales</span>
+                  </a>
+                  <a class="sidenav-link" href="#">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-group" />
+                    </svg>
+                    <span data-ar="أتابعهم">Following</span>
+                  </a>
+                  <hr class="divider" />
+                  <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="الملف الشخصي">Profile</span></a>
+                  <a class="sidenav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg><span data-ar="الإعدادات">Settings</span></a>
+                  <button class="sidenav-link" type="button"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-logout" /></svg><span data-ar="تسجيل الخروج">Log out</span></button>
+                  <hr class="divider" />
+                  <button class="sidenav-link" type="button" data-toggle-theme><svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light" /></svg><svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark" /></svg><span data-ar="المظهر">Theme</span></button>
+                  <button class="sidenav-link" type="button" data-toggle-lang><svg class="icon" aria-hidden="true"><use href="#i-language" /></svg><span data-ar="اللغة">Language</span></button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">Seller profile in the page links, as in the bar · My orders, Sales and Following (the Following page), as in the user menu · then Profile, Settings, Log out · login and logout flip in Arabic</figcaption>
+            </figure>
+
+            <figure class="demo-example">
+              <span class="demo-label">Phone menu: before → after</span>
+              <ul class="flex flex-col gap-1.5 text-sm">
+                <li>Words only, uppercase → an icon before each word, no capitals</li>
+                <li>Theme, language, cart: a row of three icons → theme and language are rows with a word. The cart is already in the bar</li>
+                <li>Signed in: nothing → Seller profile with the page links; Profile, Settings, Log out</li>
+                <li>Every row is 48px tall: easy to hit with a thumb</li>
+              </ul>
+              <figcaption class="demo-caption">same icons as the bar (Foundations 15): one meaning, one icon</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>Sticky, with a border instead of the shadow: in dark mode a shadow can't be seen (Foundations 14).</li>
+            <li>Links are <code>text-sm font-medium</code> with no capitals (Arabic has none). The current page gets <code>bg-primary/10 text-primary</code>, like a selected item (Foundations 16). The link of the current page gets the class <code>active</code>.</li>
+            <li>The cart is outside <code>.nav-tools</code>, so it stays on phones. The menu button shows only on phones, at the end of the bar (on the left in Arabic). Theme, language and the account buttons stay in the sidenav, as today.</li>
+            <li>Guest: "Log in" is a text button, "Register" is outlined. The header needs no orange (Foundations 07). "Register", not "Sign up": people mix up "sign up" and "sign in".</li>
+            <li>Icons (Foundations 15): the page links and the account buttons get an icon of 20 before the word: <code>home</code>, <code>storefront</code>, <code>mail</code>, <code>login</code>, <code>person_add</code>. Cart, theme, language and menu stay icon only, with an <code>aria-label</code>. The <code>login</code> arrow flips in Arabic.</li>
+            <li>Signed in, on phones: the sidenav needs the user-menu links too (profile, settings, log out). Today they are missing there. See the two phone menus above.</li>
+            <li>Signed in, the page links are Home, Shop, Seller profile, About. Seller profile opens your own page, <code>/sellers/{your id}</code>, where you add and edit your products. A visitor has no seller page, so the link is hidden: Home, Shop, About. The right side stays the same (theme, language, cart, account menu). Same rule in the phone menu.</li>
+            <li>Seller profile gets the <code>badge</code> icon (a name card). <code>storefront</code> is already the Shop, and one icon has one meaning (Foundations 15).</li>
+            <li>Badge: hidden when the cart is empty, "9+" above 9. Today it shows "0" and "+9". The badge has <code>dir="ltr"</code>, so Arabic keeps "9+" (without it the plus moves to the left).</li>
+            <li>Signed in, a notification bell sits just before the cart, on phones too: logo, bell, cart, menu. A visitor has no bell. It has the cart's badge: the unread count, hidden at 0, "9+" above 9, <code>dir="ltr"</code>. The count is also in its <code>aria-label</code>. Its list: <a class="underline" href="notifications.html">Notifications</a>.</li>
+            <li>Logo: one inline SVG in a new logo component. Its colors are classes (<code>fill-primary</code>, <code>fill-current</code>), so it follows the theme and the token. The two image files still have the old orange <code>#C2562B</code>. Keep <code>direction="ltr"</code> on the SVG (SVG ignores <code>dir</code>), or its text moves in Arabic.</li>
+          </ul>
+          <div class="code-grid">
+            <div class="flex min-w-0 flex-col gap-4">
+              <figure class="code-block">
+                <figcaption class="code-head"><b>header.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+                <pre><code data-region="header.css">.header {
+  @apply sticky top-0 z-20 border-b border-outline-variant bg-surface;
+}
+
+.header-content {
+  @apply mx-auto flex h-16 max-w-screen-xl items-center gap-2 px-4;
+}
+
+/* Phones only, at the end of the bar */
+.menu-btn {
+  @apply -me-2 lg:hidden;
+}
+
+.logo {
+  @apply shrink-0 rounded-md;
+}
+
+.nav-links {
+  @apply ms-6 hidden items-center gap-1 lg:flex;
+}
+
+/* Icon 20 + word (Foundations 15) */
+.nav-link {
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-on-surface/8;
+
+  &amp;.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+.nav-actions {
+  @apply ms-auto flex items-center gap-1;
+}
+
+.nav-tools {
+  @apply hidden items-center gap-1 lg:flex;
+}
+
+.auth-links {
+  @apply hidden items-center gap-2 lg:flex;
+}
+
+.separator {
+  @apply mx-2 h-6 w-px bg-outline-variant;
+}
+
+/* The avatar and a drop-down arrow open the account menu */
+.avatar-btn {
+  @apply flex cursor-pointer items-center rounded-full;
+}
+
+.user-avatar {
+  @apply flex size-10 items-center justify-center rounded-full bg-primary text-sm font-medium text-on-primary;
+}
+
+/* Phone menu: inside the side panel */
+.sidenav {
+  @apply flex w-72 flex-col gap-1 p-3;
+}
+
+.sidenav-header {
+  @apply flex items-center justify-between ps-3 pb-2;
+}
+
+.sidenav-title {
+  @apply font-bold;
+}
+
+.sidenav-links {
+  @apply flex flex-col gap-1;
+}
+
+/* Icon 24 + word, 48px tall for a thumb */
+.sidenav-link {
+  @apply flex h-12 w-full cursor-pointer items-center gap-4 rounded-md px-3 text-start text-sm font-medium
+  hover:bg-on-surface/8;
+
+  &amp;.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+.divider {
+  @apply my-2 border-outline-variant;
+}</code></pre>
+              </figure>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>logo.html (new)</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-snippet="logo.html">&lt;!-- shared/components/logo/logo.html. dir="ltr": the text must not move in Arabic --&gt;
+&lt;svg class="logo-svg" viewBox="-4 -4 212 64" dir="ltr" aria-hidden="true"&gt;
+  &lt;path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" /&gt;
+  &lt;path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" /&gt;
+  &lt;text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500"&gt;
+    Souq&lt;tspan class="logo-mark"&gt;Craft&lt;/tspan&gt;
+  &lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>logo.css (new)</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="logo.css">.logo-svg {
+  @apply block h-10 w-auto;
+}
+
+.logo-mark {
+  @apply fill-primary;
+}
+
+.logo-word {
+  @apply fill-current;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="hero">
+          <h2 class="demo-title">05 · Hero</h2>
+          <p class="demo-lead">What SouqCraft is, in one sentence, and a search box. Part 2 on the page.</p>
+          <ul class="notes">
+            <li>The title is the page's only <code>h1</code>.</li>
+            <li>One filled button: Search, with the <code>search</code> icon. The icon is on the button, not also in the field: one icon per action (Foundations 15). It opens <code>/shop?search=…</code>. The chips open <code>/shop?types=…</code>.</li>
+            <li>The arches repeat the arch of the logo. Each holds a photo (<code>object-cover</code>). They are hidden below <code>lg</code>, so a phone shows the search first.</li>
+            <li>The seller tag is the only shadow on the page: it floats on the photo, and says who sells the product.</li>
+            <li><code>max-w-prose</code> keeps the lead short per line (Foundations 12). The placeholder uses <code>text-muted</code> (4.6:1), not an opacity.</li>
+          </ul>
+          <figure class="code-block">
+            <figcaption class="code-head"><b>home.css · hero</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+            <pre><code data-region="home-hero">.hero {
+  @apply grid items-center gap-10 lg:grid-cols-2 lg:py-6;
+}
+
+.hero-text {
+  @apply flex flex-col gap-6;
+}
+
+.hero-title {
+  @apply text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl;
+}
+
+.hero-lead {
+  @apply max-w-prose text-base text-muted;
+}
+
+.hero-search {
+  @apply flex max-w-xl gap-2;
+}
+
+/* The search icon is on the button, not in the field: one icon per action */
+.search-input {
+  @apply min-w-0 flex-1;
+}
+
+.popular {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.popular-label {
+  @apply text-xs text-muted;
+}
+
+.chip {
+  @apply inline-flex h-8 items-center rounded-full border border-outline-variant px-3 text-xs font-medium hover:bg-on-surface/8;
+}
+
+.hero-art {
+  @apply hidden grid-cols-3 items-end gap-4 lg:grid;
+}
+
+/* The arch of the logo, as a frame for product photos */
+.arch {
+  @apply relative flex items-center justify-center overflow-hidden rounded-t-full;
+
+  img {
+    @apply size-full object-cover;
+  }
+}
+
+.arch-short {
+  @apply h-64 bg-primary/10 text-primary;
+}
+
+.arch-tall {
+  @apply h-88 bg-on-surface/5 text-primary;
+}
+
+.arch-mid {
+  @apply h-72 bg-primary/20 text-primary;
+}
+
+.seller-tag {
+  @apply absolute inset-x-3 bottom-4 mx-auto flex w-fit items-center gap-2 rounded-full
+  bg-surface-container py-1 ps-1 pe-3 text-xs font-medium text-on-surface shadow-md;
+}
+
+.seller-tag-avatar {
+  @apply flex size-6 items-center justify-center rounded-full bg-primary text-on-primary;
+}</code></pre>
+          </figure>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="categories">
+          <h2 class="demo-title">06 · Shop by category</h2>
+          <p class="demo-lead">One tile per product type. Part 3 on the page.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Rest · hover · focus</span>
+              <div class="grid max-w-md grid-cols-3 gap-4">
+                <a class="category-tile" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></span><span class="category-name" data-ar="إلكترونيات">Electronics</span></a>
+                <a class="category-tile is-hover" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></span><span class="category-name" data-ar="إلكترونيات">Electronics</span></a>
+                <a class="category-tile is-focus" href="#"><span class="category-image"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></span><span class="category-name" data-ar="إلكترونيات">Electronics</span></a>
+              </div>
+              <figcaption class="demo-caption">bg-primary/10 · hover: bg-primary/20 · focus: the ring from styles.css</figcaption>
+            </figure>
+            <ul class="notes">
+              <li>Types come from <code>GET /api/products/types</code>. A tile opens <code>/shop?types=Electronics</code>.</li>
+              <li>Each type needs a picture: the object alone, on a transparent PNG, so the tint shows around it. Put them in <code>public/images/types/</code>.</li>
+              <li>Translate type names with i18n keys. Product names stay as the seller wrote them.</li>
+              <li>3 columns on phones, 6 from <code>md</code>.</li>
+            </ul>
+          </div>
+          <figure class="code-block">
+            <figcaption class="code-head"><b>home.css · shop by category</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+            <pre><code data-region="home-categories">.category-grid {
+  @apply grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6;
+}
+
+.category-tile {
+  @apply flex flex-col items-center gap-2 rounded-lg text-center;
+
+  &amp;:hover .category-image {
+    @apply bg-primary/20;
+  }
+}
+
+.category-image {
+  @apply flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-primary/10 text-primary transition-colors;
+
+  img {
+    @apply w-3/5;
+  }
+}
+
+.category-name {
+  @apply line-clamp-2 text-sm font-medium text-balance;
+}</code></pre>
+          </figure>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="product-card">
+          <h2 class="demo-title">07 · Product card</h2>
+          <p class="demo-lead">
+            The card from Foundations 18, plus two things a marketplace needs: who sells the product,
+            and a link on the whole card. Part 4 on the page, and the shop page uses the same card.
+          </p>
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-4" data-ui>
+            <figure class="flex flex-col gap-2">
+              <span class="demo-label demo-bad">Before: mat-card</span>
+              <article class="flex flex-col overflow-hidden rounded-xl bg-surface-container shadow-md">
+                <div class="flex aspect-square w-full items-center justify-center bg-on-surface/5 text-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div>
+                <div class="flex flex-col gap-1 px-4 pt-4"><h3 class="line-clamp-1 font-semibold">Wireless headphones</h3><p>$79.00</p></div>
+                <div class="p-2"><span class="btn w-full"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg>Add to cart</span></div>
+              </article>
+              <figcaption class="demo-caption">shadow, no link, no seller</figcaption>
+            </figure>
+            <figure class="flex flex-col gap-2">
+              <span class="demo-label demo-good">After</span>
+              <article class="product-card">
+                <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div>
+                <div class="product-info">
+                  <h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3>
+                  <p class="product-seller">Karim · Rabat</p>
+                  <p class="product-price">$79.00</p>
+                </div>
+                <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+              </article>
+              <figcaption class="demo-caption">border-outline-variant</figcaption>
+            </figure>
+            <figure class="flex flex-col gap-2">
+              <span class="demo-label demo-good">After: hover</span>
+              <article class="product-card is-hover">
+                <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div>
+                <div class="product-info">
+                  <h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3>
+                  <p class="product-seller">Karim · Rabat</p>
+                  <p class="product-price">$79.00</p>
+                </div>
+                <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+              </article>
+              <figcaption class="demo-caption">hover:border-outline</figcaption>
+            </figure>
+            <figure class="flex flex-col gap-2">
+              <span class="demo-label demo-good">After: focus</span>
+              <article class="product-card is-focus">
+                <div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div>
+                <div class="product-info">
+                  <h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3>
+                  <p class="product-seller">Karim · Rabat</p>
+                  <p class="product-price">$79.00</p>
+                </div>
+                <button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+              </article>
+              <figcaption class="demo-caption">the ring goes around the card</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>The title link has an <code>after:absolute after:inset-0</code> layer: a click anywhere on the card opens the product (this needs a product page, <code>/shop/:id</code>). The button sits above that layer (<code>relative z-10</code>), so it still adds to the cart.</li>
+            <li>One link per card, so the Tab key and screen readers meet each product once. With <code>:has()</code>, the focus ring goes around the whole card.</li>
+            <li>The seller line needs the seller in the product data (not in the API yet). Hide it until then.</li>
+            <li>Hover makes the border stronger. No shadow, no movement.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>product-item.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="product-item.css">/* Hover: warm border, soft shadow, small lift. The lift and zoom only run if the user allows motion */
+.product-card {
+  @apply relative flex h-full flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-3
+  transition duration-200 ease-out
+  hover:border-primary/40 hover:shadow-md hover:shadow-on-surface/5 motion-safe:hover:-translate-y-0.5;
+
+  &amp;:hover .product-image &gt; * {
+    @apply motion-safe:scale-105;
+  }
+
+  /* The ring goes around the whole card when the link has the focus */
+  &amp;:has(.product-link:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+.product-image {
+  @apply aspect-square w-full overflow-hidden rounded-md bg-on-surface/5 object-cover;
+
+  &gt; * {
+    @apply transition-transform duration-300 ease-out;
+  }
+}
+
+.product-info {
+  @apply flex flex-1 flex-col gap-1;
+}
+
+.product-name {
+  @apply line-clamp-1 font-semibold;
+}
+
+/* The link covers the whole card: click anywhere to open the product */
+.product-link {
+  @apply after:absolute after:inset-0 focus-visible:outline-none;
+}
+
+.product-seller {
+  @apply line-clamp-1 text-xs text-muted;
+}
+
+.product-price {
+  @apply mt-1 text-base font-medium tabular-nums;
+}
+
+/* Above the link's layer, so the button still gets the click */
+.add-to-cart-btn {
+  @apply relative z-10 w-full;
+}</code></pre>
+            </figure>
+          </div>
+          <figure class="code-block">
+            <figcaption class="code-head"><b>home.css · product grid</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+            <pre><code data-region="home-products">.product-grid {
+  @apply grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4;
+}</code></pre>
+          </figure>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="sellers">
+          <h2 class="demo-title">08 · Meet the sellers</h2>
+          <p class="demo-lead">The people behind the products. Part 5 on the page.</p>
+          <ul class="notes">
+            <li>Avatar, main category, city, number of products, and three of their products.</li>
+            <li>No online dot and no Follow here: both live only on the seller page (Seller profile, section 06). The card links there.</li>
+            <li>Message is outlined: a secondary action. The name link covers the card, like the product card.</li>
+            <li>Needs seller profiles in the API. Until then, hide the whole part while the list is empty.</li>
+          </ul>
+          <figure class="code-block">
+            <figcaption class="code-head"><b>home.css · sellers</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+            <pre><code data-region="home-sellers">.seller-grid {
+  @apply grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3;
+}
+
+.seller-card {
+  @apply relative flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4
+  transition-colors hover:border-outline;
+
+  &amp;:has(.seller-link:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+.seller-head {
+  @apply flex items-center gap-3;
+}
+
+.seller-avatar {
+  @apply relative flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-medium text-on-primary;
+}
+
+.seller-name {
+  @apply font-semibold;
+}
+
+.seller-link {
+  @apply after:absolute after:inset-0 focus-visible:outline-none;
+}
+
+.seller-meta {
+  @apply text-xs text-muted;
+}
+
+.seller-items {
+  @apply grid grid-cols-3 gap-2;
+}
+
+.seller-thumb {
+  @apply aspect-square w-full rounded-md bg-on-surface/5 object-cover;
+}
+
+.seller-actions {
+  @apply relative z-10 grid grid-cols-2 gap-2;
+}</code></pre>
+          </figure>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="trust">
+          <h2 class="demo-title">09 · Why SouqCraft, and the seller band</h2>
+          <p class="demo-lead">Parts 6 and 7 on the page.</p>
+          <ul class="notes">
+            <li>Why: four things a visitor wants to know before paying. Who sells it, can I ask, is the payment safe, is it in my language. Each one is a module you build: profiles, chat, Stripe, i18n.</li>
+            <li>The icons sit in a <code>bg-primary/10</code> circle. The text under them is <code>text-muted</code>.</li>
+            <li>Seller band: the page's second filled button, in its own area. The band is a tint (<code>bg-primary/10</code>), so normal text reads on it (Foundations 04). The step numbers are light circles, so the button stays the only strong orange.</li>
+            <li>On phones the button is full width.</li>
+            <li>Start selling: a visitor goes to Register. A signed-in user goes to their seller profile (<code>/sellers/{your id}</code>), where "New product" is. Same words for both.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>home.css · why</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="home-why">.why-grid {
+  @apply grid gap-8 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+.why-item {
+  @apply flex flex-col gap-3;
+}
+
+.why-icon {
+  @apply flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary;
+}
+
+.why-title {
+  @apply text-base font-semibold;
+}
+
+.why-text {
+  @apply text-muted;
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>home.css · seller band</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="home-sell">.sell {
+  @apply grid gap-8 rounded-2xl bg-primary/10 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center;
+}
+
+.sell-text {
+  @apply flex max-w-2xl flex-col gap-4;
+}
+
+.sell-title {
+  @apply text-2xl font-bold tracking-tight text-balance sm:text-3xl;
+}
+
+.sell-lead {
+  @apply text-base;
+}
+
+.sell-steps {
+  @apply flex flex-col gap-3 sm:flex-row sm:gap-6;
+}
+
+.sell-step {
+  @apply flex items-center gap-2 font-medium;
+}
+
+.step-number {
+  @apply flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-container text-xs font-bold text-primary;
+}
+
+.sell-btn {
+  @apply w-full sm:w-auto;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="footer">
+          <h2 class="demo-title">10 · Footer</h2>
+          <p class="demo-lead">Fewer, clearer groups, and one line for the license.</p>
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Before: today</span>
+            <div class="flex flex-col px-3">
+              <hr class="my-6 w-full border-current opacity-40" />
+              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                <p class="text-lg font-bold text-primary">SOUQCRAFT</p>
+                <div class="flex flex-col gap-y-2"><p class="text-lg">Explore</p><span>Home</span><span>Shop</span><span>Contact</span></div>
+                <div class="flex flex-col gap-y-2"><p class="text-lg">Support</p><span>Contact</span></div>
+                <div class="flex flex-col gap-y-2"><p class="text-lg">Account</p><span>Shopping cart</span></div>
+              </div>
+              <hr class="my-6 w-full border-current opacity-40" />
+              <div class="flex flex-col gap-2">
+                <div class="flex justify-between gap-4">
+                  <p class="font-medium">© 2026 SouqCraft. All rights reserved.</p>
+                  <div class="flex gap-5 text-primary"><span class="border-b-[0.1rem] border-primary">Privacy Policy</span><span class="border-b-[0.1rem] border-primary">Terms of Service</span></div>
+                </div>
+                <p class="text-xs leading-relaxed opacity-60">
+                  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+                  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+                  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+                  permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright
+                  notice and this permission notice shall be included in all copies or substantial portions of the Software.
+                </p>
+              </div>
+            </div>
+            <figcaption class="demo-caption">h1 "SOUQCRAFT" · text-lg group titles · a group with one link · "All rights reserved" next to the MIT text · opacity-60</figcaption>
+          </figure>
+          <p class="demo-caption">After: part 8 of the page in section 01.</p>
+          <ul class="notes">
+            <li>A band (<code>bg-surface-container border-t</code>), so the page clearly ends. In dark mode it is lighter than the page.</li>
+            <li>The logo and a sentence instead of <code>&lt;h1&gt;SOUQCRAFT&lt;/h1&gt;</code>: a page has one h1, the hero title.</li>
+            <li>Group titles are labels (<code>text-sm font-semibold</code>), smaller than part titles. Links are <code>text-muted</code>, and <code>text-on-surface</code> with an underline on hover.</li>
+            <li>"Support" had one link: it is now in "Explore". "Account" gets Log in, Register and Sell on SouqCraft. Footer links have no icons (Foundations 15).</li>
+            <li>Sell on SouqCraft goes where Start selling goes: Register for a visitor, your seller profile (<code>/sellers/{your id}</code>) when signed in.</li>
+            <li>The MIT text becomes one link, "MIT License". "All rights reserved" goes: the MIT license gives those rights to everyone, so the two sentences said opposite things.</li>
+            <li>Lines use <code>border-outline-variant</code>, not <code>border-current opacity-40</code> (Foundations 06).</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>footer.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="footer.css">.footer {
+  @apply border-t border-outline-variant bg-surface-container;
+}
+
+.footer-content {
+  @apply mx-auto flex max-w-screen-xl flex-col gap-10 px-4 py-12;
+}
+
+.footer-top {
+  @apply grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr];
+}
+
+.footer-brand {
+  @apply flex max-w-xs flex-col gap-3;
+}
+
+.footer-tagline {
+  @apply text-muted;
+}
+
+.link-group {
+  @apply flex flex-col items-start gap-3;
+}
+
+.link-group-title {
+  @apply text-sm font-semibold;
+}
+
+.footer-link {
+  @apply rounded-sm text-muted underline-offset-4 hover:text-on-surface hover:underline;
+}
+
+.footer-bottom {
+  @apply flex flex-col gap-3 border-t border-outline-variant pt-6 text-xs text-muted
+  sm:flex-row sm:items-center sm:justify-between;
+}
+
+.legal-links {
+  @apply flex flex-wrap gap-x-6 gap-y-2;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">11 · Phone</h2>
+          <p class="demo-lead">
+            The same page, 390px wide, with the same classes. A class with no prefix is the phone
+            layout; <code>sm:</code>, <code>md:</code> and <code>lg:</code> change it on wider screens.
+            Scroll inside the phone.
+          </p>
+          <div class="phone-row">
+            <div class="phone">
+              <div id="phone-screen" class="phone-screen"></div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>md 768</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Header</td><td>logo, cart, menu</td><td></td><td></td><td>links, theme, language, account</td></tr>
+                  <tr><td>Hero</td><td>text and search</td><td></td><td></td><td>+ arches, 2 columns</td></tr>
+                  <tr><td>Shop by category</td><td>3 columns</td><td></td><td>6</td><td></td></tr>
+                  <tr><td>Discover</td><td>2 columns, gap 12px</td><td>gap 24px</td><td>3</td><td>4</td></tr>
+                  <tr><td>Sellers</td><td>1 column</td><td>2</td><td></td><td>3</td></tr>
+                  <tr><td>Why</td><td>1 column</td><td>2</td><td></td><td>4</td></tr>
+                  <tr><td>Seller band</td><td>full-width button</td><td>button fits its text</td><td></td><td>text and button side by side</td></tr>
+                  <tr><td>Footer</td><td>1 column</td><td>2</td><td></td><td>3, brand wider</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">12 · Arabic</h2>
+          <p class="demo-lead">
+            Click العربية at the top. The interface is translated and mirrored. Product names,
+            people and cities stay as the seller wrote them.
+          </p>
+          <div class="demo-grid">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Instead of</th><th>Use</th></tr></thead>
+                <tbody>
+                  <tr><td><code>ml-4</code> / <code>mr-4</code></td><td><code>ms-4</code> / <code>me-4</code></td></tr>
+                  <tr><td><code>pl-10</code> / <code>pr-4</code></td><td><code>ps-10</code> / <code>pe-4</code></td></tr>
+                  <tr><td><code>left-3</code> / <code>right-0</code></td><td><code>start-3</code> / <code>end-0</code></td></tr>
+                  <tr><td><code>text-left</code></td><td><code>text-start</code></td></tr>
+                  <tr><td><code>border-l-4</code>, <code>rounded-l-md</code></td><td><code>border-s-4</code>, <code>rounded-s-md</code></td></tr>
+                  <tr><td>an arrow icon</td><td>add <code>.flip-rtl</code> (<code>rtl:-scale-x-100</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="notes">
+              <li>Don't flip the logo, photos, prices, or the search and cart icons.</li>
+              <li><code>start-</code> and <code>end-</code> follow the reading direction. In Arabic, the start is on the right.</li>
+              <li>Roboto has no Arabic letters, so Arabic comes from Noto Sans Arabic, after Roboto in <code>--font-sans</code>. Its letters match Roboto's, and the browser only downloads it when the page shows Arabic.</li>
+            </ul>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>styles.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-snippet="styles-font.css">/* styles.css, in @theme: Arabic letters come from Noto Sans Arabic */
+--font-sans: Roboto, "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>index.html</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-snippet="index-font.html">&lt;!-- index.html: one link for both fonts. Google sends the Arabic file only to pages that show Arabic letters --&gt;
+&lt;link
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&amp;family=Roboto:wght@300..800&amp;display=swap"
+  rel="stylesheet"
+/&gt;</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">13 · Changes to today's files</h2>
+          <p class="demo-lead">Everything the home page changes in what exists, then what is new.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Today</th><th>Change</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>app.css</code></td><td><code>.main-container</code> <code>grid</code>, <code>.main-content</code> <code>min-height: calc(100dvh - 4.0625rem)</code></td><td><code>.main-container</code> flex column, <code>.page-content</code> <code>flex-1</code></td><td>The 1fr row goes to the header today (the dialog host takes row 1). No guessed header height.</td></tr>
+                <tr><td><code>footer.html</code></td><td><code>&lt;h1 class="brand"&gt;SOUQCRAFT</code></td><td>logo and tagline</td><td>One h1 per page: the hero title.</td></tr>
+                <tr><td><code>footer.css</code></td><td><code>.divider</code>: <code>border-current opacity-40</code>, <code>h2</code>: <code>text-lg</code></td><td>section 10</td><td>Tokens (Foundations 06), labels smaller than titles (06).</td></tr>
+                <tr><td><code>footer.html</code></td><td>"Support" with one link</td><td>merged into "Explore"</td><td>No group of one.</td></tr>
+                <tr><td><code>footer.html</code>, i18n</td><td>the whole MIT text, "All rights reserved."</td><td>one "MIT License" link</td><td>The two sentences said opposite things.</td></tr>
+                <tr><td><code>header.html</code>, <code>sidenav-menu.html</code></td><td>Home, Shop, About for everyone (About: <code>/about</code>, icon <code>info</code>)</td><td>signed in: a Seller profile link (<code>/sellers/{your id}</code>, icon <code>badge</code>) between Shop and About; hidden for a visitor</td><td>Your own seller page is where you add and edit your products.</td></tr>
+                <tr><td>home "Start selling", footer "Sell on SouqCraft"</td><td>Register</td><td>visitor: Register; signed in: <code>/sellers/{your id}</code></td><td>A signed-in user has an account already.</td></tr>
+                <tr><td>i18n</td><td><code>nav.register</code>: "Registration"</td><td>"Register"</td><td>A button says what it does. "Sign up" is too close to "Sign in".</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold">New</h3>
+          <ul class="notes">
+            <li>The shop page reads <code>?search=</code> and <code>?types=</code> from the URL: the hero and the tiles link there.</li>
+            <li>API: a created date on products (newest first), the seller on each product, seller profiles for "Meet the sellers".</li>
+            <li>Arabic plurals: <code>"{{count}} منتجًا"</code> is right from 11 to 99 only. Use Transloco's message format for counts.</li>
+          </ul>
+
+          <h3 class="text-lg font-bold">i18n keys</h3>
+          <p class="demo-lead">New keys, and the ones that change. Remove <code>footer.rights</code> and <code>footer.support</code>. Open question for the team: does the design keep these JSON files and the app file names, or only the words?</p>
+          <div class="grid gap-4 lg:grid-cols-3">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>en.json</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-snippet="en.json">{
+  "nav": {
+    "register": "Register",
+    "sellerProfile": "Seller profile",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "theme": "Theme",
+    "language": "Language"
+  },
+  "home": {
+    "hero": {
+      "title": "Buy and sell, from people you can talk to",
+      "lead": "New and used products from independent sellers. Ask the seller your questions, then pay safely online.",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search phones, shoes, books…",
+      "popular": "Popular:"
+    },
+    "categories": {
+      "title": "Shop by category",
+      "all": "All products"
+    },
+    "products": {
+      "title": "Discover",
+      "seeAll": "See all"
+    },
+    "sellers": {
+      "title": "Meet the sellers",
+      "products": "{{count}} products",
+      "message": "Message"
+    },
+    "why": {
+      "title": "Why buy on SouqCraft",
+      "sellerTitle": "Know the seller",
+      "sellerText": "Each product page shows who sells it and where.",
+      "chatTitle": "Ask before you buy",
+      "chatText": "Message the seller about size, condition or delivery.",
+      "paymentTitle": "Safe payment",
+      "paymentText": "Stripe handles your card. We never see or store its number.",
+      "languageTitle": "In your language",
+      "languageText": "English, Français and العربية, right to left included."
+    },
+    "sell": {
+      "title": "Have something to sell?",
+      "lead": "Open a shop in a few minutes. Add your products, talk with buyers, and get paid through Stripe.",
+      "step1": "Create an account",
+      "step2": "Add your products",
+      "step3": "Get paid",
+      "button": "Start selling"
+    }
+  },
+  "footer": {
+    "tagline": "A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.",
+    "sell": "Sell on SouqCraft",
+    "license": "MIT License"
+  }
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>fr.json</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-snippet="fr.json">{
+  "nav": {
+    "register": "S'inscrire",
+    "sellerProfile": "Profil vendeur",
+    "menu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "theme": "Thème",
+    "language": "Langue"
+  },
+  "home": {
+    "hero": {
+      "title": "Achetez et vendez, entre personnes qui se parlent",
+      "lead": "Des produits neufs et d'occasion, vendus par des vendeurs indépendants. Posez vos questions au vendeur, puis payez en ligne en toute sécurité.",
+      "searchLabel": "Rechercher des produits",
+      "searchPlaceholder": "Téléphones, chaussures, livres…",
+      "popular": "Populaires :"
+    },
+    "categories": {
+      "title": "Par catégorie",
+      "all": "Tous les produits"
+    },
+    "products": {
+      "title": "À découvrir",
+      "seeAll": "Tout voir"
+    },
+    "sellers": {
+      "title": "Les vendeurs",
+      "products": "{{count}} produits",
+      "message": "Écrire"
+    },
+    "why": {
+      "title": "Pourquoi acheter sur SouqCraft",
+      "sellerTitle": "Connaître le vendeur",
+      "sellerText": "Chaque fiche produit indique qui le vend, et où.",
+      "chatTitle": "Demandez avant d'acheter",
+      "chatText": "Écrivez au vendeur pour une taille, l'état ou la livraison.",
+      "paymentTitle": "Paiement sécurisé",
+      "paymentText": "Stripe gère votre carte. Nous ne voyons ni ne gardons jamais son numéro.",
+      "languageTitle": "Dans votre langue",
+      "languageText": "English, Français et العربية, avec l'écriture de droite à gauche."
+    },
+    "sell": {
+      "title": "Vous avez quelque chose à vendre ?",
+      "lead": "Ouvrez votre boutique en quelques minutes. Ajoutez vos produits, échangez avec les acheteurs et soyez payé via Stripe.",
+      "step1": "Créez un compte",
+      "step2": "Ajoutez vos produits",
+      "step3": "Soyez payé",
+      "button": "Commencer à vendre"
+    }
+  },
+  "footer": {
+    "tagline": "Une place de marché où chacun peut acheter et vendre, réalisée pour le projet ft_transcendence de 42.",
+    "sell": "Vendre sur SouqCraft",
+    "license": "Licence MIT"
+  }
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>ar.json</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-snippet="ar.json" dir="auto">{
+  "nav": {
+    "register": "إنشاء حساب",
+    "sellerProfile": "ملف البائع",
+    "menu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "theme": "المظهر",
+    "language": "اللغة"
+  },
+  "home": {
+    "hero": {
+      "title": "بِع واشترِ من أشخاص يمكنك التحدث إليهم",
+      "lead": "منتجات جديدة ومستعملة من بائعين مستقلين. اسأل البائع عن كل ما تريد، ثم ادفع بأمان عبر الإنترنت.",
+      "searchLabel": "ابحث عن منتج",
+      "searchPlaceholder": "ابحث عن هواتف، أحذية، كتب…",
+      "popular": "الأكثر طلبًا:"
+    },
+    "categories": {
+      "title": "تسوّق حسب الفئة",
+      "all": "كل المنتجات"
+    },
+    "products": {
+      "title": "اكتشف",
+      "seeAll": "عرض الكل"
+    },
+    "sellers": {
+      "title": "تعرّف على البائعين",
+      "products": "{{count}} منتجًا",
+      "message": "مراسلة"
+    },
+    "why": {
+      "title": "لماذا تشتري من SouqCraft؟",
+      "sellerTitle": "اعرف البائع",
+      "sellerText": "كل صفحة منتج تُظهر من يبيعه وأين.",
+      "chatTitle": "اسأل قبل أن تشتري",
+      "chatText": "راسل البائع بشأن المقاس أو الحالة أو التوصيل.",
+      "paymentTitle": "دفع آمن",
+      "paymentText": "تتولى Stripe معالجة بطاقتك. لا نرى رقمها ولا نحفظه.",
+      "languageTitle": "بلغتك",
+      "languageText": "English وFrançais والعربية، مع الكتابة من اليمين إلى اليسار."
+    },
+    "sell": {
+      "title": "هل لديك شيء تبيعه؟",
+      "lead": "افتح متجرك في دقائق. أضف منتجاتك، وتحدّث مع المشترين، واحصل على أموالك عبر Stripe.",
+      "step1": "أنشئ حسابًا",
+      "step2": "أضف منتجاتك",
+      "step3": "احصل على أموالك",
+      "button": "ابدأ البيع"
+    }
+  },
+  "footer": {
+    "tagline": "سوق يمكن لأي شخص أن يبيع ويشتري فيه، أُنجز ضمن مشروع ft_transcendence في مدرسة 42.",
+    "sell": "بِع على SouqCraft",
+    "license": "رخصة MIT"
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone (section 11): a copy of the page, in a 390px frame.
+      const phone = mock.cloneNode(true);
+      phone.removeAttribute("id");
+      phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      phone.querySelectorAll("[for]").forEach((el) => el.removeAttribute("for"));
+      phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+      document.getElementById("phone-screen").append(phone);
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        document.querySelectorAll("[data-ar-placeholder]").forEach((el) => {
+          el.dataset.enPlaceholder ??= el.placeholder;
+          el.placeholder = arabic ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top.
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Copy buttons on the code blocks
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select the text to copy it";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>

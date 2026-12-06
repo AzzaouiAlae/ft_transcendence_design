@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft error pages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="errors.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <symbol id="i-content-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+      <symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+      <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+      <symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+      <symbol id="i-login" viewBox="0 0 24 24"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+      <symbol id="i-person-add" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+      <symbol id="i-search-off" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 0 0 9.5 3C6.08 3 3.28 5.64 3.03 9h2.02C5.3 6.75 7.18 5 9.5 5 11.99 5 14 7.01 14 9.5S11.99 14 9.5 14c-.17 0-.33-.03-.5-.05v2.02c.17.02.33.03.5.03 1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/><path d="M6.47 10.82 4 13.29l-2.47-2.47-.71.71L3.29 14 .82 16.47l.71.71L4 14.71l2.47 2.47.71-.71L4.71 14l2.47-2.47z"/></symbol>
+      <symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+      <symbol id="i-storefront" viewBox="0 0 24 24"><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M22.99 9C19.15 5.16 13.8 3.76 8.84 4.78l2.52 2.52c3.47-.17 6.99 1.05 9.63 3.7l2-2zm-4 4a9.793 9.793 0 0 0-4.49-2.56l3.53 3.53.96-.97zM2 3.05 5.07 6.1C3.6 6.82 2.22 7.78 1 9l1.99 2c1.24-1.24 2.67-2.16 4.2-2.77l2.24 2.24A9.684 9.684 0 0 0 5 13v.01L6.99 15a7.042 7.042 0 0 1 4.92-2.06L18.98 20l1.27-1.26L3.29 1.79 2 3.05zM9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/></symbol>
+      <!-- sprite:end -->
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="index.html" data-foundations>Foundations</a>
+            <a href="home.html">Home page</a>
+            <a href="shop.html">Shop page</a>
+            <a href="profile.html">Profile and settings</a>
+            <a href="auth.html">Log in and Register</a>
+            <a href="errors.html" aria-current="page">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#list">00 the list</a>
+          <a href="#page">01 the pages</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#words">04 words and actions</a>
+          <a href="#inline">05 inside a page</a>
+          <a href="#flow">06 which error goes where</a>
+          <a href="#phone">07 phone</a>
+          <a href="#arabic">08 Arabic</a>
+          <a href="#changes">09 changes</a>
+          <a href="#components">10 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Error pages</h1>
+          <p class="demo-lead">
+            What a visitor sees when something goes wrong. Today the app has none: an unknown address shows an empty
+            page between the header and the footer, and a failed request shows nothing, or only a toast.
+          </p>
+          <ol class="rules">
+            <li><b>Say what happened, in plain words, then what to do.</b> The title is the problem ("We can't find this page"), not the number. The number is small, above it, for people who know it.</li>
+            <li><b>Always a way out.</b> Every error has one filled button (the best next step) and the header and footer stay, so the user is never stuck.</li>
+            <li><b>Calm, not red.</b> An error page uses the primary tint, like the rest of the shop. Red is for a field or a form that needs a fix (Foundations 08).</li>
+            <li><b>Keep what works.</b> If one part of a page fails, only that part shows an error (section 05). A full error page is for when the whole page can't be shown.</li>
+            <li><b>One component.</b> All error pages are the same block with different words, icon and buttons.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 00 ================= -->
+        <section class="demo-section" id="list">
+          <h2 class="demo-title">00 · The list: what we need</h2>
+          <p class="demo-lead">
+            From the app's routes (<code>app.routes.ts</code>) and the API's answers (ASP.NET: <code>ProblemDetails</code>, rate limiting).
+            Four errors get a full page. The others are shown where they happen.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Error</th><th>When</th><th>What the user sees</th><th>Route</th></tr></thead>
+              <tbody>
+                <tr><td><span class="flow-code">404</span> Not found</td><td>an address the app doesn't know (old link, typo), or a product / seller that doesn't exist</td><td><b>Page</b> · search the shop, go to the shop</td><td><code>**</code> and <code>/not-found</code></td></tr>
+                <tr><td><span class="flow-code">500</span> Server error</td><td>the API answers 500 or 503 to a request the page needs</td><td><b>Page</b> · try again, with the reference</td><td><code>/server-error</code></td></tr>
+                <tr><td><span class="flow-code">0</span> No connection</td><td>the request never reached the API (no internet, server down)</td><td><b>Page</b> · try again when you're back</td><td><code>/offline</code></td></tr>
+                <tr><td><span class="flow-code">403</span> No access</td><td>signed in, but the page is for another role (a seller's or admin's page)</td><td><b>Page</b> · go to the shop, log in with another account</td><td><code>/forbidden</code></td></tr>
+                <tr><td><span class="flow-code">401</span> Not logged in</td><td>a page that needs an account, or a session that ended</td><td>not a page · the Log in page, then back where you were (<code>returnUrl</code>)</td><td><code>/account/login</code></td></tr>
+                <tr><td><span class="flow-code">400</span> Bad request</td><td>a form the API refuses (validation)</td><td>not a page · the errors under the fields, or the form's message (Log in and Register, 05 and 07)</td><td>stays</td></tr>
+                <tr><td><span class="flow-code">429</span> Too many requests</td><td>the API's rate limit</td><td>not a page · a toast: "Too many tries. Wait a minute, then try again."</td><td>stays</td></tr>
+                <tr><td>One part fails</td><td>the product list, a seller's items, the cart total</td><td>not a page · an error in that part's place, with Try again (section 05)</td><td>stays</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The pages</h2>
+          <p class="demo-lead">
+            The four pages at desktop width. Switch between them with the buttons below. Try Dark mode, العربية and Show parts at the top.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Error page">
+              <button type="button" role="tab" aria-selected="true" data-tab="not-found" data-url="some-old-link">404 Not found</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="server-error" data-url="server-error">500 Server error</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="offline" data-url="offline">No connection</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="forbidden" data-url="forbidden">403 No access</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/some-old-link</span></div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+                <!-- 1 Header: the home page header, signed out -->
+                <header class="header" data-part="1 Header">
+                  <div class="header-content">
+                    <a class="logo" href="#" aria-label="SouqCraft">
+                      <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                        <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                        <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                        <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                      </svg>
+                    </a>
+                    <nav class="nav-links" aria-label="Main">
+                      <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                      <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                      <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                    </nav>
+                    <div class="nav-actions">
+                      <div class="nav-tools">
+                        <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                          <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light-mode" /></svg>
+                          <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark-mode" /></svg>
+                        </button>
+                        <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang>
+                          <svg class="icon" aria-hidden="true"><use href="#i-language" /></svg>
+                        </button>
+                      </div>
+                      <a class="icon-btn" href="#" aria-label="Shopping cart">
+                        <svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg>
+                      </a>
+                      <div class="auth-links">
+                        <span class="separator"></span>
+                        <a class="btn btn-text" href="#"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-login" /></svg><span data-ar="تسجيل الدخول">Log in</span></a>
+                        <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-person-add" /></svg><span data-ar="إنشاء حساب">Register</span></a>
+                      </div>
+                      <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="page-content error-page">
+                  <!-- ===== 404 ===== -->
+                  <div class="error-block" role="tabpanel" data-panel="not-found" data-part="2 Error block">
+                    <div class="error-art" data-part="3 Picture"><svg class="icon" aria-hidden="true"><use href="#i-search-off" /></svg></div>
+                    <div class="error-text" data-part="4 Words">
+                      <p class="error-code" data-ar="خطأ 404">Error 404</p>
+                      <h2 class="error-title" data-ar="لم نجد هذه الصفحة">We can't find this page</h2>
+                      <p class="error-lead" data-ar="ربما الرابط قديم، أو نُقلت الصفحة. ابحث عمّا تريد، أو تصفّح المتجر.">The link may be old, or the page has moved. Search for what you need, or browse the shop.</p>
+                    </div>
+                    <form class="error-search" role="search" data-ui-form data-part="5 Search">
+                      <input class="app-input" type="search" aria-label="Search the shop" placeholder="Search products" data-ar-placeholder="ابحث عن المنتجات" />
+                      <button class="btn btn-filled" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><span data-ar="بحث">Search</span></button>
+                    </form>
+                    <div class="error-actions" data-part="6 Actions">
+                      <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="اذهب إلى المتجر">Go to the shop</span></a>
+                      <a class="btn btn-text" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    </div>
+                  </div>
+
+                  <!-- ===== 500 ===== -->
+                  <div class="error-block" role="tabpanel" data-panel="server-error" hidden>
+                    <div class="error-art"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg></div>
+                    <div class="error-text">
+                      <p class="error-code" data-ar="خطأ 500">Error 500</p>
+                      <h2 class="error-title" data-ar="حدث خطأ من جهتنا">Something went wrong on our side</h2>
+                      <p class="error-lead" data-ar="ليس خطأك. حاول مرة أخرى بعد قليل.">It's not your fault. Try again in a moment.</p>
+                    </div>
+                    <div class="error-actions">
+                      <button class="btn btn-filled" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span data-ar="حاول مرة أخرى">Try again</span></button>
+                      <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    </div>
+                    <p class="error-help"><span data-ar="إذا تكرر ذلك،">If it keeps happening,</span> <a href="#" data-ar="أخبرنا">tell us</a> <span data-ar="وأرسل هذا المرجع:">and send this reference:</span></p>
+                    <div class="error-ref" dir="ltr"><code>00-4bf92f3577b34da6a3ce929d0e0e4736-00</code><button class="icon-btn" type="button" aria-label="Copy the reference" data-copy-value><svg class="icon" aria-hidden="true"><use href="#i-content-copy" /></svg></button></div>
+                  </div>
+
+                  <!-- ===== Offline ===== -->
+                  <div class="error-block" role="tabpanel" data-panel="offline" hidden>
+                    <div class="error-art"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg></div>
+                    <div class="error-text">
+                      <p class="error-code" data-ar="لا يوجد اتصال">No connection</p>
+                      <h2 class="error-title" data-ar="لا يمكننا الوصول إلى SouqCraft">We can't reach SouqCraft</h2>
+                      <p class="error-lead" data-ar="تحقق من اتصالك بالإنترنت، ثم حاول مرة أخرى. سلّة التسوق محفوظة.">Check your internet connection, then try again. Your cart is saved.</p>
+                    </div>
+                    <div class="error-actions">
+                      <button class="btn btn-filled" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span data-ar="حاول مرة أخرى">Try again</span></button>
+                    </div>
+                  </div>
+
+                  <!-- ===== 403 ===== -->
+                  <div class="error-block" role="tabpanel" data-panel="forbidden" hidden>
+                    <div class="error-art"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></div>
+                    <div class="error-text">
+                      <p class="error-code" data-ar="خطأ 403">Error 403</p>
+                      <h2 class="error-title" data-ar="هذه الصفحة ليست لحسابك">This page isn't for your account</h2>
+                      <p class="error-lead" data-ar="أنت مسجّل الدخول باسم sara@example.com. إذا كان لديك حساب آخر له حق الوصول، سجّل الدخول به.">You're logged in as sara@example.com. If another account of yours has access, log in with it.</p>
+                    </div>
+                    <div class="error-actions">
+                      <a class="btn btn-filled" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="اذهب إلى المتجر">Go to the shop</span></a>
+                      <a class="btn btn-text" href="#"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-login" /></svg><span data-ar="تسجيل الدخول بحساب آخر">Log in with another account</span></a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 8 Footer: the home page footer -->
+                <footer class="footer" data-part="7 Footer">
+                  <div class="footer-content">
+                    <div class="footer-top">
+                      <div class="footer-brand">
+                        <a class="logo w-fit" href="#" aria-label="SouqCraft">
+                          <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                            <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                            <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                            <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                          </svg>
+                        </a>
+                        <p class="footer-tagline" data-ar="سوق يمكن لأي شخص أن يبيع ويشتري فيه، أُنجز ضمن مشروع ft_transcendence في مدرسة 42.">A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.</p>
+                      </div>
+                      <nav class="link-group" aria-label="Explore">
+                        <h2 class="link-group-title" data-ar="استكشف">Explore</h2>
+                        <a class="footer-link" href="#" data-ar="الرئيسية">Home</a>
+                        <a class="footer-link" href="#" data-ar="المتجر">Shop</a>
+                        <a class="footer-link" href="about.html#contact" data-ar="اتصل بنا">Contact</a>
+                      </nav>
+                      <nav class="link-group" aria-label="Account">
+                        <h2 class="link-group-title" data-ar="الحساب">Account</h2>
+                        <a class="footer-link" href="#" data-ar="تسجيل الدخول">Log in</a>
+                        <a class="footer-link" href="#" data-ar="إنشاء حساب">Register</a>
+                        <a class="footer-link" href="#" data-ar="بِع على SouqCraft">Sell on SouqCraft</a>
+                      </nav>
+                    </div>
+                    <div class="footer-bottom">
+                      <p>© 2026 SouqCraft · <a class="footer-link" href="#" data-ar="رخصة MIT">MIT License</a></p>
+                      <nav class="legal-links" aria-label="Legal">
+                        <a class="footer-link" href="#" data-ar="سياسة الخصوصية">Privacy Policy</a>
+                        <a class="footer-link" href="#" data-ar="شروط الخدمة">Terms of Service</a>
+                      </nav>
+                    </div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">The header is the signed-out one here. On 403 the user is signed in, so the app shows their initials instead.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">
+            The header and the footer stay on every error page: they are the first way out. "Show parts" at the top puts these numbers on the 404 page.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>On which pages</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shop, the cart, the account, as everywhere</td><td>all (shared <code>layout/header</code>)</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Error block</b></td><td>Center the error, 512px wide at most</td><td>all</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Picture</b></td><td>The logo's arch with one icon: what kind of problem, at a glance</td><td>all: <code>search_off</code>, <code>error</code>, <code>wifi_off</code>, <code>lock</code></td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Words</b></td><td>The code (small), what happened (title), what to do (lead)</td><td>all</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Search</b></td><td>Find the thing the old link was for</td><td>404 only</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Actions</b></td><td>One filled button, at most one other</td><td>all</td></tr>
+                <tr><td></td><td><b>Reference</b></td><td>The API's <code>traceId</code>, with a copy button</td><td>500 only</td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>Footer</b></td><td>Links, legal pages, contact</td><td>all (shared <code>layout/footer</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout and the error block</h2>
+          <p class="demo-lead">
+            The block sits in <code>page-content</code> (Foundations 13), centered, with 64px above it from <code>sm</code>.
+            The picture is the arch of the logo, like the home page's hero, so an error still looks like SouqCraft.
+          </p>
+          <div class="demo-grid">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Space</th><th>Class</th><th>Size</th></tr></thead>
+                <tbody>
+                  <tr><td>Block width</td><td><code>max-w-lg</code></td><td>512px</td></tr>
+                  <tr><td>Above and below (sm and up)</td><td><code>sm:py-16</code></td><td>64px</td></tr>
+                  <tr><td>Between the parts</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Code, title, lead</td><td><code>gap-2</code></td><td>8px</td></tr>
+                  <tr><td>Picture</td><td><code>h-36 w-32 rounded-t-full</code>, icon 48</td><td>128 × 144px</td></tr>
+                  <tr><td>Search field</td><td><code>max-w-md</code></td><td>448px</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Text</th><th>Class</th></tr></thead>
+                <tbody>
+                  <tr><td>Code ("Error 404")</td><td><code>text-xs font-bold tracking-widest uppercase text-primary</code></td></tr>
+                  <tr><td>Title (h1 in the app)</td><td><code>text-3xl sm:text-4xl font-extrabold tracking-tight text-balance</code></td></tr>
+                  <tr><td>Lead</td><td><code>text-base text-muted text-pretty</code></td></tr>
+                  <tr><td>Help line</td><td><code>text-sm text-muted</code>, link in primary</td></tr>
+                  <tr><td>Reference</td><td><code>font-mono text-xs</code> on <code>bg-on-surface/5</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>error-page.css · shared/components/error-page</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="error-page.css">/* One layout for every error page: centered in page-content, with room above and below */
+.error-page {
+  @apply flex justify-center py-8 sm:py-16;
+}
+
+.error-block {
+  @apply flex w-full max-w-lg flex-col items-center gap-6 text-center;
+}
+
+/* The arch of the logo (home page hero) as the frame of a 48px icon (Foundations 15).
+   The same calm primary tint on every page: an error page is not an alarm */
+.error-art {
+  --icon-size: 3rem;
+  @apply flex h-36 w-32 items-center justify-center rounded-t-full bg-primary/10 text-primary;
+}
+
+.error-text {
+  @apply flex flex-col items-center gap-2;
+}
+
+/* "Error 404": small, so the title says what happened, not the number */
+.error-code {
+  @apply text-xs font-bold tracking-widest text-primary uppercase;
+}
+
+.error-title {
+  @apply text-3xl font-extrabold tracking-tight text-balance sm:text-4xl;
+}
+
+.error-lead {
+  @apply max-w-prose text-base text-pretty text-muted;
+}
+
+/* One filled button: the best next step. The others are outlined or text */
+.error-actions {
+  @apply flex flex-wrap justify-center gap-3;
+}
+
+/* 404 only: search the shop from where you are */
+.error-search {
+  @apply flex w-full max-w-md gap-2;
+
+  .app-input {
+    @apply min-w-0 flex-1;
+  }
+}
+
+.error-help {
+  @apply text-sm text-muted;
+
+  a {
+    @apply rounded-sm font-medium text-primary hover:underline;
+  }
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>error-ref.css · shared/components/error-page</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="error-ref.css">/* 500 only: the request's traceId from the API, so a report can be found in the logs */
+.error-ref {
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-1 rounded-md bg-on-surface/5 ps-3 text-xs text-muted;
+
+  code {
+    @apply font-mono;
+  }
+
+  /* The copy button keeps the one icon-button size (40px) */
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="words">
+          <h2 class="demo-title">04 · Words and actions</h2>
+          <p class="demo-lead">
+            Each page answers two questions: what happened, and what can I do now. The filled button is the answer to the second.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Page</th><th>Icon</th><th>Title</th><th>Lead</th><th>Filled</th><th>Other</th></tr></thead>
+              <tbody>
+                <tr><td>404</td><td><code>search_off</code></td><td>We can't find this page</td><td>The link may be old, or the page has moved. Search for what you need, or browse the shop.</td><td>Search</td><td>Go to the shop (outlined), Home (text)</td></tr>
+                <tr><td>404, a product</td><td><code>search_off</code></td><td>This product isn't available</td><td>The seller may have sold it or removed it. Here are similar products.</td><td>Go to the shop</td><td>the category's products under the block</td></tr>
+                <tr><td>500</td><td><code>error</code></td><td>Something went wrong on our side</td><td>It's not your fault. Try again in a moment.</td><td>Try again</td><td>Home; "tell us" link and the reference</td></tr>
+                <tr><td>No connection</td><td><code>wifi_off</code></td><td>We can't reach SouqCraft</td><td>Check your internet connection, then try again. Your cart is saved.</td><td>Try again</td><td>none: no link works offline</td></tr>
+                <tr><td>403</td><td><code>lock</code></td><td>This page isn't for your account</td><td>You're logged in as (email). If another account of yours has access, log in with it.</td><td>Go to the shop</td><td>Log in with another account (text)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li>"Try again" reloads what failed (the same URL), not the whole app. It is filled because it is what most people need.</li>
+            <li>404's Search is filled because a search is the closest thing to what the old link was for.</li>
+            <li>No "Oops!", no jokes, no blame ("You typed a wrong address"). The user may be upset: plain and kind words.</li>
+            <li>The reference is the <code>traceId</code> of ASP.NET's <code>ProblemDetails</code>. Only on 500: it's the only error where the team needs to look at the logs.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="inline">
+          <h2 class="demo-title">05 · Inside a page: when one part fails</h2>
+          <p class="demo-lead">
+            If the shop page loads but its product list fails, the filters, the header and the footer still work. Only the list
+            is replaced, by the same parts, smaller, in a dashed box. A full error page here would throw away what works.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">The shop's product list failed (500 or no connection)</span>
+              <div class="error-inline">
+                <svg class="icon" aria-hidden="true"><use href="#i-error" /></svg>
+                <p class="error-inline-title" data-ar="تعذّر تحميل المنتجات">We couldn't load the products</p>
+                <p class="error-inline-lead" data-ar="الفلاتر لا تزال تعمل. حاول مرة أخرى بعد قليل.">Your filters are still here. Try again in a moment.</p>
+                <button class="btn btn-filled" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span data-ar="حاول مرة أخرى">Try again</span></button>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Not an error: no results</span>
+              <div class="error-inline">
+                <svg class="icon" aria-hidden="true"><use href="#i-search-off" /></svg>
+                <p class="error-inline-title" data-ar="لا توجد منتجات تطابق بحثك">No products match your search</p>
+                <p class="error-inline-lead" data-ar="جرّب كلمة أخرى، أو أزل بعض الفلاتر.">Try another word, or remove some filters.</p>
+                <button class="btn" type="button" data-ar="مسح الفلاتر">Clear filters</button>
+              </div>
+              <figcaption class="demo-caption">The same box, an outlined button: nothing broke, so nothing to retry.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">A small part: the seller's other items</span>
+              <div class="mini-grid">
+                <span class="mini-card"></span><span class="mini-card"></span>
+                <div class="error-inline col-span-2 py-6">
+                  <p class="error-inline-lead" data-ar="تعذّر تحميل هذا الجزء.">We couldn't load this part.</p>
+                  <button class="btn btn-text h-9" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span data-ar="حاول مرة أخرى">Try again</span></button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">A small part gets a small message: no icon, no title, a text button.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>error-inline.css · shared/components/error-inline</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="error-inline.css">/* When one part of a page fails (the product list, the seller's items), the rest stays.
+   The same parts, smaller, inside a dashed box the size of what is missing */
+.error-inline {
+  --icon-size: 2rem;
+  @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center;
+
+  &gt; .icon {
+    @apply text-muted;
+  }
+}
+
+.error-inline-title {
+  @apply text-base font-bold;
+}
+
+.error-inline-lead {
+  @apply max-w-prose text-sm text-muted;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="flow">
+          <h2 class="demo-title">06 · Which error goes where</h2>
+          <p class="demo-lead">
+            Two places in the app decide. The router sends unknown addresses to 404. One HTTP interceptor reads the status of every
+            failed request and decides: a page, the Log in page, a toast, or nothing (the component shows it).
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Status</th><th>The interceptor does</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td><span class="flow-code">0</span></td><td>go to <code>/offline</code>, keep the URL to come back to</td><td>No request works; a page explains it once.</td></tr>
+                <tr><td><span class="flow-code">400</span></td><td>nothing: the form shows the field errors</td><td>The form knows which field is wrong.</td></tr>
+                <tr><td><span class="flow-code">401</span></td><td>go to <code>/account/login?returnUrl=…</code></td><td>Log in, then back to the same page.</td></tr>
+                <tr><td><span class="flow-code">403</span></td><td>go to <code>/forbidden</code></td><td>The page can't be shown to this account.</td></tr>
+                <tr><td><span class="flow-code">404</span></td><td>go to <code>/not-found</code>, only for the page's main data (a product, a seller)</td><td>A missing main item = a missing page.</td></tr>
+                <tr><td><span class="flow-code">429</span></td><td>a toast with the wait</td><td>The page is fine; the user only has to wait.</td></tr>
+                <tr><td><span class="flow-code">500</span> <span class="flow-code">503</span></td><td>go to <code>/server-error</code> with the <code>traceId</code>, if it was the page's main data. Otherwise the part shows its inline error.</td><td>Section 05: keep what works.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li>Every error page keeps the address the user asked for, so the browser's Back button and "Try again" both work. Use <code>navigate(…, { skipLocationChange: true })</code> for 500, offline and 403.</li>
+            <li>404 for an unknown address is the router's last route, <code>{ path: "**", component: NotFound }</code>. It must stay last in <code>app.routes.ts</code>.</li>
+            <li>A request that may fail without hurting the page (the seller's other items) sets a flag the interceptor reads, so it doesn't navigate away.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">07 · Phone</h2>
+          <p class="demo-lead">
+            The same pages, 390px wide, with the same classes. The title gets smaller (<code>text-3xl</code>), and the buttons wrap
+            and stay centered.
+          </p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs justify-center" role="tablist" aria-label="Error page on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="not-found">404</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="server-error">500</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="offline">Offline</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="forbidden">403</button>
+              </div>
+              <div class="phone">
+                <div id="phone-screen" class="phone-screen"></div>
+              </div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th></tr></thead>
+                <tbody>
+                  <tr><td>Space above</td><td>32px</td><td>64px</td></tr>
+                  <tr><td>Title</td><td>30px</td><td>36px</td></tr>
+                  <tr><td>Search</td><td>field and button on one line, full width</td><td>448px wide</td></tr>
+                  <tr><td>Actions</td><td>wrap, centered</td><td>one line</td></tr>
+                  <tr><td>Reference</td><td>the code may wrap; the copy button stays</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">08 · Arabic</h2>
+          <p class="demo-lead">Press العربية at the top: the pages turn right to left, and the words change.</p>
+          <ol class="rules">
+            <li><b>Everything is centered</b>, so almost nothing moves. The buttons swap their order: the filled one is first, on the right.</li>
+            <li><b>Icons don't flip</b>, except Log in (<code>flip-rtl</code>), whose arrow points into the door.</li>
+            <li><b>The reference stays left to right</b>: <code>dir="ltr"</code> on the box, so the copy button is at its end on both sides.</li>
+            <li><b>"Error 404"</b> becomes "خطأ 404": the number stays in Western digits, like the rest of the app.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">09 · Changes to today's files</h2>
+          <p class="demo-lead">None of this exists today. New files, two changes, and the text keys (en / fr / ar).</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Today</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>shared/components/error-page/</code></td><td>does not exist</td><td>new: the error block, with inputs for the icon, code, title, lead and a slot for the buttons (section 10)</td></tr>
+                <tr><td><code>shared/components/error-inline/</code></td><td>does not exist</td><td>new: the dashed box for a part that failed (section 05)</td></tr>
+                <tr><td><code>features/errors/</code></td><td>does not exist</td><td>four small pages: <code>not-found</code>, <code>server-error</code>, <code>offline</code>, <code>forbidden</code>. Each one only fills the error page block</td></tr>
+                <tr><td><code>app.routes.ts</code></td><td>5 routes, no <code>**</code></td><td>add <code>not-found</code>, <code>server-error</code>, <code>offline</code>, <code>forbidden</code>, and <code>**</code> last</td></tr>
+                <tr><td><code>core/interceptors/error.interceptor.ts</code></td><td>does not exist</td><td>new: the table in section 06. Registered with <code>withInterceptors([errorInterceptor])</code> in <code>app.config.ts</code></td></tr>
+                <tr><td><code>public/icons</code></td><td>no error icons</td><td>add <code>search_off</code>, <code>wifi_off</code>, <code>refresh</code>, <code>search</code>, <code>lock</code>, <code>content_copy</code> (Foundations 15)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>errors.code</code></td><td>Error {{code}}</td><td>Erreur {{code}}</td><td>خطأ {{code}}</td></tr>
+                <tr><td><code>errors.notFound.title</code></td><td>We can't find this page</td><td>Nous ne trouvons pas cette page</td><td>لم نجد هذه الصفحة</td></tr>
+                <tr><td><code>errors.notFound.lead</code></td><td>The link may be old, or the page has moved. Search for what you need, or browse the shop.</td><td>Le lien est peut-être ancien, ou la page a été déplacée. Cherchez ce dont vous avez besoin, ou parcourez la boutique.</td><td>ربما الرابط قديم، أو نُقلت الصفحة. ابحث عمّا تريد، أو تصفّح المتجر.</td></tr>
+                <tr><td><code>errors.productNotFound.title</code></td><td>This product isn't available</td><td>Ce produit n'est pas disponible</td><td>هذا المنتج غير متوفر</td></tr>
+                <tr><td><code>errors.serverError.title</code></td><td>Something went wrong on our side</td><td>Un problème est survenu de notre côté</td><td>حدث خطأ من جهتنا</td></tr>
+                <tr><td><code>errors.serverError.lead</code></td><td>It's not your fault. Try again in a moment.</td><td>Ce n'est pas de votre faute. Réessayez dans un instant.</td><td>ليس خطأك. حاول مرة أخرى بعد قليل.</td></tr>
+                <tr><td><code>errors.offline.title</code></td><td>We can't reach SouqCraft</td><td>Impossible de joindre SouqCraft</td><td>لا يمكننا الوصول إلى SouqCraft</td></tr>
+                <tr><td><code>errors.offline.lead</code></td><td>Check your internet connection, then try again. Your cart is saved.</td><td>Vérifiez votre connexion Internet, puis réessayez. Votre panier est enregistré.</td><td>تحقق من اتصالك بالإنترنت، ثم حاول مرة أخرى. سلّة التسوق محفوظة.</td></tr>
+                <tr><td><code>errors.forbidden.title</code></td><td>This page isn't for your account</td><td>Cette page n'est pas pour votre compte</td><td>هذه الصفحة ليست لحسابك</td></tr>
+                <tr><td><code>errors.tryAgain</code></td><td>Try again</td><td>Réessayer</td><td>حاول مرة أخرى</td></tr>
+                <tr><td><code>errors.goToShop</code></td><td>Go to the shop</td><td>Aller à la boutique</td><td>اذهب إلى المتجر</td></tr>
+                <tr><td><code>errors.reference</code></td><td>If it keeps happening, tell us and send this reference:</td><td>Si cela se reproduit, contactez-nous avec cette référence :</td><td>إذا تكرر ذلك، أخبرنا وأرسل هذا المرجع:</td></tr>
+                <tr><td><code>errors.partFailed</code></td><td>We couldn't load this part.</td><td>Nous n'avons pas pu charger cette partie.</td><td>تعذّر تحميل هذا الجزء.</td></tr>
+                <tr><td><code>errors.tooManyRequests</code></td><td>Too many tries. Wait a minute, then try again.</td><td>Trop d'essais. Attendez une minute, puis réessayez.</td><td>محاولات كثيرة. انتظر دقيقة، ثم حاول مرة أخرى.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">10 · Components</h2>
+          <p class="demo-lead">
+            One shared block, four small pages that fill it. A new error page later (maintenance, for example) is one more small page, no new CSS.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Content</th><th>Uses</th></tr></thead>
+              <tbody>
+                <tr><td>Error page (shared)</td><td>the buttons, the search, the reference</td><td>the icon, <code>error-page.css</code></td></tr>
+                <tr><td>Inline error (shared)</td><td>the button</td><td><code>error-inline.css</code></td></tr>
+                <tr><td>Not found</td><td>search form, Go to the shop, Home</td><td>the input, the button</td></tr>
+                <tr><td>Server error</td><td>Try again, Home, the reference</td><td>the icon button (copy)</td></tr>
+                <tr><td>Offline</td><td>Try again</td><td>the button</td></tr>
+                <tr><td>Forbidden</td><td>Go to the shop, Log in with another account</td><td><code>AccountService</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown,
+      // ?tab=server-error (or offline, forbidden) on another page.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone (section 07): a copy of the page, in a 390px frame.
+      const phone = mock.cloneNode(true);
+      phone.removeAttribute("id");
+      phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+      document.getElementById("phone-screen").append(phone);
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        document.querySelectorAll("[data-ar-placeholder]").forEach((el) => {
+          el.dataset.enPlaceholder ??= el.placeholder;
+          el.placeholder = arabic ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // Tabs: one panel at a time. A tablist and its panels share one [data-tabs] root, so the page and
+      // the phone copy each switch on their own.
+      function selectTab(tab) {
+        const tabsRoot = tab.closest("[data-tabs]");
+        tabsRoot.querySelectorAll("[role='tab']").forEach((other) => {
+          const on = other === tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+        });
+        tabsRoot.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+        });
+        tabsRoot.querySelectorAll(".browser-bar span").forEach((bar) => {
+          bar.textContent = `souqcraft.local/${tab.dataset.url}`;
+        });
+      }
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top.
+      document.addEventListener("click", async (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (tab) selectTab(tab);
+
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+        if (target.matches("[data-copy-value]")) {
+          try {
+            await navigator.clipboard.writeText(target.closest(".error-ref").querySelector("code").textContent);
+          } catch {}
+        }
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Arrow keys move between tabs.
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest?.("[role='tab']");
+        if (!tab || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        const tabs = [...tab.parentElement.querySelectorAll("[role='tab']")];
+        const next = tabs[(tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+
+      // Code blocks: the button copies its code
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select the text to copy it";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+      if (params.has("tab")) document.querySelectorAll(`[role='tab'][data-tab='${params.get("tab")}']`).forEach(selectTab);
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>

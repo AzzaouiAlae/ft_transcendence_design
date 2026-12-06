@@ -1,0 +1,64 @@
+/* Copy of the theme in client/src/styles.css. playground.src.css and home.src.css
+   both import this file. If you change a color in styles.css, change it here
+   too, then run `node build.mjs` (see README.md). */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+  --font-sans: Roboto, "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #fef8fc;
+  --color-on-surface: #1d1b1e;
+  --color-surface-container: #ffffff;
+  --color-muted: #71717a;
+  --color-outline: #7b757f;
+  --color-outline-variant: #cbc4cf;
+  --color-primary: #bd5329;
+  --color-on-primary: #ffffff;
+  --color-error: #ba1a1a;
+  --color-success: #15803d;
+
+  /* Demo only (16-adding-a-new-color.md). Not in styles.css */
+  --color-warning: #a15c01;
+  --color-on-warning: #ffffff;
+}
+
+@layer base {
+  .dark {
+    --color-surface: #151316;
+    --color-on-surface: #e6e1e6;
+    --color-surface-container: #211f22;
+    --color-muted: #a1a1aa;
+    --color-outline: #958e99;
+    --color-outline-variant: #49454e;
+    --color-primary: #f2894f;
+    --color-on-primary: #000000;
+    --color-error: #ffb4ab;
+    --color-success: #4ade80;
+
+    --color-warning: #fbbf24;
+    --color-on-warning: #000000;
+  }
+
+  /* Demo only: the light values again, to show a light panel inside a dark page (section 10) */
+  .light {
+    --color-surface: #fef8fc;
+    --color-on-surface: #1d1b1e;
+    --color-surface-container: #ffffff;
+    --color-muted: #71717a;
+    --color-outline: #7b757f;
+    --color-outline-variant: #cbc4cf;
+    --color-primary: #bd5329;
+    --color-on-primary: #ffffff;
+    --color-error: #ba1a1a;
+    --color-success: #15803d;
+  }
+
+  html {
+    @apply scheme-light dark:scheme-dark;
+  }
+
+  body {
+    @apply min-h-dvh min-w-75 bg-surface text-sm text-on-surface;
+  }
+}

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft following</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="profile.css" rel="stylesheet" />
+    <link href="shop.css" rel="stylesheet" />
+    <link href="following.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#rows">04 cards and Unfollow</a>
+          <a href="#link">05 where the link is</a>
+          <a href="#phone">06 phone</a>
+          <a href="#arabic">07 Arabic</a>
+          <a href="#changes">08 changes</a>
+          <a href="#components">09 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Following</h1>
+          <p class="demo-lead">
+            <code>/following</code>, signed in only. The sellers I follow, and the people who follow my shop. With the Follow
+            button and the online dot on the seller page (Seller profile, section 06), this is the subject's "Standard user
+            management" module (IV.3): a user follows a shop, one way, with no request.
+          </p>
+          <ol class="rules">
+            <li><b>Two lists, two tabs.</b> Following and Followers, the row tabs of the Notifications page: one list at a time keeps the phone screen short, and each list has its own empty state.</li>
+            <li><b>A person is a card that opens their seller page.</b> Avatar (photo or initials) and name. Nothing else: no online dot, no counts.</li>
+            <li><b>One action: Unfollow</b>, only in Following. Followers has no button: you can't remove a follower.</li>
+            <li><b>Nothing new.</b> The row tabs, the card, the avatar, the button, the shop's empty state.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. The buttons switch between the two tabs, the two empty lists, loading and an error. The tabs in the page
+            work too, and Unfollow takes the card away. Try Dark mode, العربية and Show parts.
+          </p>
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Which page state">
+              <button type="button" role="tab" aria-selected="true" data-tab="following" data-url="following">Following</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="followers" data-url="following?show=followers">Followers</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="following-empty" data-url="following">Following: none</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="followers-empty" data-url="following?show=followers">Followers: none</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="loading" data-url="following">Loading</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="error" data-url="following">Error</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span>souqcraft.local/following</span>
+              </div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+                <div class="page-content">
+                  <div class="following-page">
+                    <!-- 2 Title and 3 Tabs: as wide as the page -->
+                    <div class="following-head">
+                      <h1 class="following-title" data-ar="أتابعهم" data-part="2 Title">Following</h1>
+                      <div class="row-tabs" role="tablist" aria-label="Show" data-part="3 Tabs">
+                        <button class="settings-link row-tab active" type="button" role="tab" aria-selected="true" data-tab="following" data-page-tab="following">
+                          <span data-ar="أتابعهم">Following</span>
+                          <span class="settings-count" role="tabpanel" data-panel="following followers followers-empty">5</span>
+                        </button>
+                        <button class="settings-link row-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="followers" data-page-tab="followers">
+                          <span data-ar="المتابِعون">Followers</span>
+                          <span class="settings-count" role="tabpanel" data-panel="following followers following-empty">6</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- 4 List: in the middle, 768px at most -->
+                    <section class="following-column" aria-label="Following" data-part="4 List">
+                      <ul class="follow-list" role="tabpanel" data-panel="following">
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar demo-avatar-photo" aria-hidden="true">
+                              <svg class="art">
+                                <use href="#art-bag" />
+                              </svg>
+                            </span>
+                            <bdi class="follow-name">Aicha Benali</bdi>
+                          </a>
+                          <button class="btn" type="button" data-unfollow data-ar="إلغاء المتابعة">Unfollow</button>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">KM</span>
+                            <bdi class="follow-name">Karim Mansouri</bdi>
+                          </a>
+                          <button class="btn" type="button" data-unfollow data-ar="إلغاء المتابعة">Unfollow</button>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar demo-avatar-photo" aria-hidden="true">
+                              <svg class="art">
+                                <use href="#art-headphones" />
+                              </svg>
+                            </span>
+                            <bdi class="follow-name">TechCorner Rabat</bdi>
+                          </a>
+                          <button class="btn" type="button" data-unfollow data-ar="إلغاء المتابعة">Unfollow</button>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">سإ</span>
+                            <bdi class="follow-name">سلمى الإدريسي</bdi>
+                          </a>
+                          <button class="btn" type="button" data-unfollow data-ar="إلغاء المتابعة">Unfollow</button>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">YA</span>
+                            <bdi class="follow-name">Youssef Amrani, used books and old phones from Agadir</bdi>
+                          </a>
+                          <button class="btn" type="button" data-unfollow data-ar="إلغاء المتابعة">Unfollow</button>
+                        </li>
+                      </ul>
+
+                      <ul class="follow-list" role="tabpanel" data-panel="followers" hidden>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">SB</span>
+                            <bdi class="follow-name">Sara Benali</bdi>
+                          </a>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar demo-avatar-photo" aria-hidden="true">
+                              <svg class="art">
+                                <use href="#art-shoe" />
+                              </svg>
+                            </span>
+                            <bdi class="follow-name">Omar Tazi</bdi>
+                          </a>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">NE</span>
+                            <bdi class="follow-name">Nadia El Fassi</bdi>
+                          </a>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">HB</span>
+                            <bdi class="follow-name">Hamza Bennani</bdi>
+                          </a>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">مع</span>
+                            <bdi class="follow-name">مريم العلوي</bdi>
+                          </a>
+                        </li>
+                        <li class="follow-row">
+                          <a class="follow-main" href="#">
+                            <span class="avatar" aria-hidden="true">LO</span>
+                            <bdi class="follow-name">Lina Ouazzani</bdi>
+                          </a>
+                        </li>
+                      </ul>
+
+                      <ul class="follow-list" role="tabpanel" data-panel="loading" hidden aria-busy="true" aria-label="Loading">
+                        <li class="follow-row">
+                          <div class="follow-main">
+                            <span class="skeleton size-10 shrink-0 rounded-full" aria-hidden="true"></span>
+                            <span class="skeleton follow-skeleton"></span>
+                          </div>
+                        </li>
+                        <li class="follow-row">
+                          <div class="follow-main">
+                            <span class="skeleton size-10 shrink-0 rounded-full" aria-hidden="true"></span>
+                            <span class="skeleton follow-skeleton"></span>
+                          </div>
+                        </li>
+                        <li class="follow-row">
+                          <div class="follow-main">
+                            <span class="skeleton size-10 shrink-0 rounded-full" aria-hidden="true"></span>
+                            <span class="skeleton follow-skeleton"></span>
+                          </div>
+                        </li>
+                        <li class="follow-row">
+                          <div class="follow-main">
+                            <span class="skeleton size-10 shrink-0 rounded-full" aria-hidden="true"></span>
+                            <span class="skeleton follow-skeleton"></span>
+                          </div>
+                        </li>
+                        <li class="follow-row">
+                          <div class="follow-main">
+                            <span class="skeleton size-10 shrink-0 rounded-full" aria-hidden="true"></span>
+                            <span class="skeleton follow-skeleton"></span>
+                          </div>
+                        </li>
+                        <li class="follow-row">
+                          <div class="follow-main">
+                            <span class="skeleton size-10 shrink-0 rounded-full" aria-hidden="true"></span>
+                            <span class="skeleton follow-skeleton"></span>
+                          </div>
+                        </li>
+                      </ul>
+
+                      <div class="empty-state" role="tabpanel" data-panel="following-empty" hidden>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-storefront" />
+                        </svg>
+                        <h2 class="empty-title" data-ar="لا تتابع أي متجر بعد">You follow no shops yet</h2>
+                        <p class="empty-lead" data-ar="تابع بائعًا من صفحته، ويظهر متجره هنا.">Follow a seller from their page, and their shop shows here.</p>
+                        <a class="btn btn-filled" href="#" data-ar="اذهب إلى المتجر">Go to the shop</a>
+                      </div>
+
+                      <div class="empty-state" role="tabpanel" data-panel="followers-empty" hidden>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-group" />
+                        </svg>
+                        <h2 class="empty-title" data-ar="لا متابِعين بعد">No followers yet</h2>
+                        <p class="empty-lead" data-ar="عندما يتابع أحدٌ متجرك، يظهر هنا.">When someone follows your shop, they show here.</p>
+                        <a class="btn btn-filled" href="#" data-ar="افتح صفحتك كبائع">Open your seller page</a>
+                      </div>
+
+                      <div class="error-inline" role="tabpanel" data-panel="error" hidden>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-wifi-off" />
+                        </svg>
+                        <p class="error-inline-title" data-ar="تعذّر تحميل القائمة">Could not load the list</p>
+                        <p class="error-inline-lead" data-ar="تحقق من اتصالك ثم أعد المحاولة.">Check your connection, then try again.</p>
+                        <button class="btn" type="button">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-refresh" />
+                          </svg>
+                          <span data-ar="حاول مرة أخرى">Try again</span>
+                        </button>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+
+{{FOOTER:5}}
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">The header shows Sara, signed in. The drawings stand in for the sellers' photos. Names are data: never translated, so an Arabic name stays Arabic in the English page.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts the numbers on the page.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Part</th>
+                  <th>Its job</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="part-number">1</span></td>
+                  <td><b>Header</b></td>
+                  <td>The shared header</td>
+                  <td>the user</td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">2</span></td>
+                  <td><b>Title</b></td>
+                  <td>"Following", the shop title's size</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">3</span></td>
+                  <td><b>Tabs</b></td>
+                  <td>Following and Followers, each with its count (hidden at 0)</td>
+                  <td>the two lists' lengths</td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">4</span></td>
+                  <td><b>List</b></td>
+                  <td>One card per person: avatar, name, a link to their seller page. Following: Unfollow</td>
+                  <td><code>GET api/follows</code> (the sellers I follow); a new followers list (open question)</td>
+                </tr>
+                <tr>
+                  <td><span class="part-number">5</span></td>
+                  <td><b>Footer</b></td>
+                  <td>The shared footer</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">The names come from the API: never translated. Only the page's own words are in en, fr and ar.</p>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">The Notifications page's layout: the head as wide as the page, the list in the middle.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Size</th>
+                  <th>From</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Page</td>
+                  <td>the app's page content (1280px at most); head full width, list 768px at most in the middle</td>
+                  <td>the Notifications page</td>
+                </tr>
+                <tr>
+                  <td>Title</td>
+                  <td><code>text-3xl font-bold</code></td>
+                  <td>the shop title</td>
+                </tr>
+                <tr>
+                  <td>Tabs</td>
+                  <td>40px, the word then the count, no icon; the active one has the primary tint</td>
+                  <td>row tabs, Foundations 22 (<code>.row-tabs</code>, <code>.row-tab</code>, profile.css)</td>
+                </tr>
+                <tr>
+                  <td>Card</td>
+                  <td><code>rounded-lg border border-outline-variant bg-surface-container p-1</code>, no shadow, 8px apart</td>
+                  <td>Foundations 03, card</td>
+                </tr>
+                <tr>
+                  <td>Row</td>
+                  <td><code>min-h-12 text-base</code>, avatar 40, 12px to the name; the card is about 64px tall</td>
+                  <td>list row, Foundations 21 (avatar)</td>
+                </tr>
+                <tr>
+                  <td>Unfollow</td>
+                  <td>outlined, 44px, at the card's end</td>
+                  <td>shared button</td>
+                </tr>
+                <tr>
+                  <td>Empty, error, loading</td>
+                  <td>the shop's dashed empty state and inline error; 6 grey cards while loading</td>
+                  <td>Shop page</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li>Tabs, not two sections: one list at a time, and each tab gets its own empty state. Same pattern as All and Unread on the Notifications page.</li>
+            <li>The URL keeps the tab: <code>/following</code> and <code>/following?show=followers</code>. A reload or a shared link opens the same tab.</li>
+            <li>Newest first in both lists. All at once, no paginator (open question in DESIGN.md if a list gets long).</li>
+            <li>Loading: the tabs without counts, 6 grey cards. Error: the tabs without counts, the shop's inline error with Try again.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>following.css</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code data-region="following.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>row-tabs.css · shared, profile.css</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code data-region="row-tabs.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>the page (plain HTML)</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code>&lt;section class="following-page"&gt;
+  &lt;div class="following-head"&gt;
+    &lt;h1 class="following-title"&gt;Following&lt;/h1&gt;
+    &lt;div class="row-tabs" role="tablist" aria-label="Show"&gt;
+      &lt;button class="settings-link row-tab active" type="button" role="tab" aria-selected="true"&gt;
+        &lt;span&gt;Following&lt;/span&gt;
+        &lt;span class="settings-count"&gt;5&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="settings-link row-tab" type="button" role="tab" aria-selected="false" tabindex="-1"&gt;
+        &lt;span&gt;Followers&lt;/span&gt;
+        &lt;span class="settings-count"&gt;6&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="following-column" role="tabpanel"&gt;
+    &lt;ul class="follow-list"&gt;
+      &lt;li class="follow-row"&gt;
+        &lt;a class="follow-main" href="/sellers/7"&gt;
+          &lt;span class="avatar" aria-hidden="true"&gt;AB&lt;/span&gt;
+          &lt;bdi class="follow-name"&gt;Aicha Benali&lt;/bdi&gt;
+        &lt;/a&gt;
+        &lt;button class="btn" type="button"&gt;Unfollow&lt;/button&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </figure>
+          </div>
+          <p class="demo-caption">The avatar's CSS is in Foundations 21. The empty state, the inline error and the skeleton are on the Shop page.</p>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="rows">
+          <h2 class="demo-title">04 · Cards and Unfollow</h2>
+          <ul class="notes">
+            <li>The whole card opens <code>/sellers/{id}</code>: the link's layer covers the card, like the product card. Hover tints the card; the keyboard ring goes around the card.</li>
+            <li>Every user has a seller page, so a follower's card opens their seller page too.</li>
+            <li>The photo when there is one (<code>avatarUrl</code>), the initials when not (Foundations 21).</li>
+            <li>The name is in a <code>bdi</code>: an Arabic name in the English page (or a Latin one in Arabic) keeps its own direction.</li>
+            <li>A long name ends with "…" on one line. The card's height never changes.</li>
+            <li>Unfollow is outlined and sits above the link, so it never opens the page.</li>
+            <li>Click Unfollow: the button is disabled while the request runs; then the card leaves the list and the count goes down by 1. No confirmation: following again is one click on the seller page.</li>
+            <li>It fails: a toast, the card stays.</li>
+            <li>The last card gone: the list's empty state.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="link">
+          <h2 class="demo-title">05 · Where the link is</h2>
+          <p class="demo-lead">One row, signed in only. The menus are drawn on their own pages; here only the words.</p>
+          <ul class="notes">
+            <li>User menu (the avatar's drop-down, <a class="underline" href="admin.html#admin-link">Admin page, section 07</a>): "Following", icon <code>group</code>, after Sales.</li>
+            <li>Phone menu, signed in (<a class="underline" href="home.html#header">Home page, section 04</a>): the same row, after Sales.</li>
+            <li>A row like the others: <code>h-12 text-base</code>, icon 20 muted. The current page gets the tint in the phone menu.</li>
+            <li>Icon <code>group</code> (two people): one new meaning, one new icon (Foundations 15). <code>person_add</code> is Register, <code>add</code> is Follow.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">06 · Phone</h2>
+          <p class="demo-lead">390px wide. Switch with the buttons above the phone. Nothing scrolls sideways.</p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs" role="tablist" aria-label="Page on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="following">Following</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="followers">Followers</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="following-empty">Following: none</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="followers-empty">Followers: none</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="loading">Loading</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="error">Error</button>
+              </div>
+              <div class="phone">
+                <div id="phone-screen" class="phone-screen"></div>
+              </div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Part</th>
+                    <th>Phone</th>
+                    <th>sm 640 and up</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Title and tabs</td>
+                    <td>the title, then the tabs on their own line, at the start</td>
+                    <td>one line: the title on the start side, the tabs on the end side</td>
+                  </tr>
+                  <tr>
+                    <td>Cards</td>
+                    <td>full width; the name ends with "…"; Unfollow keeps its size</td>
+                    <td>768px at most, in the middle</td>
+                  </tr>
+                  <tr>
+                    <td>Empty state</td>
+                    <td>the same box, full width</td>
+                    <td>the same</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">07 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The page flips with no extra CSS</b>: flex rows and logical classes (<code>me-1</code>, <code>inset-e-</code>). The title is on the right, the tabs on the left; in a card the avatar is on the right, Unfollow on the left.</li>
+            <li><b>Names are not translated</b>: they are data, in a <code>bdi</code>.</li>
+            <li><b>Counts stay Latin digits</b>, like every number on the site.</li>
+            <li><b>The arrow keys</b> move between the tabs; in Arabic the right arrow goes back (Foundations 22).</li>
+          </ol>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">08 · Changes to today's files</h2>
+          <p class="demo-lead">Nothing of this exists yet. The follows are new in the backend (<code>ShopFollow</code>, <code>FollowsController</code>).</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>app.routes.ts</code></td>
+                  <td>new <code>following</code>, signed in only (<code>authGuard</code>)</td>
+                </tr>
+                <tr>
+                  <td>new <code>features/following</code></td>
+                  <td>the page: the title, the row tabs, the two lists, the empty states. <code>?show=followers</code> opens the second tab</td>
+                </tr>
+                <tr>
+                  <td>new follows service</td>
+                  <td><code>GET api/follows</code> (the sellers I follow, newest first), <code>DELETE api/follows/{sellerId}</code> (Unfollow), and the followers list (open question)</td>
+                </tr>
+                <tr>
+                  <td>user menu</td>
+                  <td>one row "Following" (icon <code>group</code>) after Sales, to <code>/following</code> (Admin page, section 07)</td>
+                </tr>
+                <tr>
+                  <td><code>sidenav-menu.html</code></td>
+                  <td>the same row after Sales (Home page, section 04, phone menu signed in)</td>
+                </tr>
+                <tr>
+                  <td>the empty state component</td>
+                  <td>used as it is: icon, title, line, filled button</td>
+                </tr>
+                <tr>
+                  <td><code>public/icons</code></td>
+                  <td>add <code>group</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>en</th>
+                  <th>fr</th>
+                  <th>ar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>following.title</code></td>
+                  <td>Following</td>
+                  <td>Abonnements</td>
+                  <td>أتابعهم</td>
+                </tr>
+                <tr>
+                  <td><code>following.tabFollowing</code></td>
+                  <td>Following</td>
+                  <td>Abonnements</td>
+                  <td>أتابعهم</td>
+                </tr>
+                <tr>
+                  <td><code>following.tabFollowers</code></td>
+                  <td>Followers</td>
+                  <td>Abonnés</td>
+                  <td>المتابِعون</td>
+                </tr>
+                <tr>
+                  <td><code>following.unfollow</code></td>
+                  <td>Unfollow</td>
+                  <td>Ne plus suivre</td>
+                  <td>إلغاء المتابعة</td>
+                </tr>
+                <tr>
+                  <td><code>following.emptyTitle</code></td>
+                  <td>You follow no shops yet</td>
+                  <td>Vous ne suivez aucune boutique</td>
+                  <td>لا تتابع أي متجر بعد</td>
+                </tr>
+                <tr>
+                  <td><code>following.emptyLead</code></td>
+                  <td>Follow a seller from their page, and their shop shows here.</td>
+                  <td>Suivez un vendeur depuis sa page : sa boutique s'affiche ici.</td>
+                  <td>تابع بائعًا من صفحته، ويظهر متجره هنا.</td>
+                </tr>
+                <tr>
+                  <td><code>following.emptyAction</code></td>
+                  <td>Go to the shop</td>
+                  <td>Aller à la boutique</td>
+                  <td>اذهب إلى المتجر</td>
+                </tr>
+                <tr>
+                  <td><code>following.followersEmptyTitle</code></td>
+                  <td>No followers yet</td>
+                  <td>Aucun abonné pour l'instant</td>
+                  <td>لا متابِعين بعد</td>
+                </tr>
+                <tr>
+                  <td><code>following.followersEmptyLead</code></td>
+                  <td>When someone follows your shop, they show here.</td>
+                  <td>Quand quelqu'un suit votre boutique, il s'affiche ici.</td>
+                  <td>عندما يتابع أحدٌ متجرك، يظهر هنا.</td>
+                </tr>
+                <tr>
+                  <td><code>following.followersEmptyAction</code></td>
+                  <td>Open your seller page</td>
+                  <td>Ouvrir votre page vendeur</td>
+                  <td>افتح صفحتك كبائع</td>
+                </tr>
+                <tr>
+                  <td><code>following.error</code></td>
+                  <td>Could not load the list</td>
+                  <td>Impossible de charger la liste</td>
+                  <td>تعذّر تحميل القائمة</td>
+                </tr>
+                <tr>
+                  <td><code>userMenu.following</code></td>
+                  <td>Following</td>
+                  <td>Abonnements</td>
+                  <td>أتابعهم</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">The counts in the tabs are the lists' lengths, so the page asks nothing more.</p>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">09 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Header, footer</td>
+                  <td>Home page, Profile and settings</td>
+                </tr>
+                <tr>
+                  <td>Avatar 40 (photo or initials)</td>
+                  <td>Foundations 21</td>
+                </tr>
+                <tr>
+                  <td>Row tabs, settings count</td>
+                  <td>Foundations 22, profile.css region <code>row-tabs.css</code></td>
+                </tr>
+                <tr>
+                  <td>Card look</td>
+                  <td>Foundations 03</td>
+                </tr>
+                <tr>
+                  <td>Empty state, inline error, skeleton</td>
+                  <td>Shop page</td>
+                </tr>
+                <tr>
+                  <td>User menu and phone menu rows</td>
+                  <td>Admin page section 07, Home page section 04</td>
+                </tr>
+                <tr>
+                  <td>Page head, list, cards</td>
+                  <td>this page</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

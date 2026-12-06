@@ -1,0 +1,142 @@
+/* Source of admin.css. Don't edit admin.css: run `node build.mjs` (see README.md).
+   The page also loads profile.css (tabs, settings layout, avatar), shop.css (search, pages,
+   empty state) and orders.css (status chip, the row list .sales-list). This file has only
+   the admin's own parts. */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./admin.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant max-lg {
+  @container page (width < 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region admin-users.css */
+  /* The row list of the Sales page (.sales-list, orders.css) with its own columns:
+     user, email, role, joined, delete. Phone: each row is a small card */
+  .admin-users {
+    --row-columns: minmax(0, 1fr) minmax(0, 1fr) 9rem 6.5rem 2.5rem;
+  }
+
+  /* Avatar 40 (Foundations 21) and the name */
+  .user-cell {
+    @apply flex min-w-0 items-center gap-3;
+  }
+
+  .user-cell-name {
+    @apply truncate text-sm font-medium;
+  }
+
+  /* "You" beside the admin's own name: their row has no actions */
+  .you-tag {
+    @apply shrink-0 rounded-full bg-on-surface/8 px-2 py-0.5 text-xs font-medium text-muted;
+  }
+
+  /* Phone: under the name, lined up with it (avatar 40 + gap 12 = ps-13) */
+  .row-email {
+    @apply truncate text-sm text-muted max-lg:col-span-2 max-lg:ps-13;
+  }
+
+  /* The admin's own role: words, no menu */
+  .role-text {
+    @apply text-sm font-medium lg:px-4;
+  }
+
+  .user-joined {
+    @apply justify-self-end text-sm text-muted tabular-nums lg:justify-self-start;
+  }
+
+  /* Delete: phone, beside the name; desktop, the last column */
+  .row-end {
+    @apply justify-self-end max-lg:col-start-2 max-lg:row-start-1;
+  }
+  /* #endregion */
+
+  /* #region admin-orders.css */
+  /* skinet's admin table: number, buyer email, date, total, status, actions */
+  .admin-orders {
+    --row-columns: 4.5rem minmax(0, 1fr) 6.5rem 5.5rem 10rem 5.5rem;
+  }
+
+  .order-email {
+    @apply truncate text-sm;
+  }
+
+  /* View and Refund, round 40px icon buttons */
+  .row-actions {
+    @apply flex gap-1;
+  }
+
+  /* Refund moves money: the error color. Disabled when there is nothing to pay back */
+  .refund-btn {
+    @apply text-error hover:bg-error/8;
+  }
+
+  .row-actions .icon-btn:disabled {
+    @apply cursor-not-allowed opacity-50 hover:bg-transparent;
+  }
+  /* #endregion */
+
+  /* #region user-menu.css */
+  /* As in the app (layout/header/user-menu/user-menu.css). Admins get one more row: Admin */
+  .user-menu {
+    @apply flex w-64 flex-col;
+  }
+
+  .user-card {
+    @apply flex items-center gap-3 px-3 py-3;
+  }
+
+  .user-text {
+    @apply min-w-0;
+  }
+
+  .user-name {
+    @apply truncate text-base font-medium;
+  }
+
+  .user-email {
+    @apply truncate text-sm text-muted;
+  }
+
+  .menu-row {
+    --icon-size: 1.25rem;
+    @apply flex h-12 cursor-pointer items-center gap-3 rounded-md px-3 text-base hover:bg-on-surface/8;
+
+    /* .danger: the same red row for other menus (a notification's Delete). The app has only .logout */
+    &.logout,
+    &.danger {
+      @apply text-error hover:bg-error/8;
+    }
+  }
+
+  .menu-icon {
+    @apply text-muted;
+  }
+  /* #endregion */
+}

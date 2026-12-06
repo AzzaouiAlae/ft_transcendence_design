@@ -1,0 +1,126 @@
+      // The notifications page on a phone: a copy of the page, in a 390px frame.
+      const pageMock = document.getElementById("page-mock");
+      const pagePhone = pageMock.cloneNode(true);
+      pagePhone.removeAttribute("id");
+      pagePhone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+      pagePhone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      pagePhone.querySelectorAll("[aria-labelledby]").forEach((el) => el.removeAttribute("aria-labelledby"));
+      document.getElementById("page-phone-screen").append(pagePhone);
+
+      // "Show parts" shows the numbers on the notifications page too.
+      const showMockParts = setParts;
+      setParts = (show) => {
+        showMockParts(show);
+        pageMock.classList.toggle("show-parts", show);
+      };
+
+      // The bell's open list: one copy in the page's bell, one in the phone's bell.
+      // The page copy shows its part numbers; the phone copy doesn't.
+      // On the notifications page the list is closed.
+      const panelTemplate = document.getElementById("notifications-template");
+      document.querySelectorAll("[data-ui] .notifications-menu").forEach((menu) => {
+        if (menu.closest("[data-page-mock]")) return;
+        const panel = panelTemplate.content.firstElementChild.cloneNode(true);
+        const bell = menu.querySelector("[data-bell]");
+        if (menu.closest("#mock")) {
+          bell.dataset.part = "2 Bell";
+          panel.querySelector(".notifications-see-all").dataset.part = "5 See all";
+        } else {
+          panel.removeAttribute("data-part");
+        }
+        menu.append(panel);
+        bell.setAttribute("aria-expanded", "true");
+      });
+
+      // In the bell, a card's ⋮ menu is fixed (the list scrolls): put it at the ⋮ button,
+      // below it, or above it when there is no room below. The same steps work in the app.
+      // Demo only: the page frames are containers, so "fixed" starts at the frame's corner, not the
+      // window's. The panel is measured at 0, 0 first, and that corner is taken away.
+      const placeRowMenu = (button, menu) => {
+        const gap = 4;
+        menu.style.top = "0px";
+        menu.style.insetInlineEnd = "0px";
+        const origin = menu.getBoundingClientRect();
+        const at = button.getBoundingClientRect();
+        const below = innerHeight - at.bottom - gap;
+        const top = below >= origin.height ? at.bottom + gap : at.top - gap - origin.height;
+        const rtl = getComputedStyle(menu).direction === "rtl";
+        const end = rtl ? at.left - origin.left : origin.right - at.right;
+        menu.style.top = `${top - origin.top}px`;
+        menu.style.insetInlineEnd = `${end}px`;
+      };
+
+      const closeRowMenus = () => {
+        document.querySelectorAll("[data-row-menu]").forEach((other) => {
+          other.parentElement.querySelector(".app-menu-panel").hidden = true;
+          other.setAttribute("aria-expanded", "false");
+        });
+      };
+
+      // The bell's list scrolls: an open ⋮ menu closes, so it never floats away from its card.
+      document.addEventListener("scroll", (event) => {
+        if (event.target.closest?.(".notifications-panel")) {
+          closeRowMenus();
+        }
+      }, true);
+      addEventListener("resize", closeRowMenus);
+
+      // The bell opens and closes its list (not on the notifications page).
+      // A card's ⋮ button opens and closes its menu; a row in the menu closes it.
+      window.onDesignClick = (target) => {
+        if (target.matches("[data-row-menu]")) {
+          const menu = target.parentElement.querySelector(".app-menu-panel");
+          const open = menu.hidden;
+          closeRowMenus();
+          menu.hidden = !open;
+          target.setAttribute("aria-expanded", String(open));
+          if (open && getComputedStyle(menu).position === "fixed") {
+            placeRowMenu(target, menu);
+          }
+          return;
+        }
+        if (target.matches(".menu-row")) {
+          const menu = target.closest(".app-menu-panel");
+          menu.hidden = true;
+          menu.parentElement.querySelector("[data-row-menu]").setAttribute("aria-expanded", "false");
+          return;
+        }
+        if (!target.matches("[data-bell]")) return;
+        const panel = target.parentElement.querySelector(".notifications-panel");
+        if (!panel) return;
+        panel.hidden = !panel.hidden;
+        target.setAttribute("aria-expanded", String(!panel.hidden));
+      };
+
+      // Each state button says how many are unread: the bell's badge and label follow it.
+      // On the notifications page it also gives the tab counts (hidden at 0, and while loading)
+      // and which tab is on: Unread for the two Unread states, All for the others.
+      window.onTabSelect = (tab, tabsRoot) => {
+        const state = tabsRoot.querySelector(".demo-tabs [role='tab'][aria-selected='true']") ?? tab;
+        const unread = Number(state.dataset.badge ?? 0);
+        tabsRoot.querySelectorAll("[data-bell]").forEach((bell) => {
+          const badge = bell.querySelector(".badge");
+          badge.hidden = unread === 0;
+          badge.textContent = unread > 9 ? "9+" : String(unread);
+          bell.setAttribute("aria-label", unread ? `Notifications, ${unread} unread` : "Notifications");
+        });
+        const showUnread = ["filter", "filter-empty"].includes(state.dataset.tab);
+        tabsRoot.querySelectorAll("[data-page-tab]").forEach((pageTab) => {
+          const on = (pageTab.dataset.pageTab === "unread") === showUnread;
+          pageTab.classList.toggle("active", on);
+          pageTab.setAttribute("aria-selected", String(on));
+          pageTab.tabIndex = on ? 0 : -1;
+        });
+        tabsRoot.querySelectorAll("[data-count]").forEach((count) => {
+          const value = Number(state.dataset[count.dataset.count] ?? 0);
+          count.textContent = value;
+          count.hidden = value === 0;
+        });
+      };
+
+      // Demo only: a card's link goes nowhere here, so a click does not jump to the top.
+      document.addEventListener("click", (event) => {
+        if (event.target.closest("a.notification-main")) {
+          event.preventDefault();
+        }
+      });

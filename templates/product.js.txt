@@ -1,0 +1,22 @@
+
+      // Photos: a small photo shows itself in the big one. Quantity: − and + stay between min and max.
+      window.onDesignClick = (target) => {
+        if (target.matches("[data-art]")) {
+          const gallery = target.closest("[data-gallery]");
+          gallery.querySelectorAll("[data-art]").forEach((thumb) => thumb.setAttribute("aria-current", String(thumb === target)));
+          const main = gallery.querySelector("[data-gallery-main]");
+          main.className = `gallery-main ${target.classList.contains("art-muted") ? "art-muted" : "art-primary"}`;
+          main.querySelector("use").setAttribute("href", `#${target.dataset.art}`);
+        }
+        if (target.matches("[data-step]")) {
+          const input = target.closest("[data-stepper]").querySelector("input");
+          input.value = Math.min(+input.max, Math.max(+input.min, +input.value + +target.dataset.step));
+          updateStepper(target.closest("[data-stepper]"));
+        }
+      };
+      function updateStepper(stepper) {
+        const input = stepper.querySelector("input");
+        stepper.querySelector("[data-step='-1']").disabled = +input.value <= +input.min;
+        stepper.querySelector("[data-step='1']").disabled = +input.value >= +input.max;
+      }
+      document.querySelectorAll("[data-stepper]").forEach(updateStepper);

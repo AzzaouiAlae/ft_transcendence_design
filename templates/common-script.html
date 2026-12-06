@@ -1,0 +1,140 @@
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown,
+      // ?tab=<name> on another tab.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone: a copy of the page, in a 390px frame.
+      const phoneScreen = document.getElementById("phone-screen");
+      if (phoneScreen) {
+        const phone = mock.cloneNode(true);
+        phone.removeAttribute("id");
+        phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        phone.querySelectorAll("[for], [aria-describedby], [aria-labelledby]").forEach((el) => {
+          el.removeAttribute("for");
+          el.removeAttribute("aria-describedby");
+          el.removeAttribute("aria-labelledby");
+        });
+        phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+        phone.querySelectorAll("[name]").forEach((el) => el.setAttribute("name", `${el.getAttribute("name")}-phone`));
+        phoneScreen.append(phone);
+      }
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        document.querySelectorAll("[data-ar-placeholder]").forEach((el) => {
+          el.dataset.enPlaceholder ??= el.placeholder;
+          el.placeholder = arabic ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // Tabs: one panel at a time. A tablist and its panels share one [data-tabs] root, so the page and
+      // the phone copy each switch on their own. A tab's data-url goes in the browser bar.
+      // A panel can belong to several tabs: data-panel="a b".
+      function selectTab(tab) {
+        const tabsRoot = tab.closest("[data-tabs]");
+        tabsRoot.querySelectorAll(":scope [role='tab']").forEach((other) => {
+          if (other.closest("[data-tabs]") !== tabsRoot) return;
+          const on = other.dataset.tab === tab.dataset.tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+        });
+        tabsRoot.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+          if (panel.closest("[data-tabs]") !== tabsRoot) return;
+          panel.hidden = !panel.dataset.panel.split(" ").includes(tab.dataset.tab);
+        });
+        if (tab.dataset.url) {
+          tabsRoot.querySelectorAll(".browser-bar span").forEach((bar) => (bar.textContent = `souqcraft.local/${tab.dataset.url}`));
+        }
+        window.onTabSelect?.(tab, tabsRoot);
+      }
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top. [data-go="x"] opens tab x.
+      document.addEventListener("click", (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (tab) selectTab(tab);
+
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+        if (target.matches("[data-go]")) {
+          const go = target.closest("[data-tabs]")?.querySelector(`[role='tab'][data-tab="${target.dataset.go}"]`);
+          if (go) selectTab(go);
+        }
+        window.onDesignClick?.(target, event);
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Arrow keys move between tabs. In Arabic the right arrow goes back.
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest?.("[role='tab']");
+        if (!tab || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        const tabs = [...tab.parentElement.querySelectorAll("[role='tab']")];
+        const forward = (event.key === "ArrowRight") !== tab.matches(":dir(rtl)");
+        const next = tabs[(tabs.indexOf(tab) + (forward ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+
+      // Code blocks: the button copies its code
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select the text to copy it";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+{{PAGE_SCRIPT}}
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+      if (params.has("tab")) document.querySelectorAll(`[role='tab'][data-tab='${params.get("tab")}']`).forEach(selectTab);
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft log in and register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="auth.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+      <symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+      <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+      <symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
+      <symbol id="i-login" viewBox="0 0 24 24"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+      <symbol id="i-person-add" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+      <symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+      <symbol id="i-storefront" viewBox="0 0 24 24"><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"/></symbol>
+      <symbol id="i-visibility" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+      <!-- sprite:end -->
+      <!-- The Google mark, in Google's own colors (Google's sign-in branding rules) -->
+      <symbol id="logo-google" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+      </symbol>
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="index.html" data-foundations>Foundations</a>
+            <a href="home.html">Home page</a>
+            <a href="shop.html">Shop page</a>
+            <a href="profile.html">Profile and settings</a>
+            <a href="auth.html" aria-current="page">Log in and Register</a>
+            <a href="errors.html">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the pages</a>
+          <a href="#parts">02 parts</a>
+          <a href="#today">03 today and the changes</a>
+          <a href="#layout">04 layout and card</a>
+          <a href="#fields">05 fields and errors</a>
+          <a href="#oauth">06 Google and "or"</a>
+          <a href="#alerts">07 messages</a>
+          <a href="#rules">08 password rules</a>
+          <a href="#states">09 states</a>
+          <a href="#two-factor-step">10 two-factor step</a>
+          <a href="#phone">11 phone</a>
+          <a href="#arabic">12 Arabic</a>
+          <a href="#changes">13 changes</a>
+          <a href="#components">14 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Log in and Register</h1>
+          <p class="demo-lead">
+            The two pages a visitor sees before they have an account. They start from today's
+            <code>features/account/login</code> and <code>register</code>, keep their forms and their logic, and fix
+            the design: labels, one clear button, one word per action, messages that work in Arabic.
+          </p>
+          <ol class="rules">
+            <li><b>Two words only.</b> "Log in" and "Register", everywhere: the header, the titles, the buttons, the links. No "Sign in", "Sign up", "Login" or "Registration".</li>
+            <li><b>One filled button per page.</b> Log in or Register, full width. Google is outlined. The way to the other page is a link in a sentence.</li>
+            <li><b>Every field has a visible label.</b> A placeholder is not a label: it disappears when you type.</li>
+            <li><b>Say what is wrong, where it is wrong.</b> A field's problem is under the field. A problem with the whole form (wrong password, server down) is one message above the form.</li>
+            <li><b>Show the password rules before the error.</b> On Register the four rules are a checklist that ticks while you type.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The pages</h2>
+          <p class="demo-lead">
+            Both pages at desktop width, and the code step that follows Log in when two-factor is on (section 10). Switch between them with the buttons below. Try Dark mode, العربية and Show parts
+            at the top, the eye button in a password field, and type in Register's password to tick the rules.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Page">
+              <button type="button" role="tab" aria-selected="true" data-tab="login">Log in page</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="register">Register page</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="two-factor">Code step</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/account/login</span></div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+                <!-- 1 Header: the home page header, signed out -->
+                <header class="header" data-part="1 Header">
+                  <div class="header-content">
+                    <a class="logo" href="#" aria-label="SouqCraft">
+                      <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                        <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                        <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                        <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                      </svg>
+                    </a>
+                    <nav class="nav-links" aria-label="Main">
+                      <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                      <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                      <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                    </nav>
+                    <div class="nav-actions">
+                      <div class="nav-tools">
+                        <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                          <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light-mode" /></svg>
+                          <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark-mode" /></svg>
+                        </button>
+                        <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang>
+                          <svg class="icon" aria-hidden="true"><use href="#i-language" /></svg>
+                        </button>
+                      </div>
+                      <a class="icon-btn" href="#" aria-label="Shopping cart">
+                        <svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg>
+                      </a>
+                      <div class="auth-links">
+                        <span class="separator"></span>
+                        <a class="btn btn-text" href="#" data-go="login"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-login" /></svg><span data-ar="تسجيل الدخول">Log in</span></a>
+                        <a class="btn" href="#" data-go="register"><svg class="icon" aria-hidden="true"><use href="#i-person-add" /></svg><span data-ar="إنشاء حساب">Register</span></a>
+                      </div>
+                      <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="page-content auth-page">
+                  <!-- ===== Log in ===== -->
+                  <div class="auth-card" role="tabpanel" data-panel="login" data-part="2 Card">
+                    <div class="auth-head" data-part="3 Title">
+                      <h2 class="auth-title" data-ar="تسجيل الدخول">Log in</h2>
+                      <p class="auth-lead" data-ar="مرحبًا بعودتك إلى SouqCraft.">Welcome back to SouqCraft.</p>
+                    </div>
+
+                    <button class="btn oauth-btn" type="button" data-part="4 Google">
+                      <svg class="icon" aria-hidden="true"><use href="#logo-google" /></svg>
+                      <span data-ar="المتابعة باستخدام Google">Continue with Google</span>
+                    </button>
+
+                    <p class="auth-divider" data-part="5 Or"><span data-ar="أو">or</span></p>
+
+                    <form class="form-stack" novalidate data-ui-form data-part="6 Form">
+                      <div class="form-field">
+                        <label class="form-label" for="login-email" data-ar="البريد الإلكتروني">Email</label>
+                        <input class="app-input" id="login-email" type="email" autocomplete="email" value="sara@example.com" />
+                      </div>
+                      <div class="form-field">
+                        <label class="form-label" for="login-password" data-ar="كلمة المرور">Password</label>
+                        <div class="password-field">
+                          <input class="app-input" id="login-password" type="password" autocomplete="current-password" value="Souq#2026" />
+                          <button class="icon-btn password-toggle" type="button" aria-label="Show password" data-toggle-password>
+                            <svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg>
+                          </button>
+                        </div>
+                      </div>
+                      <button class="btn btn-filled auth-submit" type="submit" data-ar="تسجيل الدخول">Log in</button>
+                    </form>
+
+                    <p class="auth-switch" data-part="7 Switch">
+                      <span data-ar="جديد على SouqCraft؟">New to SouqCraft?</span>
+                      <a href="#" data-go="register" data-ar="إنشاء حساب">Register</a>
+                    </p>
+                  </div>
+
+                  <!-- ===== Register ===== -->
+                  <div class="auth-card" role="tabpanel" data-panel="register" hidden>
+                    <div class="auth-head">
+                      <h2 class="auth-title" data-ar="أنشئ حسابك">Create your account</h2>
+                      <p class="auth-lead" data-ar="حساب واحد لشراء وبيع أي شيء.">One account to buy and sell anything.</p>
+                    </div>
+
+                    <button class="btn oauth-btn" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#logo-google" /></svg>
+                      <span data-ar="المتابعة باستخدام Google">Continue with Google</span>
+                    </button>
+
+                    <p class="auth-divider"><span data-ar="أو">or</span></p>
+
+                    <form class="form-grid" novalidate data-ui-form>
+                      <div class="form-field">
+                        <label class="form-label" for="reg-first" data-ar="الاسم الأول">First name</label>
+                        <input class="app-input" id="reg-first" autocomplete="given-name" value="Sara" />
+                      </div>
+                      <div class="form-field">
+                        <label class="form-label" for="reg-last" data-ar="اسم العائلة">Last name</label>
+                        <input class="app-input" id="reg-last" autocomplete="family-name" value="Benali" />
+                      </div>
+                      <div class="form-field form-wide">
+                        <label class="form-label" for="reg-email" data-ar="البريد الإلكتروني">Email</label>
+                        <input class="app-input" id="reg-email" type="email" autocomplete="email" value="sara@example.com" />
+                      </div>
+                      <div class="form-field form-wide">
+                        <label class="form-label" for="reg-password" data-ar="كلمة المرور">Password</label>
+                        <div class="password-field">
+                          <input class="app-input" id="reg-password" type="password" autocomplete="new-password" aria-describedby="reg-rules" value="Souq2026" data-rules-input />
+                          <button class="icon-btn password-toggle" type="button" aria-label="Show password" data-toggle-password>
+                            <svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg>
+                          </button>
+                        </div>
+                        <ul class="password-rules" id="reg-rules" data-rules>
+                          <li class="password-rule" data-rule="length"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="8 أحرف أو أكثر">8 characters or more</span></li>
+                          <li class="password-rule" data-rule="case"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="حرف كبير وحرف صغير">Upper and lower case</span></li>
+                          <li class="password-rule" data-rule="number"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="رقم">A number</span></li>
+                          <li class="password-rule" data-rule="symbol"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="رمز (! ? # …)">A symbol (! ? # …)</span></li>
+                        </ul>
+                      </div>
+                      <button class="btn btn-filled auth-submit form-wide" type="submit" data-ar="إنشاء حساب">Register</button>
+                      <p class="auth-terms form-wide">
+                        <span data-ar="بالتسجيل، أنت توافق على">By registering, you agree to the</span>
+                        <a href="#" data-ar="شروط الخدمة">Terms of Service</a>
+                        <span data-ar="و">and the</span>
+                        <a href="#" data-ar="سياسة الخصوصية">Privacy Policy</a>.
+                      </p>
+                    </form>
+
+                    <p class="auth-switch">
+                      <span data-ar="لديك حساب بالفعل؟">Already have an account?</span>
+                      <a href="#" data-go="login" data-ar="تسجيل الدخول">Log in</a>
+                    </p>
+                  </div>
+                  <!-- ===== Two-factor step: after Log in (or Google) when two-factor is on ===== -->
+                  <div class="auth-card" role="tabpanel" data-panel="two-factor" hidden>
+                    <div class="contents" data-mode="app">
+                      <div class="auth-head">
+                        <h2 class="auth-title" data-ar="أدخل الرمز">Enter your code</h2>
+                        <p class="auth-lead" data-ar="افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الخاص بـ SouqCraft.">Open your authenticator app and enter the 6-digit code for SouqCraft.</p>
+                      </div>
+                      <form class="form-stack" novalidate data-ui-form>
+                        <div class="form-field">
+                          <label class="form-label" for="tf-login-code" data-ar="رمز من 6 أرقام">6-digit code</label>
+                          <input class="app-input" id="tf-login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="902614" />
+                        </div>
+                        <button class="btn btn-filled auth-submit" type="submit" data-ar="تحقّق">Verify</button>
+                      </form>
+                      <p class="auth-switch">
+                        <span data-ar="لا يمكنك استخدام التطبيق؟">Can't use your app?</span>
+                        <button type="button" data-swap="recovery" data-ar="استخدم رمز استرداد">Use a recovery code</button>
+                      </p>
+                    </div>
+                    <div class="contents" data-mode="recovery" hidden>
+                      <div class="auth-head">
+                        <h2 class="auth-title" data-ar="استخدم رمز استرداد">Use a recovery code</h2>
+                        <p class="auth-lead" data-ar="أدخل أحد رموز الاسترداد التي حفظتها. كل رمز يعمل مرة واحدة.">Enter one of the recovery codes you saved. Each code works once.</p>
+                      </div>
+                      <form class="form-stack" novalidate data-ui-form>
+                        <div class="form-field">
+                          <label class="form-label" for="tf-login-recovery" data-ar="رمز الاسترداد">Recovery code</label>
+                          <input class="app-input" id="tf-login-recovery" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" value="R52WB-996W5" />
+                        </div>
+                        <button class="btn btn-filled auth-submit" type="submit" data-ar="تحقّق">Verify</button>
+                      </form>
+                      <p class="auth-switch">
+                        <span data-ar="هل تطبيقك معك؟">Have your app?</span>
+                        <button type="button" data-swap="app" data-ar="استخدم رمز التطبيق">Use the code from your app</button>
+                      </p>
+                    </div>
+                    <p class="auth-switch">
+                      <a href="#" data-go="login" data-ar="العودة إلى تسجيل الدخول">Back to log in</a>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 8 Footer: the home page footer -->
+                <footer class="footer" data-part="8 Footer">
+                  <div class="footer-content">
+                    <div class="footer-top">
+                      <div class="footer-brand">
+                        <a class="logo w-fit" href="#" aria-label="SouqCraft">
+                          <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                            <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                            <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                            <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                          </svg>
+                        </a>
+                        <p class="footer-tagline" data-ar="سوق يمكن لأي شخص أن يبيع ويشتري فيه، أُنجز ضمن مشروع ft_transcendence في مدرسة 42.">A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.</p>
+                      </div>
+                      <nav class="link-group" aria-label="Explore">
+                        <h2 class="link-group-title" data-ar="استكشف">Explore</h2>
+                        <a class="footer-link" href="#" data-ar="الرئيسية">Home</a>
+                        <a class="footer-link" href="#" data-ar="المتجر">Shop</a>
+                        <a class="footer-link" href="about.html#contact" data-ar="اتصل بنا">Contact</a>
+                      </nav>
+                      <nav class="link-group" aria-label="Account">
+                        <h2 class="link-group-title" data-ar="الحساب">Account</h2>
+                        <a class="footer-link" href="#" data-go="login" data-ar="تسجيل الدخول">Log in</a>
+                        <a class="footer-link" href="#" data-go="register" data-ar="إنشاء حساب">Register</a>
+                        <a class="footer-link" href="#" data-ar="بِع على SouqCraft">Sell on SouqCraft</a>
+                      </nav>
+                    </div>
+                    <div class="footer-bottom">
+                      <p>© 2026 SouqCraft · <a class="footer-link" href="#" data-ar="رخصة MIT">MIT License</a></p>
+                      <nav class="legal-links" aria-label="Legal">
+                        <a class="footer-link" href="#" data-ar="سياسة الخصوصية">Privacy Policy</a>
+                        <a class="footer-link" href="#" data-ar="شروط الخدمة">Terms of Service</a>
+                      </nav>
+                    </div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">The values in the fields are examples. In the app the fields start empty.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">
+            Eight parts, top to bottom, the same on both pages. "Show parts" at the top puts these numbers on the Log in page.
+            The header and the footer are the shared ones from the home page, signed out.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr><th>#</th><th>Part</th><th>Its job</th><th>Log in</th><th>Register</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The way back to the shop</td><td colspan="2">shared <code>layout/header</code>, signed out: Log in and Register at the end</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Card</b></td><td>Hold the page in one place, 448px wide at most</td><td colspan="2"><code>auth-card</code>: a framed card from <code>sm</code>; on phones the page itself</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Title</b></td><td>Say where you are and why</td><td>Log in · Welcome back to SouqCraft.</td><td>Create your account · One account to buy and sell anything.</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Google</b></td><td>The fastest way in</td><td colspan="2">Continue with Google: one button for both, Google knows if the account is new</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>"or"</b></td><td>Split the two ways in</td><td colspan="2">a line, the word, a line</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Form</b></td><td>Email and password</td><td>email, password, Log in</td><td>first and last name, email, password with its rules, Register, terms</td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>Switch</b></td><td>Go to the other page</td><td>New to SouqCraft? Register</td><td>Already have an account? Log in</td></tr>
+                <tr><td><span class="part-number">8</span></td><td><b>Footer</b></td><td>Links, legal pages, license</td><td colspan="2">shared <code>layout/footer</code>; its Account links are Log in and Register when signed out</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="today">
+          <h2 class="demo-title">03 · Today, and what changes</h2>
+          <p class="demo-lead">
+            On the left, today's Log in page, drawn with the classes of today's <code>login.css</code>. The red numbers
+            match the list on the right. Register has the same card and the same problems.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label demo-bad">Today · login.html</span>
+              <div class="today-card">
+                <h2 class="today-title"><span class="flex items-center gap-2">Login <span class="callout">1</span></span></h2>
+                <button class="btn w-full flex-wrap" type="button">Sign in with Google <svg class="icon mx-2 size-5" aria-hidden="true"><use href="#logo-google" /></svg><span class="callout">2</span></button>
+                <div class="flex items-center"><hr class="today-separator" /><span class="callout">3</span></div>
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center gap-2"><input class="today-input" placeholder="Email Address" aria-label="Email Address" /><span class="callout">4</span></div>
+                  <input class="today-input" type="password" placeholder="Password" aria-label="Password" />
+                  <button class="btn" type="button">Sign in</button>
+                  <div class="flex items-center gap-2"><div class="today-banner flex-1">Invalid email or password</div><span class="callout">5</span></div>
+                  <hr class="today-separator" />
+                  <div class="flex items-center gap-2"><button class="btn flex-1" type="button">Create new account</button><span class="callout">6</span></div>
+                </div>
+              </div>
+            </figure>
+            <div class="demo-example">
+              <span class="demo-label demo-good">What changes, and why</span>
+              <ol class="compare-list">
+                <li><span class="callout">1</span><span><b>"Login", "Sign in", "Sign up with", "Registration", "Create new account".</b> Five words for two actions. Now "Log in" and "Register" only, like the header (Foundations 15).</span></li>
+                <li><span class="callout">2</span><span><b>"Sign in with Google", the logo after the words, an outlined button like Sign in.</b> Now "Continue with Google" with the mark at the start: one text for both pages, and the mark is what people look for.</span></li>
+                <li><span class="callout">3</span><span><b>Two half-width lines at 40% opacity.</b> They split nothing. Now one "or" divider between Google and the email form.</span></li>
+                <li><span class="callout">4</span><span><b>Placeholders as labels.</b> The name of the field disappears when you type. Now a visible label above each field (Foundations 05).</span></li>
+                <li><span class="callout">5</span><span><b>The error box: <code>bg-error/40</code>, <code>border-l-4</code>, <code>rounded-r-md</code>.</b> A strong tint lowers the text's contrast, and <code>l</code> / <code>r</code> stay on the left in Arabic. Now a light tint, an icon and <code>border-s-4</code>, above the form (section 07).</span></li>
+                <li><span class="callout">6</span><span><b>"Create new account" is a button as strong as "Sign in", inside the form.</b> Two equal buttons, so nothing says which one to press. Now the filled button is the only strong one, and the way to Register is a link in a sentence.</span></li>
+                <li><span class="callout">+</span><span><b>A card with <code>shadow-lg</code>.</b> A shadow means "floats above the page", and this card doesn't. Now a border, and on phones no frame at all, so the form gets the whole width.</span></li>
+                <li><span class="callout">+</span><span><b>Press Sign in with empty fields: nothing happens.</b> The errors only show when a field is touched and dirty. Now a submit marks every field as touched, so each empty field says why.</span></li>
+                <li><span class="callout">+</span><span><b>Register's password rule is one long error, after you fail.</b> Now four rules that tick while you type (section 08), and a show / hide button on each password.</span></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">04 · Layout and the card</h2>
+          <p class="demo-lead">
+            The card sits in <code>page-content</code> (Foundations 13), centered, 448px wide at most. From <code>sm</code> it
+            has a frame: a border and the container color. On phones it has no frame: a frame there only takes 32px from the fields.
+          </p>
+          <div class="demo-grid">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Space</th><th>Class</th><th>Size</th></tr></thead>
+                <tbody>
+                  <tr><td>Card width</td><td><code>max-w-md</code></td><td>448px</td></tr>
+                  <tr><td>Card padding (sm and up)</td><td><code>sm:p-8</code></td><td>32px</td></tr>
+                  <tr><td>Above and below the card (sm and up)</td><td><code>sm:py-8</code> + <code>page-content</code></td><td>56px top, 96px bottom</td></tr>
+                  <tr><td>Between the card's parts</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Between fields</td><td><code>gap-4</code></td><td>16px</td></tr>
+                  <tr><td>Label to field</td><td><code>gap-1.5</code></td><td>6px</td></tr>
+                  <tr><td>Buttons and fields</td><td><code>h-11</code></td><td>44px, the touch size</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Text</th><th>Class</th></tr></thead>
+                <tbody>
+                  <tr><td>Title (h1 in the app)</td><td><code>text-2xl font-bold tracking-tight</code>, centered</td></tr>
+                  <tr><td>Lead under the title</td><td><code>text-sm text-muted</code></td></tr>
+                  <tr><td>Label</td><td><code>text-sm font-medium</code></td></tr>
+                  <tr><td>Field error, rules, terms</td><td><code>text-xs</code></td></tr>
+                  <tr><td>"or"</td><td><code>text-xs text-muted uppercase</code></td></tr>
+                  <tr><td>Switch link</td><td><code>text-sm font-medium text-primary</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>auth-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="auth-page.css">/* The page: one card in the middle of page-content. Phones: the card is the page, no frame */
+.auth-page {
+  @apply flex justify-center sm:py-8;
+}
+
+/* A card sits on the page, so it gets a border, not a shadow (Foundations 14) */
+.auth-card {
+  @apply flex w-full max-w-md flex-col gap-6 sm:rounded-lg sm:border sm:border-outline-variant sm:bg-surface-container sm:p-8;
+}
+
+.auth-head {
+  @apply flex flex-col gap-1.5 text-center;
+}
+
+.auth-title {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.auth-lead {
+  @apply text-sm text-muted;
+}
+
+/* The way to the other page: a sentence and a link, not a second button */
+.auth-switch {
+  @apply text-center text-sm text-muted;
+
+  /* A link, or a button that changes the card (the code step's "Use a recovery code") */
+  a,
+  button {
+    @apply cursor-pointer rounded-sm font-medium text-primary hover:underline;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="fields">
+          <h2 class="demo-title">05 · Fields and their errors</h2>
+          <p class="demo-lead">
+            A label above, the field, and below it either nothing, the rules (Register's password) or the error.
+            The field's border turns red with its message, so the color is never the only sign (Foundations 08).
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Normal</span>
+              <div class="form-field">
+                <label class="form-label" for="f1" data-ar="البريد الإلكتروني">Email</label>
+                <input class="app-input" id="f1" type="email" value="sara@example.com" />
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">With an error</span>
+              <div class="form-field">
+                <label class="form-label" for="f2" data-ar="البريد الإلكتروني">Email</label>
+                <input class="app-input" id="f2" type="email" value="sara@example" aria-invalid="true" aria-describedby="f2-error" />
+                <p class="field-error" id="f2-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="أدخل بريدًا مثل name@example.com">Enter an email like name@example.com</span></p>
+              </div>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>The error appears when you leave the field (<code>touched</code>), or when you press the submit button. Not while you type the first letters.</li>
+            <li>The message is linked to its field with <code>aria-describedby</code>, and the field gets <code>aria-invalid="true"</code>, so a screen reader reads both together. Field errors don't need <code>role="alert"</code>.</li>
+            <li>The messages say what to do: "Enter an email like name@example.com", not "Email is invalid".</li>
+            <li>Each field has its <code>autocomplete</code> (<code>email</code>, <code>current-password</code>, <code>new-password</code>, <code>given-name</code>, <code>family-name</code>), so browsers and password managers fill it.</li>
+            <li>Show / hide is an icon button inside the field's end edge, like on the profile page. Its label says the action: "Show password".</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>auth-form.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="auth-form.css">/* Shared with the profile page: move these to styles.css (see section 13) */
+.form-grid {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.form-wide {
+  @apply sm:col-span-2;
+}
+
+.form-stack {
+  @apply flex flex-col gap-4;
+}
+
+.form-field {
+  @apply flex flex-col gap-1.5;
+}
+
+.form-label {
+  @apply text-sm font-medium;
+}
+
+/* The error under a field: icon 16 + the reason, in the error color */
+.field-error {
+  --icon-size: 1rem;
+  @apply flex items-start gap-1 text-xs text-error;
+}
+
+/* The field's border turns red with its message (aria-invalid, not only the color) */
+.app-input[aria-invalid="true"] {
+  @apply border-error focus:border-error;
+}
+
+/* The show / hide button sits inside the input's end edge */
+.password-field {
+  @apply relative;
+
+  .app-input {
+    @apply pe-12;
+  }
+}
+
+.password-toggle {
+  @apply absolute end-1 top-1/2 -translate-y-1/2;
+}
+
+/* The page's one filled button: full width, so it is the obvious next step */
+.auth-submit {
+  @apply w-full;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="oauth">
+          <h2 class="demo-title">06 · Continue with Google, and "or"</h2>
+          <p class="demo-lead">
+            Google is the first way in, because it is one click. It is outlined, not filled: the page's filled button is
+            the form's. The mark is Google's own four-color "G", at the start, 20px, as Google's sign-in rules ask.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Light and dark: the mark keeps its colors</span>
+              <button class="btn oauth-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#logo-google" /></svg><span data-ar="المتابعة باستخدام Google">Continue with Google</span></button>
+              <p class="auth-divider"><span data-ar="أو">or</span></p>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">The file</span>
+              <p class="text-sm">
+                Today the logo is <code>icons/google_Logo.ico</code>, a bitmap that blurs on sharp screens. Use an SVG,
+                <code>public/icons/google.svg</code>, in an <code>&lt;img&gt;</code>: not through the icon,
+                because the icon paints one color (<code>fill-current</code>) and the mark needs its four.
+              </p>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>auth-divider.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="auth-divider.css">/* "or" between Google and the email form: two lines and a word, instead of a half-width &lt;hr&gt; */
+.auth-divider {
+  @apply flex items-center gap-3 text-xs text-muted uppercase;
+
+  &amp;::before,
+  &amp;::after {
+    @apply h-px flex-1 bg-outline-variant content-[''];
+  }
+}
+
+/* Outlined, full width, the Google mark at the start. Same height as the submit button */
+.oauth-btn {
+  --icon-size: 1.25rem;
+  @apply w-full;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="alerts">
+          <h2 class="demo-title">07 · Messages for the whole form</h2>
+          <p class="demo-lead">
+            One box above the form, for what no single field can show: the server's answer. Error or success, with an
+            icon (Foundations 15) and a light tint (Foundations 09), so the text stays on-surface and readable in both themes.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Error · auth.invalidCredentials</span>
+              <div class="alert alert-error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="البريد الإلكتروني أو كلمة المرور غير صحيحة.">Wrong email or password.</span></div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Success · auth.registrationSuccess</span>
+              <div class="alert alert-success" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="تم إنشاء حسابك. سجّل الدخول للمتابعة.">Your account is ready. Log in to continue.</span></div>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>An error uses <code>role="alert"</code> (read at once). A success uses <code>role="status"</code> (read when the reader is free).</li>
+            <li>The box goes between "or" and the email field, so it is next to what it is about. It goes away when you change a field, as today.</li>
+            <li>The bar is on the start side (<code>border-s-4</code>), so it is on the right in Arabic.</li>
+            <li>Wrong email and wrong password are one message on purpose: it doesn't tell a stranger which emails have an account.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>alert.css · shared/components/alert</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="alert.css">/* A message for the whole form. The tint is light (/10), so the text stays on-surface and readable.
+   border-s, not border-l: the bar moves to the right in Arabic */
+.alert {
+  --icon-size: 1.25rem;
+  @apply flex items-start gap-3 rounded-md border-s-4 px-4 py-3 text-sm;
+}
+
+.alert-error {
+  @apply border-error bg-error/10;
+
+  .icon {
+    @apply text-error;
+  }
+}
+
+.alert-success {
+  @apply border-success bg-success/10;
+
+  .icon {
+    @apply text-success;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="rules">
+          <h2 class="demo-title">08 · Register's password rules</h2>
+          <p class="demo-lead">
+            The four rules of today's <code>Validators.pattern</code>, shown from the start as a checklist. A rule turns
+            green with a check when it is met. Type here to try it.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Try it</span>
+              <div class="form-field">
+                <label class="form-label" for="rules-try" data-ar="كلمة المرور">Password</label>
+                <div class="password-field">
+                  <input class="app-input" id="rules-try" type="text" value="souq" aria-describedby="rules-try-list" data-rules-input />
+                </div>
+                <ul class="password-rules" id="rules-try-list" data-rules>
+                  <li class="password-rule" data-rule="length"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="8 أحرف أو أكثر">8 characters or more</span></li>
+                  <li class="password-rule" data-rule="case"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="حرف كبير وحرف صغير">Upper and lower case</span></li>
+                  <li class="password-rule" data-rule="number"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="رقم">A number</span></li>
+                  <li class="password-rule" data-rule="symbol"><span class="rule-ring"></span><svg class="icon hidden" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="رمز (! ? # …)">A symbol (! ? # …)</span></li>
+                </ul>
+              </div>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">Rules</span>
+              <ul class="notes">
+                <li>The checklist is linked to the field with <code>aria-describedby</code>.</li>
+                <li>Unmet rules stay muted, not red: you haven't done anything wrong yet. If you press Register with a rule unmet, the field gets its error under the list.</li>
+                <li>Log in shows no rules: the password already exists, and listing rules there only helps a guesser.</li>
+                <li>Two columns from <code>sm</code>, one on phones.</li>
+              </ul>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>password-rules.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="password-rules.css">/* Register only: the four rules, ticked while you type. Shown from the start, so nobody
+   learns the rules from an error */
+.password-rules {
+  --icon-size: 1rem;
+  @apply grid gap-x-4 gap-y-1 text-xs text-muted sm:grid-cols-2;
+}
+
+.password-rule {
+  @apply flex items-center gap-1.5;
+
+  &amp;.met {
+    @apply text-success;
+  }
+}
+
+/* Not met yet: an empty ring, the same size as the check icon */
+.rule-ring {
+  @apply m-0.5 size-3 shrink-0 rounded-full border-[1.5px] border-current;
+}
+
+.auth-terms {
+  @apply text-center text-xs text-muted;
+
+  a {
+    @apply text-primary hover:underline;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="states">
+          <h2 class="demo-title">09 · States</h2>
+          <p class="demo-lead">What the Log in card shows in each moment. Register works the same way.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Pressed Log in with empty fields</span>
+              <form class="form-stack" novalidate data-ui-form>
+                <div class="form-field">
+                  <label class="form-label" for="s1-email" data-ar="البريد الإلكتروني">Email</label>
+                  <input class="app-input" id="s1-email" type="email" aria-invalid="true" />
+                  <p class="field-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="أدخل بريدك الإلكتروني.">Enter your email.</span></p>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="s1-pw" data-ar="كلمة المرور">Password</label>
+                  <input class="app-input" id="s1-pw" type="password" aria-invalid="true" />
+                  <p class="field-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="أدخل كلمة المرور.">Enter your password.</span></p>
+                </div>
+                <button class="btn btn-filled auth-submit" type="submit" data-ar="تسجيل الدخول">Log in</button>
+              </form>
+              <figcaption class="demo-caption">On submit, every field shows its error, then the focus goes to the first wrong field.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Waiting for the server</span>
+              <form class="form-stack" novalidate data-ui-form>
+                <div class="form-field">
+                  <label class="form-label" for="s2-email" data-ar="البريد الإلكتروني">Email</label>
+                  <input class="app-input" id="s2-email" type="email" value="sara@example.com" disabled />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="s2-pw" data-ar="كلمة المرور">Password</label>
+                  <input class="app-input" id="s2-pw" type="password" value="Souq#2026" disabled />
+                </div>
+                <button class="btn btn-filled auth-submit" type="submit" disabled aria-busy="true"><span class="btn-spinner" aria-hidden="true"></span><span data-ar="جارٍ تسجيل الدخول…">Logging in…</span></button>
+              </form>
+              <figcaption class="demo-caption">A second click can't send a second request. The button keeps its width.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Wrong email or password · server down</span>
+              <div class="alert alert-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="البريد الإلكتروني أو كلمة المرور غير صحيحة.">Wrong email or password.</span></div>
+              <div class="alert alert-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="تعذر الاتصال بالخادم. حاول مرة أخرى بعد قليل.">We can't reach the server. Try again in a moment.</span></div>
+              <figcaption class="demo-caption">401 / 400 → the first. Anything else → the second. The fields keep what was typed.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Just registered · email already used</span>
+              <div class="alert alert-success"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="تم إنشاء حسابك. سجّل الدخول للمتابعة.">Your account is ready. Log in to continue.</span></div>
+              <div class="alert alert-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span><span data-ar="هذا البريد مستخدم بالفعل.">This email already has an account.</span> <a class="font-medium text-primary underline" href="#" data-ar="تسجيل الدخول">Log in</a></span></div>
+              <figcaption class="demo-caption">On Log in after Register (history.state.registered), and on Register after a 400.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>button-loading.css · shared/components/button</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="button-loading.css">/* While the request runs: the button keeps its size, shows a spinner and stays disabled.
+   The spin only runs if the user allows motion */
+.btn-spinner {
+  @apply size-4 shrink-0 rounded-full border-2 border-current border-e-transparent motion-safe:animate-spin;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="two-factor-step">
+          <h2 class="demo-title">10 · The two-factor step</h2>
+          <p class="demo-lead">
+            When two-factor is on, a right email and password (or Google) don't log in yet: the next card asks for the
+            code from the app. Same card, same sizes. Try it in section 01, "Code step" tab.
+          </p>
+          <ul class="notes">
+            <li>One field, one filled button (Verify), one line to the other code, and "Back to log in". No "Remember this device".</li>
+            <li>The code field is one input, not six boxes: paste and the phone's code autofill work. <code>inputmode="numeric"</code> (the number keypad), <code>autocomplete="one-time-code"</code>, <code>maxlength="6"</code>. It gets the focus when the card opens.</li>
+            <li>Every piece is Log in's: the card, the title and lead, the input (<code>app-input</code>, 44px, start-aligned), the full-width filled button, and the switch lines (<code>auth-switch</code>, a sentence and a primary link). No new class.</li>
+            <li>"Can't use your app? Use a recovery code" is a switch line. Its link is a <code>button</code> (it changes the card, it goes nowhere), styled like the links. It swaps the title, the lead and the field; the focus goes to the new field. The way back is "Have your app? Use the code from your app".</li>
+            <li>"Back to log in" goes to the email and password card; the password must be typed again.</li>
+            <li>A wrong code is a field error, under the field (section 05). Too many wrong codes lock the account for a while: one message above the form (section 07), with the wait the server gives. The form stays usable; each try in that time gets the same message.</li>
+            <li>Register has no code step: a new account starts with two-factor off (profile page, Security).</li>
+          </ul>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Wrong code</span>
+              <form class="form-stack" novalidate data-ui-form>
+                <div class="form-field">
+                  <label class="form-label" for="s10-code" data-ar="رمز من 6 أرقام">6-digit code</label>
+                  <input class="app-input" id="s10-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="481207" aria-invalid="true" aria-describedby="s10-code-error" />
+                  <p class="field-error" id="s10-code-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="رمز غير صحيح. تحقّق من التطبيق وحاول مرة أخرى.">Wrong code. Check your app and try again.</span></p>
+                </div>
+                <button class="btn btn-filled auth-submit" type="submit" data-ar="تحقّق">Verify</button>
+              </form>
+              <figcaption class="demo-caption">The code stays in the field. Empty and pressed Verify: "Enter the 6-digit code."</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Wrong recovery code</span>
+              <form class="form-stack" novalidate data-ui-form>
+                <div class="form-field">
+                  <label class="form-label" for="s10-rec" data-ar="رمز الاسترداد">Recovery code</label>
+                  <input class="app-input" id="s10-rec" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" value="R52WB-996W5" aria-invalid="true" aria-describedby="s10-rec-error" />
+                  <p class="field-error" id="s10-rec-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="رمز الاسترداد غير صحيح أو سبق استخدامه.">Wrong recovery code, or it was already used.</span></p>
+                </div>
+                <button class="btn btn-filled auth-submit" type="submit" data-ar="تحقّق">Verify</button>
+              </form>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Too many tries</span>
+              <div class="alert alert-error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="رموز خاطئة كثيرة. انتظر 5 دقائق ثم حاول مرة أخرى.">Too many wrong codes. Wait 5 minutes, then try again.</span></div>
+              <form class="form-stack" novalidate data-ui-form>
+                <div class="form-field">
+                  <label class="form-label" for="s10-lock" data-ar="رمز من 6 أرقام">6-digit code</label>
+                  <input class="app-input" id="s10-lock" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+                </div>
+                <button class="btn btn-filled auth-submit" type="submit" data-ar="تحقّق">Verify</button>
+              </form>
+              <figcaption class="demo-caption">The message goes between the title and the form. The field is empty again.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Waiting for the server</span>
+              <form class="form-stack" novalidate data-ui-form>
+                <div class="form-field">
+                  <label class="form-label" for="s10-wait" data-ar="رمز من 6 أرقام">6-digit code</label>
+                  <input class="app-input" id="s10-wait" inputmode="numeric" maxlength="6" value="902614" disabled />
+                </div>
+                <button class="btn btn-filled auth-submit" type="submit" disabled aria-busy="true"><span class="btn-spinner" aria-hidden="true"></span><span data-ar="جارٍ التحقق…">Verifying…</span></button>
+              </form>
+              <figcaption class="demo-caption">The loading button of section 09.</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>The codes are data, never translated. The input is the shared one, with no <code>dir</code>: like the email (section 12), digits and Latin letters read left to right by themselves, and the field sits like the other fields. The same input is in the profile page's setup dialog and in its Turn off confirmation (<a class="underline" href="profile.html#two-factor-setup">profile, sections 11 and 12</a>).</li>
+          </ul>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">11 · Phone</h2>
+          <p class="demo-lead">
+            The same pages, 390px wide, with the same classes. The card loses its frame and the fields get the whole width.
+            Register's names go one under the other. Scroll inside the phone.
+          </p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs" role="tablist" aria-label="Page on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="login">Log in page</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="register">Register page</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="two-factor">Code step</button>
+              </div>
+              <div class="phone">
+                <div id="phone-screen" class="phone-screen"></div>
+              </div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Header</td><td>logo, cart, menu (Log in and Register are in the menu)</td><td></td><td>links, theme, language, Log in, Register</td></tr>
+                  <tr><td>Card</td><td>no frame, full width</td><td>border, container color, 32px padding, 448px wide</td><td></td></tr>
+                  <tr><td>First and last name</td><td>one under the other</td><td>side by side</td><td></td></tr>
+                  <tr><td>Password rules</td><td>1 column</td><td>2 columns</td><td></td></tr>
+                  <tr><td>Buttons</td><td>full width, 44px</td><td></td><td></td></tr>
+                  <tr><td>Code step</td><td>the same card; the number keypad opens for the 6 digits</td><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">12 · Arabic</h2>
+          <p class="demo-lead">
+            Press العربية at the top: the pages turn right to left, and the words change. The spec text stays in English.
+          </p>
+          <ol class="rules">
+            <li><b>Logical sides only.</b> <code>border-s-4</code>, <code>pe-12</code>, <code>end-1</code>, so the message bar, the eye button and the field padding move with no extra CSS.</li>
+            <li><b>The Google mark stays at the start</b>, which is the right side in Arabic. The mark itself never flips.</li>
+            <li><b>The field moves, the address doesn't.</b> An email typed in an Arabic page is still read left to right by the browser; only its place in the field moves to the right. Don't add <code>dir="ltr"</code> to the password field: it would put the padding on the wrong side of the eye button.</li>
+            <li><b>Codes are data.</b> The 6-digit code and the recovery code are never translated. Like the email, they read left to right by themselves: no <code>dir="ltr"</code> on the input, so it lines up with the other fields.</li>
+            <li><b>The Log in icon flips</b> (<code>flip-rtl</code>, home page): its arrow points into the door on both sides.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">13 · Changes to today's files</h2>
+          <p class="demo-lead">
+            The forms, the validators and the services stay. These are the changes to the templates, the CSS and the text keys.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Today</th><th>Change</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>login.html</code>, <code>register.html</code></td><td>placeholders, two <code>&lt;hr&gt;</code>, "Create new account" button</td><td>labels, the <code>auth-card</code> parts (section 02), one "or", the switch sentence</td><td>Sections 03 to 06.</td></tr>
+                <tr><td><code>login.css</code>, <code>register.css</code></td><td>the same CSS twice, camelCase (<code>signInContainer</code>), <code>#login</code> id selector</td><td>one <code>auth-page.css</code> region; kebab-case classes; no id selectors</td><td>Both pages are one design. Class names in kebab-case.</td></tr>
+                <tr><td><code>login.ts</code>, <code>register.ts</code></td><td>an invalid form stops with no message</td><td>every field shows its error, then stop; a loading state around the request</td><td>Empty submit shows the errors (section 09). No double request.</td></tr>
+                <tr><td><code>register.ts</code></td><td>the pattern only</td><td>four computed rules from the password value, for the checklist</td><td>Section 08. The validator stays the same.</td></tr>
+                <tr><td><code>styles.css</code> (<code>.app-input</code>)</td><td>red only with <code>ng-dirty</code></td><td>red with <code>aria-invalid</code> too, so a submit shows every wrong field</td><td>An empty field the user never typed in is wrong too (section 09).</td></tr>
+                <tr><td><code>styles.css</code></td><td><code>.ErrorMsg</code></td><td><code>.field-error</code> with an icon; move <code>form-field</code>, <code>form-label</code>, <code>form-grid</code>, <code>password-field</code> here</td><td>Log in, Register and Profile use the same field classes.</td></tr>
+                <tr><td><code>shared/components/alert</code></td><td>does not exist</td><td>new: an alert with an error type, icon + text, <code>role</code> from the type</td><td>Section 07. The cart and checkout will need it too.</td></tr>
+                <tr><td><code>shared/components/button</code></td><td>no loading state</td><td>input <code>loading</code>: spinner, <code>disabled</code>, <code>aria-busy</code></td><td>Section 09.</td></tr>
+                <tr><td><code>login.ts</code>, new <code>two-factor</code> page (<code>/account/two-factor</code>)</td><td>Log in ends after the password</td><td>when the server answers "two-factor needed", go to the code step; Google sign-in the same</td><td>Section 10. Modules E: TOTP 2FA.</td></tr>
+                <tr><td><code>public/icons</code></td><td><code>google_Logo.ico</code></td><td><code>google.svg</code> (four colors)</td><td>Sharp on every screen. Foundations 15.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>nav.login</code> (changed)</td><td>Log in</td><td>Se connecter</td><td>تسجيل الدخول</td></tr>
+                <tr><td><code>nav.register</code> (changed)</td><td>Register</td><td>S'inscrire</td><td>إنشاء حساب</td></tr>
+                <tr><td><code>auth.signIn</code> (changed)</td><td>Log in</td><td>Se connecter</td><td>تسجيل الدخول</td></tr>
+                <tr><td><code>auth.registerNow</code> (changed)</td><td>Register</td><td>S'inscrire</td><td>إنشاء حساب</td></tr>
+                <tr><td><code>auth.email</code> (changed)</td><td>Email</td><td>E-mail</td><td>البريد الإلكتروني</td></tr>
+                <tr><td><code>auth.continueWithGoogle</code> (new, replaces <code>loginWith</code> and <code>registerWith</code>)</td><td>Continue with Google</td><td>Continuer avec Google</td><td>المتابعة باستخدام Google</td></tr>
+                <tr><td><code>auth.or</code></td><td>or</td><td>ou</td><td>أو</td></tr>
+                <tr><td><code>auth.loginLead</code></td><td>Welcome back to SouqCraft.</td><td>Bon retour sur SouqCraft.</td><td>مرحبًا بعودتك إلى SouqCraft.</td></tr>
+                <tr><td><code>auth.registerTitle</code></td><td>Create your account</td><td>Créez votre compte</td><td>أنشئ حسابك</td></tr>
+                <tr><td><code>auth.registerLead</code></td><td>One account to buy and sell anything.</td><td>Un seul compte pour acheter et vendre de tout.</td><td>حساب واحد لشراء وبيع أي شيء.</td></tr>
+                <tr><td><code>auth.newHere</code> (replaces <code>createAccount</code>)</td><td>New to SouqCraft?</td><td>Nouveau sur SouqCraft ?</td><td>جديد على SouqCraft؟</td></tr>
+                <tr><td><code>auth.haveAccount</code> (replaces <code>nav.BackTologin</code>)</td><td>Already have an account?</td><td>Vous avez déjà un compte ?</td><td>لديك حساب بالفعل؟</td></tr>
+                <tr><td><code>auth.rules.length</code></td><td>8 characters or more</td><td>8 caractères ou plus</td><td>8 أحرف أو أكثر</td></tr>
+                <tr><td><code>auth.rules.case</code></td><td>Upper and lower case</td><td>Majuscule et minuscule</td><td>حرف كبير وحرف صغير</td></tr>
+                <tr><td><code>auth.rules.number</code></td><td>A number</td><td>Un chiffre</td><td>رقم</td></tr>
+                <tr><td><code>auth.rules.symbol</code></td><td>A symbol (! ? # …)</td><td>Un symbole (! ? # …)</td><td>رمز (! ? # …)</td></tr>
+                <tr><td><code>auth.emailInvalid</code> (changed)</td><td>Enter an email like name@example.com</td><td>Saisissez un e-mail comme nom@exemple.com</td><td>أدخل بريدًا مثل name@example.com</td></tr>
+                <tr><td><code>auth.invalidCredentials</code> (changed)</td><td>Wrong email or password.</td><td>E-mail ou mot de passe incorrect.</td><td>البريد الإلكتروني أو كلمة المرور غير صحيحة.</td></tr>
+                <tr><td><code>auth.registrationSuccess</code> (changed)</td><td>Your account is ready. Log in to continue.</td><td>Votre compte est prêt. Connectez-vous pour continuer.</td><td>تم إنشاء حسابك. سجّل الدخول للمتابعة.</td></tr>
+                <tr><td><code>auth.loggingIn</code></td><td>Logging in…</td><td>Connexion…</td><td>جارٍ تسجيل الدخول…</td></tr>
+                <tr><td><code>auth.showPassword</code> / <code>hidePassword</code></td><td>Show password / Hide password</td><td>Afficher / Masquer le mot de passe</td><td>إظهار / إخفاء كلمة المرور</td></tr>
+                <tr><td><code>auth.twoFactorTitle</code></td><td>Enter your code</td><td>Saisissez votre code</td><td>أدخل الرمز</td></tr>
+                <tr><td><code>auth.twoFactorLead</code></td><td>Open your authenticator app and enter the 6-digit code for SouqCraft.</td><td>Ouvrez votre application d'authentification et saisissez le code à 6 chiffres pour SouqCraft.</td><td>افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الخاص بـ SouqCraft.</td></tr>
+                <tr><td><code>auth.codeLabel</code></td><td>6-digit code</td><td>Code à 6 chiffres</td><td>رمز من 6 أرقام</td></tr>
+                <tr><td><code>auth.verify</code> / <code>verifying</code></td><td>Verify / Verifying…</td><td>Vérifier / Vérification…</td><td>تحقّق / جارٍ التحقق…</td></tr>
+                <tr><td><code>auth.noApp</code> / <code>useRecoveryCode</code></td><td>Can't use your app? / Use a recovery code</td><td>Pas accès à votre application ? / Utiliser un code de récupération</td><td>لا يمكنك استخدام التطبيق؟ / استخدم رمز استرداد</td></tr>
+                <tr><td><code>auth.haveApp</code> / <code>useAppCode</code></td><td>Have your app? / Use the code from your app</td><td>Vous avez votre application ? / Utiliser le code de l'application</td><td>هل تطبيقك معك؟ / استخدم رمز التطبيق</td></tr>
+                <tr><td><code>auth.recoveryTitle</code></td><td>Use a recovery code</td><td>Utilisez un code de récupération</td><td>استخدم رمز استرداد</td></tr>
+                <tr><td><code>auth.recoveryLead</code></td><td>Enter one of the recovery codes you saved. Each code works once.</td><td>Saisissez l'un des codes de récupération que vous avez gardés. Chaque code ne sert qu'une fois.</td><td>أدخل أحد رموز الاسترداد التي حفظتها. كل رمز يعمل مرة واحدة.</td></tr>
+                <tr><td><code>auth.recoveryLabel</code></td><td>Recovery code</td><td>Code de récupération</td><td>رمز الاسترداد</td></tr>
+                <tr><td><code>auth.backToLogin</code></td><td>Back to log in</td><td>Retour à la connexion</td><td>العودة إلى تسجيل الدخول</td></tr>
+                <tr><td><code>auth.codeRequired</code></td><td>Enter the 6-digit code.</td><td>Saisissez le code à 6 chiffres.</td><td>أدخل الرمز المكوّن من 6 أرقام.</td></tr>
+                <tr><td><code>auth.wrongCode</code></td><td>Wrong code. Check your app and try again.</td><td>Code incorrect. Vérifiez votre application et réessayez.</td><td>رمز غير صحيح. تحقّق من التطبيق وحاول مرة أخرى.</td></tr>
+                <tr><td><code>auth.wrongRecoveryCode</code></td><td>Wrong recovery code, or it was already used.</td><td>Code de récupération incorrect ou déjà utilisé.</td><td>رمز الاسترداد غير صحيح أو سبق استخدامه.</td></tr>
+                <tr><td><code>auth.lockedOut</code> (the minutes are a parameter)</td><td>Too many wrong codes. Wait 5 minutes, then try again.</td><td>Trop de codes incorrects. Attendez 5 minutes, puis réessayez.</td><td>رموز خاطئة كثيرة. انتظر 5 دقائق ثم حاول مرة أخرى.</td></tr>
+                <tr><td><code>auth.terms</code></td><td>By registering, you agree to the Terms of Service and the Privacy Policy.</td><td>En vous inscrivant, vous acceptez les Conditions d'utilisation et la Politique de confidentialité.</td><td>بالتسجيل، أنت توافق على شروط الخدمة وسياسة الخصوصية.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 14 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">14 · Components</h2>
+          <p class="demo-lead">
+            The two pages stay two components. What they share becomes shared components, so they don't copy each other's CSS.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Uses</th></tr></thead>
+              <tbody>
+                <tr><td>Log in page</td><td><code>auth-page.css</code>, the input, the button, the alert, the password field</td></tr>
+                <tr><td>Register page</td><td>the same, plus <code>password-rules.css</code></td></tr>
+                <tr><td>Google button</td><td>the button, <code>google.svg</code></td></tr>
+                <tr><td>Password field</td><td>the icon button, <code>visibility</code> icons. The profile's Security tab uses it too.</td></tr>
+                <tr><td>Message</td><td>the icon, <code>alert.css</code></td></tr>
+                <tr><td>Two-factor step page</td><td><code>auth-page.css</code> (the switch line styles its button too), the input, the button (filled, loading), the alert</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown, ?register on Register, ?code on the code step.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone (section 11): a copy of the page, in a 390px frame.
+      const phone = mock.cloneNode(true);
+      phone.removeAttribute("id");
+      phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      phone.querySelectorAll("[for], [aria-describedby]").forEach((el) => {
+        el.removeAttribute("for");
+        el.removeAttribute("aria-describedby");
+      });
+      phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+      document.getElementById("phone-screen").append(phone);
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // Tabs: one panel at a time. A tablist and its panels share one [data-tabs] root, so the page and
+      // the phone copy each switch on their own.
+      function selectTab(tab) {
+        const tabsRoot = tab.closest("[data-tabs]");
+        tabsRoot.querySelectorAll("[role='tab']").forEach((other) => {
+          const on = other === tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+        });
+        tabsRoot.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+        });
+        tabsRoot.querySelectorAll(".browser-bar span").forEach((bar) => {
+          bar.textContent = `souqcraft.local/account/${tab.dataset.tab}`;
+        });
+      }
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top, and their
+      // Log in / Register links switch the page.
+      document.addEventListener("click", (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (tab) selectTab(tab);
+
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+        if (target.matches("[data-go]")) {
+          const tabsRoot = target.closest("[data-tabs]");
+          selectTab(tabsRoot.querySelector(`[role='tab'][data-tab="${target.dataset.go}"]`));
+        }
+        // Two-factor step: swap the app code and the recovery code, then focus the new field
+        if (target.matches("[data-swap]")) {
+          const card = target.closest(".auth-card");
+          card.querySelectorAll("[data-mode]").forEach((mode) => (mode.hidden = mode.dataset.mode !== target.dataset.swap));
+          card.querySelector(`[data-mode="${target.dataset.swap}"] input`).focus();
+        }
+        if (target.matches("[data-toggle-password]")) {
+          const input = target.parentElement.querySelector("input");
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          target.setAttribute("aria-label", show ? "Hide password" : "Show password");
+          target.querySelector("use").setAttribute("href", show ? "#i-visibility-off" : "#i-visibility");
+        }
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Arrow keys move between tabs.
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest?.("[role='tab']");
+        if (!tab || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        const tabs = [...tab.parentElement.querySelectorAll("[role='tab']")];
+        const next = tabs[(tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+
+      // Password rules (section 08): the same four checks as register.ts's Validators.pattern.
+      const checks = {
+        length: (v) => v.length >= 8,
+        case: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v),
+        number: (v) => /\d/.test(v),
+        symbol: (v) => /[^a-zA-Z0-9]/.test(v),
+      };
+      function updateRules(input) {
+        const list = input.closest(".form-field").querySelector("[data-rules]");
+        list.querySelectorAll("[data-rule]").forEach((rule) => {
+          const met = checks[rule.dataset.rule](input.value);
+          rule.classList.toggle("met", met);
+          rule.querySelector(".rule-ring").classList.toggle("hidden", met);
+          rule.querySelector(".icon").classList.toggle("hidden", !met);
+        });
+      }
+      document.querySelectorAll("[data-rules-input]").forEach(updateRules);
+      document.addEventListener("input", (event) => {
+        if (event.target.matches("[data-rules-input]")) updateRules(event.target);
+      });
+
+      // Code blocks: the button copies its code
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select the text to copy it";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+      if (params.has("register")) document.querySelectorAll("[role='tab'][data-tab='register']").forEach(selectTab);
+      if (params.has("code")) document.querySelectorAll("[role='tab'][data-tab='two-factor']").forEach(selectTab);
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft profile and settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="auth.css" rel="stylesheet" />
+    <link href="profile.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+      <symbol id="i-arrow-drop-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+      <symbol id="i-content-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+      <symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+      <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></symbol>
+      <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 10h-8.35A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H13l2 2 2-2 2 2 4-4.04L21 10zM7 15c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+      <symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+      <symbol id="i-notifications" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+      <symbol id="i-photo-camera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+      <symbol id="i-security" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
+      <symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+      <symbol id="i-storefront" viewBox="0 0 24 24"><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"/></symbol>
+      <symbol id="i-verified" viewBox="0 0 24 24"><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></symbol>
+      <symbol id="i-visibility" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+      <symbol id="i-visibility-off" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></symbol>
+      <!-- sprite:end -->
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="index.html" data-foundations>Foundations</a>
+            <a href="home.html">Home page</a>
+            <a href="shop.html">Shop page</a>
+            <a href="profile.html" aria-current="page">Profile and settings</a>
+            <a href="auth.html">Log in and Register</a>
+            <a href="errors.html">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout and tabs</a>
+          <a href="#profile-section">04 profile</a>
+          <a href="#preferences-section">05 preferences</a>
+          <a href="#security-section">06 security</a>
+          <a href="#api-keys-section">07 API keys</a>
+          <a href="#create-key">08 create a key</a>
+          <a href="#delete-key">09 delete a key</a>
+          <a href="#two-factor">10 two-factor row</a>
+          <a href="#two-factor-setup">11 set up two-factor</a>
+          <a href="#two-factor-off">12 turn off, new codes</a>
+          <a href="#phone">13 phone</a>
+          <a href="#arabic">14 Arabic</a>
+          <a href="#changes">15 changes</a>
+          <a href="#components">16 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Profile and settings</h1>
+          <p class="demo-lead">
+            One page for the account: who you are, how the app behaves, how you log in, and the API keys your
+            apps use. It builds on the Foundations and reuses the header and footer of the home page.
+          </p>
+          <ol class="rules">
+            <li><b>Tabs, one component at a time.</b> The settings tabs switch the panel, so nothing scrolls past one component to reach the next. On a phone each tab is its icon above its word, so the four fit the width with no scroll. On a desktop they are a column that stays in view.</li>
+            <li><b>One filled button per section.</b> Save changes, Create API key, Update password. Cancel and Remove are text buttons. Open: the app uses soft buttons and Foundations 24 an outlined Cancel; the team picks one.</li>
+            <li><b>Destructive actions are outlined in red.</b> Delete is never filled red, because there is no on-error color yet (Foundations 25).</li>
+            <li><b>A secret is shown once.</b> A new API key appears in full only after it is created, with a copy button. After that the list shows its masked form.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            The whole page at desktop width. Try Dark mode, العربية and Show parts at the top. Every part is
+            described in section 02, and the code of each part is in sections 03 to 12.
+          </p>
+
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/profile</span></div>
+
+            <div id="mock" class="main-container @container/page" data-ui>
+              <!-- 1 Header: the home page header, signed in -->
+              <header class="header" data-part="1 Header">
+                <div class="header-content">
+                  <a class="logo" href="#" aria-label="SouqCraft">
+                    <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                      <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                      <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                      <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                    </svg>
+                  </a>
+                  <nav class="nav-links" aria-label="Main">
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-badge" /></svg><span data-ar="ملف البائع">Seller profile</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <div class="nav-actions">
+                    <div class="nav-tools">
+                      <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                        <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light-mode" /></svg>
+                        <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark-mode" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang>
+                        <svg class="icon" aria-hidden="true"><use href="#i-language" /></svg>
+                      </button>
+                    </div>
+                    <div class="app-menu notifications-menu">
+                      <button class="icon-btn" type="button" aria-label="Notifications, 3 unread" aria-expanded="false" data-bell>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-notifications" />
+                        </svg>
+                        <span class="badge" dir="ltr">3</span>
+                      </button>
+                    </div>
+                    <a class="icon-btn" href="#" aria-label="Shopping cart, 2 items">
+                      <svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg>
+                      <span class="badge" dir="ltr">2</span>
+                    </a>
+                    <div class="auth-links">
+                      <span class="separator"></span>
+                      <button class="avatar-btn" type="button" aria-label="Account menu" aria-expanded="false">
+                        <span class="user-avatar">SB</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg>
+                      </button>
+                    </div>
+                    <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="page-content">
+                <!-- 2 Title -->
+                <h2 class="settings-page-title" data-part="2 Title" data-ar="الملف الشخصي والإعدادات">Profile and settings</h2>
+
+                <div class="settings-layout mt-6" data-tabs>
+                  <!-- 3 Settings tabs -->
+                  <div class="settings-nav" role="tablist" aria-label="Settings" data-part="3 Settings tabs">
+                    <button class="settings-link active" type="button" role="tab" aria-selected="true" data-tab="profile"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="الملف الشخصي">Profile</span></button>
+                    <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="preferences"><svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg><span data-ar="التفضيلات">Preferences</span></button>
+                    <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="security"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-ar="الأمان">Security</span></button>
+                    <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="api-keys"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg><span data-ar="مفاتيح API">API keys</span><span class="settings-count">3</span></button>
+                  </div>
+
+                  <div class="settings-body">
+                    <!-- 4 Profile -->
+                    <section class="settings-section" role="tabpanel" data-panel="profile" data-part="4 Profile">
+                      <div class="settings-head">
+                        <div>
+                          <h3 class="settings-title" data-ar="الملف الشخصي">Profile</h3>
+                          <p class="settings-lead" data-ar="كيف يراك البائعون والمشترون.">How sellers and buyers see you.</p>
+                        </div>
+                      </div>
+
+                      <div class="avatar-row">
+                        <div class="avatar-wrap">
+                          <span class="avatar lg" aria-hidden="true">SB</span>
+                          <button class="avatar-edit" type="button" aria-label="Change photo"><svg class="icon" aria-hidden="true"><use href="#i-photo-camera" /></svg></button>
+                        </div>
+                        <div class="flex flex-col items-start gap-2">
+                          <p class="text-sm font-medium" data-ar="صورة الملف الشخصي">Profile photo</p>
+                          <p class="form-hint" data-ar="JPG أو PNG أو WebP، حتى 2 ميغابايت">JPG, PNG or WebP, up to 2 MB</p>
+                          <div class="flex flex-wrap gap-2">
+                            <button class="btn h-9" type="button" data-ar="رفع صورة">Upload photo</button>
+                            <button class="btn btn-text h-9" type="button" data-ar="إزالة">Remove</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <form class="form-grid" data-ui-form>
+                        <div class="form-field">
+                          <label class="form-label" for="first-name" data-ar="الاسم الأول">First name</label>
+                          <input class="app-input" id="first-name" value="Sara" />
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="last-name" data-ar="اسم العائلة">Last name</label>
+                          <input class="app-input" id="last-name" value="Benali" />
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="username" data-ar="اسم المستخدم">Username</label>
+                          <input class="app-input" id="username" value="sara_b" />
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="email" data-ar="البريد الإلكتروني">Email</label>
+                          <input class="app-input" id="email" type="email" value="sara@example.com" />
+                          <span class="form-hint"><svg class="icon" aria-hidden="true"><use href="#i-verified" /></svg><span data-ar="تم التحقق منه">Verified</span></span>
+                        </div>
+                        <div class="form-actions form-wide">
+                          <button class="btn btn-text" type="reset" data-ar="إلغاء">Cancel</button>
+                          <button class="btn btn-filled" type="submit" data-ar="حفظ التغييرات">Save changes</button>
+                        </div>
+                      </form>
+                    </section>
+
+                    <!-- 5 Preferences -->
+                    <section class="settings-section" role="tabpanel" data-panel="preferences" data-part="5 Preferences" hidden>
+                      <div class="settings-head">
+                        <div>
+                          <h3 class="settings-title" data-ar="التفضيلات">Preferences</h3>
+                          <p class="settings-lead" data-ar="كيف يظهر التطبيق، وكيف يتواصل معك.">How the app looks, reads and contacts you.</p>
+                        </div>
+                      </div>
+
+                      <div class="preference-list">
+                        <div class="preference-row">
+                          <span class="preference-text">
+                            <span class="preference-title" id="lang-label" data-ar="اللغة">Language</span>
+                            <span class="form-hint" data-ar="العربية تجعل التخطيط من اليمين إلى اليسار">Arabic also flips the layout</span>
+                          </span>
+                          <button class="btn" type="button" aria-expanded="false" aria-describedby="lang-label">English<svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                        </div>
+                        <div class="preference-row">
+                          <span class="preference-title" id="theme-label" data-ar="المظهر">Theme</span>
+                          <div class="choice-group" role="radiogroup" aria-labelledby="theme-label">
+                            <label class="choice"><input type="radio" name="theme" checked /><span data-ar="فاتح">Light</span></label>
+                            <label class="choice"><input type="radio" name="theme" /><span data-ar="داكن">Dark</span></label>
+                            <label class="choice"><input type="radio" name="theme" /><span data-ar="حسب الجهاز">System</span></label>
+                          </div>
+                        </div>
+                        <label class="preference-row">
+                          <span class="preference-text"><span class="preference-title" data-ar="تحديثات الطلبات">Order updates</span></span>
+                          <input type="checkbox" class="switch" role="switch" checked />
+                        </label>
+                        <label class="preference-row">
+                          <span class="preference-text"><span class="preference-title" data-ar="رسائل من البائعين">Messages from sellers</span></span>
+                          <input type="checkbox" class="switch" role="switch" checked />
+                        </label>
+                        <label class="preference-row">
+                          <span class="preference-text"><span class="preference-title" data-ar="العروض والتخفيضات">Offers and promotions</span></span>
+                          <input type="checkbox" class="switch" role="switch" />
+                        </label>
+                      </div>
+                    </section>
+
+                    <!-- 6 Security -->
+                    <section class="settings-section" role="tabpanel" data-panel="security" data-part="6 Security" hidden>
+                      <div class="settings-head">
+                        <div>
+                          <h3 class="settings-title" data-ar="الأمان">Security</h3>
+                          <p class="settings-lead" data-ar="غيّر كلمة المرور وأضف خطوة ثانية عند تسجيل الدخول.">Change your password and add a second step when you log in.</p>
+                        </div>
+                      </div>
+
+                      <form class="form-grid" data-ui-form>
+                        <div class="form-field form-wide">
+                          <label class="form-label" for="pw-current" data-ar="كلمة المرور الحالية">Current password</label>
+                          <div class="password-field">
+                            <input class="app-input" id="pw-current" type="password" value="password123" autocomplete="current-password" />
+                            <button class="icon-btn password-toggle" type="button" aria-label="Show password" data-toggle-password>
+                              <svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="pw-new" data-ar="كلمة مرور جديدة">New password</label>
+                          <div class="password-field">
+                            <input class="app-input" id="pw-new" type="password" autocomplete="new-password" />
+                            <button class="icon-btn password-toggle" type="button" aria-label="Show password" data-toggle-password>
+                              <svg class="icon" aria-hidden="true"><use href="#i-visibility-off" /></svg>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="pw-confirm" data-ar="تأكيد كلمة المرور">Confirm password</label>
+                          <div class="password-field">
+                            <input class="app-input" id="pw-confirm" type="password" autocomplete="new-password" />
+                            <button class="icon-btn password-toggle" type="button" aria-label="Show password" data-toggle-password>
+                              <svg class="icon" aria-hidden="true"><use href="#i-visibility-off" /></svg>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="form-actions form-wide">
+                          <button class="btn btn-filled" type="submit" data-ar="تحديث كلمة المرور">Update password</button>
+                        </div>
+                      </form>
+
+                      <div class="preference-list">
+                        <div class="preference-row two-factor-row">
+                          <span class="preference-text">
+                            <span class="two-factor-title">
+                              <span class="preference-title" data-ar="المصادقة الثنائية">Two-factor authentication</span>
+                              <span class="two-factor-status" data-ar="معطّلة">Off</span>
+                            </span>
+                            <span class="form-hint" data-ar="اطلب رمزًا من تطبيق المصادقة عند تسجيل الدخول.">Ask for a code from an authenticator app when you log in.</span>
+                          </span>
+                          <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-security" /></svg><span data-ar="إعداد">Set up</span></button>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- 7 API keys -->
+                    <section class="settings-section" role="tabpanel" data-panel="api-keys" data-part="7 API keys" hidden>
+                      <div class="settings-head">
+                        <div>
+                          <h3 class="settings-title" data-ar="مفاتيح API">API keys</h3>
+                          <p class="settings-lead" data-ar="تتيح المفاتيح لتطبيقاتك استدعاء واجهة SouqCraft باسم حسابك. سمِّ كل مفتاح باسم التطبيق الذي يستخدمه. احذف أي مفتاح في أي وقت، فيتوقف التطبيق الذي يستخدمه فورًا.">Keys let your apps call the SouqCraft API as your account. Name each key after the app that uses it. Delete a key at any time: an app that uses it stops working right away.</p>
+                        </div>
+                        <button class="btn btn-filled" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg><span data-ar="إنشاء مفتاح API">Create API key</span></button>
+                      </div>
+
+                      <ul class="api-key-list">
+                        <li class="api-key">
+                          <span class="api-key-icon"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg></span>
+                          <span class="api-key-body">
+                            <span class="api-key-name">Shop importer</span>
+                            <span class="api-key-value">sq_live_••••••••••••7f3a</span>
+                            <span class="api-key-meta" data-ar="أُنشئ في 12 سبتمبر 2026 · استُخدم قبل ساعتين">Created 12 Sep 2026 · Last used 2 hours ago</span>
+                          </span>
+                          <button class="icon-btn" type="button" aria-label="Delete API key Shop importer"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                        </li>
+                        <li class="api-key">
+                          <span class="api-key-icon"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg></span>
+                          <span class="api-key-body">
+                            <span class="api-key-name">Mobile app</span>
+                            <span class="api-key-value">sq_live_••••••••••••c09e</span>
+                            <span class="api-key-meta" data-ar="أُنشئ في 3 أكتوبر 2026 · لم يُستخدم بعد">Created 3 Oct 2026 · Never used</span>
+                          </span>
+                          <button class="icon-btn" type="button" aria-label="Delete API key Mobile app"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                        </li>
+                        <li class="api-key">
+                          <span class="api-key-icon"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg></span>
+                          <span class="api-key-body">
+                            <span class="api-key-name">Price checker</span>
+                            <span class="api-key-value">sq_live_••••••••••••51b2</span>
+                            <span class="api-key-meta" data-ar="أُنشئ في 20 أكتوبر 2026 · استُخدم قبل 3 أيام">Created 20 Oct 2026 · Last used 3 days ago</span>
+                          </span>
+                          <button class="icon-btn" type="button" aria-label="Delete API key Price checker"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                        </li>
+                      </ul>
+                      <p class="form-hint" data-ar="3 مفاتيح. أنشئ كل ما تحتاجه.">3 keys. Create as many as you need.</p>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8 Footer: the home page footer -->
+              <footer class="footer" data-part="8 Footer">
+                <div class="footer-content">
+                  <div class="footer-top">
+                    <div class="footer-brand">
+                      <a class="logo w-fit" href="#" aria-label="SouqCraft">
+                        <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                          <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                          <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                          <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                        </svg>
+                      </a>
+                      <p class="footer-tagline" data-ar="سوق يمكن لأي شخص أن يبيع ويشتري فيه، أُنجز ضمن مشروع ft_transcendence في مدرسة 42.">A marketplace where anyone can buy and sell, built for the 42 ft_transcendence project.</p>
+                    </div>
+                    <nav class="link-group" aria-label="Explore">
+                      <h2 class="link-group-title" data-ar="استكشف">Explore</h2>
+                      <a class="footer-link" href="#" data-ar="الرئيسية">Home</a>
+                      <a class="footer-link" href="#" data-ar="المتجر">Shop</a>
+                      <a class="footer-link" href="about.html#contact" data-ar="اتصل بنا">Contact</a>
+                    </nav>
+                    <nav class="link-group" aria-label="Account">
+                      <h2 class="link-group-title" data-ar="الحساب">Account</h2>
+                      <a class="footer-link" href="#" data-ar="الملف الشخصي">Profile and settings</a>
+                      <a class="footer-link" href="#" data-ar="عربة التسوق">Shopping cart</a>
+                      <a class="footer-link" href="#" data-ar="بِع على SouqCraft">Sell on SouqCraft</a>
+                    </nav>
+                  </div>
+                  <div class="footer-bottom">
+                    <p>© 2026 SouqCraft · <a class="footer-link" href="#" data-ar="رخصة MIT">MIT License</a></p>
+                    <nav class="legal-links" aria-label="Legal">
+                      <a class="footer-link" href="#" data-ar="سياسة الخصوصية">Privacy Policy</a>
+                      <a class="footer-link" href="#" data-ar="شروط الخدمة">Terms of Service</a>
+                    </nav>
+                  </div>
+                </div>
+              </footer>
+            </div>
+          </div>
+          <p class="demo-caption">The product photos and the avatar are stand-ins here. In the app the avatar is the user's photo, or their initials when there is none.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">
+            Eight parts, top to bottom. "Show parts" at the top puts these numbers on the page. The header
+            and the footer are the shared ones from the home page; the other six are the account page.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th><th>In the app</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>Find the shop, the cart, your seller profile and your account</td><td>cart count, your initials, your id (Seller profile links to <code>/sellers/{your id}</code>)</td><td><code>layout/header</code> (shared)</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Title</b></td><td>Say where you are</td><td>none</td><td><code>features/account/profile</code> (new)</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Settings tabs</b></td><td>Switch between components, one at a time. Icon above the word on phones, with no scroll; a column on desktop</td><td>none</td><td><code>profile/settings-tabs</code> (new)</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Profile</b></td><td>Change the photo, name, username and email</td><td>the user (Modules B, not built), photo upload (not built)</td><td><code>profile/profile-form</code> (new)</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Preferences</b></td><td>Language, theme, notifications</td><td>language and theme exist in the services; notifications (not built)</td><td><code>profile/preferences</code> (new)</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Security</b></td><td>Change the password, set up two-factor</td><td>password change (not built), two-factor (Modules E, not built)</td><td><code>profile/security</code> (new)</td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>API keys</b></td><td>Create a named key, list the keys, delete any key</td><td>proposed: <code>GET</code>, <code>POST</code>, <code>DELETE</code> on the keys (not built)</td><td><code>profile/api-keys</code> (new)</td></tr>
+                <tr><td><span class="part-number">8</span></td><td><b>Footer</b></td><td>Links, legal pages, license</td><td>none</td><td><code>layout/footer</code> (shared)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout and settings tabs</h2>
+          <p class="demo-lead">
+            The page keeps the edge of the header and the footer (<code>page-content</code>, Foundations 13). Inside it, a
+            tabs and one panel at a time. From <code>lg</code> the tabs are a sticky column 14rem wide; below that four equal columns, icon above the word
+            so the four tabs fit a phone without scrolling.
+          </p>
+          <div class="demo-grid">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Space</th><th>Class</th><th>Size</th></tr></thead>
+                <tbody>
+                  <tr><td>Title to tabs and content</td><td><code>mt-6</code></td><td>24px</td></tr>
+                  <tr><td>Tabs to content</td><td><code>gap-8 lg:gap-12</code></td><td>32px, 48px</td></tr>
+                  <tr><td>Tab column (desktop)</td><td><code>lg:grid-cols-[14rem_1fr]</code></td><td>224px</td></tr>
+                  <tr><td>Tabs, sticky under the header</td><td><code>lg:sticky lg:top-24</code></td><td>96px from the top</td></tr>
+                  <tr><td>Between sections</td><td><code>gap-12</code></td><td>48px</td></tr>
+                  <tr><td>Inside a section</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Tab</td><td><code>h-10</code>, icon 20 + word</td><td>40px, Foundations 15</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Text</th><th>Class</th></tr></thead>
+                <tbody>
+                  <tr><td>Page title (h1)</td><td><code>text-2xl font-bold tracking-tight</code></td></tr>
+                  <tr><td>Section title (h2)</td><td><code>text-xl font-bold tracking-tight</code></td></tr>
+                  <tr><td>Field label, preference title</td><td><code>text-sm font-medium</code></td></tr>
+                  <tr><td>Hint, count, date</td><td><code>text-xs text-muted</code></td></tr>
+                  <tr><td>Lead under a section title</td><td><code>text-sm text-muted</code>, <code>max-w-prose</code></td></tr>
+                  <tr><td>Key (masked, in a list)</td><td><code>font-mono text-xs</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>profile-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="profile-page.css">.settings-page-title {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.settings-layout {
+  @apply grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-12;
+}
+
+.settings-body {
+  @apply flex min-w-0 flex-col gap-12;
+}
+
+.settings-section {
+  @apply flex scroll-mt-24 flex-col gap-6;
+}
+
+.settings-head {
+  @apply flex flex-wrap items-end justify-between gap-4;
+}
+
+.settings-title {
+  @apply text-xl font-bold tracking-tight;
+}
+
+.settings-lead {
+  @apply max-w-prose text-sm text-muted;
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>settings-tabs.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="settings-tabs.css">/* Tabs: one panel at a time. Phones: four equal columns, so nothing scrolls. Desktop: a column that stays in view */
+.settings-nav {
+  @apply grid grid-cols-4 gap-1 lg:sticky lg:top-24 lg:flex lg:flex-col lg:self-start;
+}
+
+/* Icon 20 (Foundations 15). Phone: the icon above the word. Desktop: the icon, then the word, 40px tall.
+   The active tab has the primary tint */
+.settings-link {
+  --icon-size: 1.25rem;
+  @apply flex min-w-0 flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-xs font-medium hover:bg-on-surface/8 lg:h-10 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-0 lg:text-sm;
+
+  &amp;.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+/* Phones: hidden, the panel says the count. Desktop: a badge at the end of the tab */
+.settings-count {
+  @apply hidden ms-auto rounded-full bg-on-surface/8 px-2 text-xs lg:inline-block;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="profile-section">
+          <h2 class="demo-title">04 · Profile</h2>
+          <p class="demo-lead">
+            The first section: the photo and the four fields of the user record. First name and last name are on
+            skinet's <code>AppUser</code>; username and email come from ASP.NET Identity. A verified email shows a check.
+            Address and phone number are left out for now.
+          </p>
+          <ul class="notes">
+            <li>The camera button sits on the photo's end corner (<code>-end-1 -bottom-1</code>), so it moves to the start side in Arabic.</li>
+            <li>Labels are real <code>&lt;label for&gt;</code>. A click on a label focuses its field.</li>
+            <li>Save changes stays disabled until a field changes. Cancel puts back the saved values.</li>
+            <li>Two columns from <code>sm</code>, one column on phones.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>avatar.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="avatar.css">.avatar-row {
+  @apply flex flex-wrap items-center gap-5;
+}
+
+.avatar-wrap {
+  @apply relative shrink-0;
+}
+
+/* One avatar, three sizes, like the shared avatar in the app:
+   40 (header, lists), 64 (cards), 80 (account page) */
+.avatar {
+  @apply flex size-10 shrink-0 select-none items-center justify-center rounded-full bg-primary font-medium text-on-primary;
+
+  &amp;.md {
+    @apply size-16 text-xl;
+  }
+
+  &amp;.lg {
+    @apply size-20 text-4xl;
+  }
+}
+
+/* Icon button on the photo's corner. The ring is the page color, so it cuts into the photo */
+.avatar-edit {
+  --icon-size: 1.25rem;
+  @apply absolute -end-1 -bottom-1 flex size-9 cursor-pointer items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface hover:bg-on-surface/8;
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>profile-form.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="profile-form.css">.form-grid {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.form-wide {
+  @apply sm:col-span-2;
+}
+
+.form-field {
+  @apply flex flex-col gap-1.5;
+}
+
+.form-label {
+  @apply text-sm font-medium;
+}
+
+.form-hint {
+  --icon-size: 1rem;
+  @apply flex items-center gap-1 text-xs text-muted;
+}
+
+.form-actions {
+  @apply flex flex-wrap items-center justify-end gap-3 pt-2;
+}
+
+/* The show / hide button sits inside the input's end edge */
+.password-field {
+  @apply relative;
+
+  .app-input {
+    @apply pe-12;
+  }
+}
+
+.password-toggle {
+  @apply absolute end-1 top-1/2 -translate-y-1/2;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="preferences-section">
+          <h2 class="demo-title">05 · Preferences and the switch</h2>
+          <p class="demo-lead">
+            Each row is one setting. The whole row is a label, so the target is 56px tall, not just the 24px switch.
+            The switch is a native checkbox with <code>role="switch"</code>, so a screen reader says "on" or "off".
+          </p>
+          <ul class="notes">
+            <li>Language is a menu: the button shows the current language, the panel is the selection list (<a class="underline" href="index.html#selection-list">Foundations 23</a>) with the three languages (Modules D). Arabic flips the layout (section 14).</li>
+            <li>Theme is three radio buttons (Foundations 06). Light and dark follow the header's theme button.</li>
+            <li>Notifications are on for order updates and seller messages, and off for promotions by default.</li>
+            <li>The switch's thumb moves from the start edge, so it flips in Arabic with no extra CSS.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>preferences.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="preferences.css">.preference-list {
+  @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant;
+}
+
+.preference-row {
+  @apply flex min-h-14 items-center justify-between gap-4 px-4 py-3;
+}
+
+.preference-text {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.preference-title {
+  @apply text-sm font-medium;
+}
+
+.choice-group {
+  @apply flex flex-wrap justify-end gap-x-5 gap-y-2;
+}
+
+.choice {
+  @apply flex cursor-pointer items-center gap-2 text-sm;
+
+  input {
+    @apply size-4 accent-primary;
+  }
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>switch.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="switch.css">/* Shared class: a native checkbox with role="switch". The thumb is placed from the
+   start edge, so Arabic flips it with no extra CSS. */
+.switch {
+  @apply relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-outline bg-transparent transition-colors
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+  disabled:cursor-not-allowed disabled:opacity-50;
+
+  &amp;::before {
+    @apply absolute start-0.5 top-1/2 size-4 -translate-y-1/2 rounded-full bg-outline transition-all content-[''];
+  }
+
+  &amp;:checked {
+    @apply border-primary bg-primary;
+  }
+
+  &amp;:checked::before {
+    @apply start-[calc(100%_-_1.125rem)] bg-on-primary;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="security-section">
+          <h2 class="demo-title">06 · Security</h2>
+          <p class="demo-lead">
+            The password fields, and the two-factor row. Each password field has one show / hide button inside its end
+            edge. The field keeps its 44px height (<code>h-11</code>), so the button fits without growing the field.
+          </p>
+          <ul class="notes">
+            <li>Changing the password asks for the current one first, then the new password twice.</li>
+            <li>The show / hide button is an icon button (<code>visibility</code>, <code>visibility_off</code>). Its label says the action: "Show password".</li>
+            <li>Two-factor is one row (section 10). "Set up" opens the setup dialog (section 11). It is outlined, because the section's one filled button is Update password.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="api-keys-section">
+          <h2 class="demo-title">07 · API keys</h2>
+          <p class="demo-lead">
+            A user can create as many keys as they need, name each one, and delete any key at any time. A key is
+            listed with its name, its masked value and its dates. The name is what tells the user which app uses it.
+          </p>
+          <ul class="notes">
+            <li>The key is masked: its prefix (<code>sq_live_</code>) and its last characters. The full key is only shown once, at creation (section 08).</li>
+            <li>Delete opens a confirmation (section 09). One click never deletes a key.</li>
+            <li>Create API key is the section's one filled button. It sits beside the title. Each row has only its delete icon button.</li>
+            <li>With no keys, the list becomes an empty box that says why, with the same create button.</li>
+          </ul>
+          <div class="demo-grid">
+            <div class="api-key-empty demo-wide">
+              <svg class="icon" aria-hidden="true" style="--icon-size: 2rem"><use href="#i-key" /></svg>
+              <p class="text-sm" data-ar="لا توجد مفاتيح API بعد. أنشئ مفتاحًا لربط تطبيق.">No API keys yet. Create one to connect an app.</p>
+              <button class="btn btn-filled" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg><span data-ar="إنشاء مفتاح API">Create API key</span></button>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>api-keys.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="api-keys.css">.api-key-list {
+  @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant;
+}
+
+.api-key {
+  @apply flex items-center gap-4 px-4 py-3;
+}
+
+/* Icon 20 on a soft tile in the primary color */
+.api-key-icon {
+  --icon-size: 1.25rem;
+  @apply flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary;
+}
+
+.api-key-body {
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.api-key-name {
+  @apply truncate text-sm font-medium;
+}
+
+/* The key is masked: its prefix and its last characters only */
+.api-key-value {
+  @apply truncate font-mono text-xs text-muted;
+}
+
+.api-key-meta {
+  @apply text-xs text-muted;
+}
+
+.api-key-empty {
+  @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center text-muted;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="create-key">
+          <h2 class="demo-title">08 · Create an API key</h2>
+          <p class="demo-lead">
+            Two steps in one dialog. First the name, then the full key, shown once with a copy button. After "Done",
+            the key is only in the list, masked.
+          </p>
+          <ul class="notes">
+            <li>The dialog is the app's dialog card (<code>.dialog-card</code> in <code>styles.css</code>): a border, no shadow, 320 / 512 / 672px wide. Here it is narrowed to its column (<code>max-w-full</code>, demo only).</li>
+          </ul>
+          <div class="demo-grid">
+            <figure class="demo-example">
+              <span class="demo-label">1 · Name it</span>
+              <div class="dialog-card max-w-full">
+                <h3 class="dialog-title" data-ar="إنشاء مفتاح API">Create API key</h3>
+                <div class="form-field">
+                  <label class="form-label" for="key-name" data-ar="الاسم">Name</label>
+                  <input class="app-input" id="key-name" placeholder="For example: Shop importer" data-ar-placeholder="مثال: مستورد المتجر" />
+                  <span class="form-hint" data-ar="اسم التطبيق الذي يستخدم المفتاح. 40 حرفًا كحد أقصى.">The app that uses the key. 40 characters at most. 0 / 40</span>
+                </div>
+                <div class="dialog-actions">
+                  <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                  <button class="btn btn-filled" type="button" data-ar="إنشاء">Create</button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The Create button is disabled until the name has a letter in it.</figcaption>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">2 · Copy it once</span>
+              <div class="dialog-card max-w-full">
+                <h3 class="dialog-title" data-ar="انسخ مفتاحك الجديد">Copy your new key</h3>
+                <div class="copy-box">
+                  <span class="copy-box-value">sq_live_9d4c1e0a7b52f8e3a6d1c94b07f2e8a3</span>
+                  <button class="icon-btn" type="button" aria-label="Copy the key" data-copy-value><svg class="icon" aria-hidden="true"><use href="#i-content-copy" /></svg></button>
+                </div>
+                <p class="flex items-start gap-2 text-sm">
+                  <svg class="icon text-error" aria-hidden="true"><use href="#i-error" /></svg>
+                  <span data-ar="لن تظهر لك هذا المفتاح مرة أخرى. انسخه الآن واحفظه في مكان آمن.">You won't see this key again. Copy it now and keep it somewhere safe.</span>
+                </p>
+                <div class="dialog-actions">
+                  <button class="btn btn-filled" type="button" data-ar="تم">Done</button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The copy button is an icon button with its name. "Done" closes the dialog and the list shows the masked key.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>copy-box.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="copy-box.css">/* The full key, shown once right after it is created */
+.copy-box {
+  @apply flex items-center gap-2 rounded-md border border-outline-variant bg-on-surface/5 ps-3 pe-1;
+}
+
+.copy-box-value {
+  @apply min-w-0 flex-1 truncate py-2 font-mono text-sm;
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>dialog.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="dialog.css">/* The app's dialog card (styles.css): a border, no shadow. 320px on phones, 512px from sm, 672px from md */
+.dialog-card {
+  @apply flex w-xs flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container p-6 sm:w-lg md:w-2xl;
+}
+
+.dialog-title {
+  @apply text-lg font-bold;
+}
+
+.dialog-actions {
+  @apply flex justify-end gap-2;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="delete-key">
+          <h2 class="demo-title">09 · Delete an API key</h2>
+          <p class="demo-lead">
+            The delete icon in a row only opens this confirmation. The dialog names the key, says what stops working, and
+            uses the shared confirmation dialog's layout (<code>confirmation-dialog</code>).
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example">
+              <span class="demo-label">The row</span>
+              <ul class="api-key-list">
+                <li class="api-key">
+                  <span class="api-key-icon"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg></span>
+                  <span class="api-key-body">
+                    <span class="api-key-name">Shop importer</span>
+                    <span class="api-key-value">sq_live_••••••••••••7f3a</span>
+                  </span>
+                  <button class="icon-btn" type="button" aria-label="Delete API key Shop importer"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                </li>
+              </ul>
+              <figcaption class="demo-caption">The delete icon is the only control in the row. It has a name for screen readers.</figcaption>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">The confirmation</span>
+              <p class="text-sm">The shared confirmation dialog, danger type. Its design is <a class="underline" href="index.html#confirmation-dialog">Foundations 24</a>; this page only gives its words.</p>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Icon:</b> <span>delete</span></li>
+                <li><b>Title:</b> <span data-ar="حذف مفتاح API؟">Delete API key?</span></li>
+                <li><b>Message:</b> <span data-ar="سيتوقف التطبيق الذي يستخدم «Shop importer» فورًا. لا يمكن التراجع عن ذلك.">Apps that use “Shop importer” stop working right away. This can't be undone.</span></li>
+                <li><b>Buttons:</b> <span data-ar="إلغاء، حذف">Cancel, Delete</span></li>
+              </ul>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>button.css · shared/components/button</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="button.css">/* Destructive (Foundations 25): outlined in the error color. There is no on-error token yet,
+   so no filled red button */
+.btn-danger {
+  @apply border-error text-error hover:bg-error/8;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="two-factor">
+          <h2 class="demo-title">10 · The two-factor row</h2>
+          <p class="demo-lead">
+            One setting row in Security, in two states. Off: the word Off and one Set up button. On: the word On, how many
+            recovery codes are left, and two buttons.
+          </p>
+          <ul class="notes">
+            <li>The status is a word beside the title. On is green with a check, like a met password rule (Log in page, section 08). The word says it, not only the color.</li>
+            <li>On says how many recovery codes are left (8 of 10 here). The server counts them; a used code is gone.</li>
+            <li>All the row's buttons are outlined: the section's one filled button is Update password. Turn off is the danger button (Foundations 25), at the end.</li>
+            <li>Set up opens the setup dialog (section 11). New recovery codes and Turn off open the confirmation dialog (section 12).</li>
+            <li>The buttons go under the text when there is no room (phones, French, Arabic).</li>
+          </ul>
+          <div class="demo-grid">
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Off</span>
+              <div class="preference-list">
+                <div class="preference-row two-factor-row">
+                  <span class="preference-text">
+                    <span class="two-factor-title">
+                      <span class="preference-title" data-ar="المصادقة الثنائية">Two-factor authentication</span>
+                      <span class="two-factor-status" data-ar="معطّلة">Off</span>
+                    </span>
+                    <span class="form-hint" data-ar="اطلب رمزًا من تطبيق المصادقة عند تسجيل الدخول.">Ask for a code from an authenticator app when you log in.</span>
+                  </span>
+                  <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-security" /></svg><span data-ar="إعداد">Set up</span></button>
+                </div>
+              </div>
+            </figure>
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">On</span>
+              <div class="preference-list">
+                <div class="preference-row two-factor-row">
+                  <span class="preference-text">
+                    <span class="two-factor-title">
+                      <span class="preference-title" data-ar="المصادقة الثنائية">Two-factor authentication</span>
+                      <span class="two-factor-status on"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="مفعّلة">On</span></span>
+                    </span>
+                    <span class="form-hint" data-ar="تُدخل رمزًا من تطبيقك عند تسجيل الدخول. تبقّى 8 رموز استرداد.">You enter a code from your app when you log in. 8 recovery codes left.</span>
+                  </span>
+                  <span class="two-factor-actions">
+                    <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span data-ar="رموز استرداد جديدة">New recovery codes</span></button>
+                    <button class="btn btn-danger" type="button" data-ar="إيقاف">Turn off</button>
+                  </span>
+                </div>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">On, phone 320px</span>
+              <div class="@container/page mx-auto w-full max-w-80">
+                <div class="preference-list">
+                  <div class="preference-row two-factor-row">
+                    <span class="preference-text">
+                      <span class="two-factor-title">
+                        <span class="preference-title" data-ar="المصادقة الثنائية">Two-factor authentication</span>
+                        <span class="two-factor-status on"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="مفعّلة">On</span></span>
+                      </span>
+                      <span class="form-hint" data-ar="تُدخل رمزًا من تطبيقك عند تسجيل الدخول. تبقّى 8 رموز استرداد.">You enter a code from your app when you log in. 8 recovery codes left.</span>
+                    </span>
+                    <span class="two-factor-actions">
+                      <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span data-ar="رموز استرداد جديدة">New recovery codes</span></button>
+                      <button class="btn btn-danger" type="button" data-ar="إيقاف">Turn off</button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The buttons wrap under the text, start side first.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>two-factor.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="two-factor.css">/* The two-factor row: a setting row (preferences.css). Its buttons go under the text when there is no room */
+.two-factor-row {
+  @apply flex-wrap;
+}
+
+.two-factor-title {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+/* Off or On as a word, so the color is never the only sign. On = a met password rule (auth.html 08) */
+.two-factor-status {
+  --icon-size: 1rem;
+  @apply inline-flex items-center gap-1 text-xs font-medium text-muted;
+
+  &amp;.on {
+    @apply text-success;
+  }
+}
+
+.two-factor-actions {
+  @apply flex flex-wrap gap-2;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="two-factor-setup">
+          <h2 class="demo-title">11 · Set up two-factor</h2>
+          <p class="demo-lead">
+            One dialog, three steps, like Create an API key (section 08): the app's dialog card, a border, no shadow.
+            "Step 1 of 3" above the title says where you are.
+          </p>
+          <ul class="notes">
+            <li>Step 1: the QR code holds the link the server gives (<code>otpauth://totp/SouqCraft:email?secret=…&amp;issuer=SouqCraft</code>). The key under "Can't scan it?" is the same secret as text, in groups of 4, with a copy button.</li>
+            <li>Step 2: one input for the 6 digits, not six boxes, so paste and the phone's code autofill work and a screen reader reads one field. <code>inputmode="numeric"</code>, <code>autocomplete="one-time-code"</code>, <code>maxlength="6"</code>. Verify sends it. A wrong code shows the field error and stays on step 2.</li>
+            <li>Two-factor is on after step 2. Step 3 shows the 10 recovery codes once. Copy puts the 10 codes in the clipboard, one per line, and shows the toast "Copied" (Foundations 19). Download saves <code>souqcraft-recovery-codes.txt</code>.</li>
+            <li>Step 3 has no Cancel, and Escape and the backdrop don't close it: two-factor is already on. "I saved them" closes the dialog, the row turns On, and the toast says "Two-factor authentication is on."</li>
+            <li>In steps 1 and 2, Cancel, Escape and the backdrop close the dialog and change nothing. Back goes to step 1 with the same key.</li>
+            <li>When a step opens, the focus goes to its first control: Copy the key, the code input, Copy.</li>
+          </ul>
+          <div class="demo-grid">
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Step 1 · Scan the QR code</span>
+              <div class="dialog-card max-w-full" role="dialog" aria-labelledby="tf-s1-title">
+                <div class="dialog-head">
+                  <p class="dialog-step" data-ar="الخطوة 1 من 3">Step 1 of 3</p>
+                  <h3 class="dialog-title" id="tf-s1-title" data-ar="امسح رمز QR">Scan the QR code</h3>
+                </div>
+                <div class="setup-scan">
+                  <svg class="qr-code" viewBox="0 0 33 33" role="img" aria-label="QR code for your authenticator app"><use href="#qr-demo" /></svg>
+                  <div class="setup-key">
+                    <p data-ar="امسحه بتطبيق مصادقة مثل Google Authenticator أو Microsoft Authenticator.">Scan it with an authenticator app, like Google Authenticator or Microsoft Authenticator.</p>
+                    <p class="text-muted" data-ar="لا يمكنك المسح؟ اكتب هذا المفتاح في التطبيق.">Can't scan it? Type this key in the app.</p>
+                    <div class="copy-box">
+                      <span class="copy-box-value" dir="ltr">kq7m 2xvb p4nd hy6r t3wc 5gfa jzle q2ua</span>
+                      <button class="icon-btn" type="button" aria-label="Copy the key" data-copy-value><svg class="icon" aria-hidden="true"><use href="#i-content-copy" /></svg></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="dialog-actions">
+                  <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                  <button class="btn btn-filled" type="button" data-ar="التالي">Next</button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The QR code is an image with its own white margin. It stays dark on white in dark mode: many apps can't read a light code on dark.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Step 2 · Enter the code</span>
+              <div class="dialog-card max-w-full" role="dialog" aria-labelledby="tf-s2-title">
+                <div class="dialog-head">
+                  <p class="dialog-step" data-ar="الخطوة 2 من 3">Step 2 of 3</p>
+                  <h3 class="dialog-title" id="tf-s2-title" data-ar="أدخل الرمز">Enter the code</h3>
+                </div>
+                <p class="text-sm" data-ar="افتح التطبيق وأدخل الرمز الذي يعرضه لـ SouqCraft.">Open your app and enter the code it shows for SouqCraft.</p>
+                <div class="form-field">
+                  <label class="form-label" for="tf-code" data-ar="رمز من 6 أرقام">6-digit code</label>
+                  <input class="app-input" id="tf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="tf-code-hint" />
+                  <span class="form-hint" id="tf-code-hint" data-ar="يتغيّر الرمز كل 30 ثانية.">The code changes every 30 seconds.</span>
+                </div>
+                <div class="dialog-actions">
+                  <button class="btn btn-text" type="button" data-ar="رجوع">Back</button>
+                  <button class="btn btn-filled" type="button" data-ar="تحقّق">Verify</button>
+                </div>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Step 2 · Wrong code</span>
+              <div class="dialog-card max-w-full" role="dialog" aria-labelledby="tf-s2e-title">
+                <div class="dialog-head">
+                  <p class="dialog-step" data-ar="الخطوة 2 من 3">Step 2 of 3</p>
+                  <h3 class="dialog-title" id="tf-s2e-title" data-ar="أدخل الرمز">Enter the code</h3>
+                </div>
+                <p class="text-sm" data-ar="افتح التطبيق وأدخل الرمز الذي يعرضه لـ SouqCraft.">Open your app and enter the code it shows for SouqCraft.</p>
+                <div class="form-field">
+                  <label class="form-label" for="tf-code-e" data-ar="رمز من 6 أرقام">6-digit code</label>
+                  <input class="app-input" id="tf-code-e" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="481207" aria-invalid="true" aria-describedby="tf-code-e-error" />
+                  <p class="field-error" id="tf-code-e-error"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="رمز غير صحيح. تحقّق من التطبيق وحاول مرة أخرى.">Wrong code. Check your app and try again.</span></p>
+                </div>
+                <div class="dialog-actions">
+                  <button class="btn btn-text" type="button" data-ar="رجوع">Back</button>
+                  <button class="btn btn-filled" type="button" data-ar="تحقّق">Verify</button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The error replaces the hint. The code stays in the field, so a typo is easy to fix.</figcaption>
+            </figure>
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Step 3 · Save the recovery codes</span>
+              <div class="dialog-card max-w-full" role="dialog" aria-labelledby="tf-s3-title">
+                <div class="dialog-head">
+                  <p class="dialog-step" data-ar="الخطوة 3 من 3">Step 3 of 3</p>
+                  <h3 class="dialog-title" id="tf-s3-title" data-ar="احفظ رموز الاسترداد">Save your recovery codes</h3>
+                </div>
+                <p class="text-sm" data-ar="إذا فقدت هاتفك، يتيح لك كل رمز تسجيل الدخول مرة واحدة. احفظها في مكان آمن: لن تراها مرة أخرى.">If you lose your phone, each code lets you log in once. Keep them somewhere safe: you won't see them again.</p>
+                <ul class="recovery-codes" dir="ltr" aria-label="Recovery codes">
+                  <li>R52WB-996W5</li><li>TWN4P-H3248</li><li>9MQ2N-8VRVN</li><li>H9JPB-Y2XY7</li><li>VHDB6-8XD54</li>
+                  <li>G5FFQ-BY3WJ</li><li>N5G4N-CRQFP</li><li>8V43T-9XC49</li><li>5GBJR-F7FF8</li><li>TBVTR-4QR7N</li>
+                </ul>
+                <div class="recovery-actions">
+                  <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-content-copy" /></svg><span data-ar="نسخ">Copy</span></button>
+                  <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg><span data-ar="تنزيل">Download</span></button>
+                </div>
+                <div class="dialog-actions">
+                  <button class="btn btn-filled" type="button" data-ar="حفظتها">I saved them</button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The codes are the server's format (5 + 5 characters, no 0 / O or 1 / I). They read from left to right in Arabic too.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Step 1, phone 320px</span>
+              <div class="@container/page mx-auto w-full max-w-80">
+                <div class="dialog-card" role="dialog" aria-labelledby="tf-p1-title">
+                  <div class="dialog-head">
+                    <p class="dialog-step" data-ar="الخطوة 1 من 3">Step 1 of 3</p>
+                    <h3 class="dialog-title" id="tf-p1-title" data-ar="امسح رمز QR">Scan the QR code</h3>
+                  </div>
+                  <div class="setup-scan">
+                    <svg class="qr-code" viewBox="0 0 33 33" role="img" aria-label="QR code for your authenticator app"><use href="#qr-demo" /></svg>
+                    <div class="setup-key">
+                      <p data-ar="امسحه بتطبيق مصادقة مثل Google Authenticator أو Microsoft Authenticator.">Scan it with an authenticator app, like Google Authenticator or Microsoft Authenticator.</p>
+                      <p class="text-muted" data-ar="لا يمكنك المسح؟ اكتب هذا المفتاح في التطبيق.">Can't scan it? Type this key in the app.</p>
+                      <div class="copy-box">
+                        <span class="copy-box-value" dir="ltr">kq7m 2xvb p4nd hy6r t3wc 5gfa jzle q2ua</span>
+                        <button class="icon-btn" type="button" aria-label="Copy the key" data-copy-value><svg class="icon" aria-hidden="true"><use href="#i-content-copy" /></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="dialog-actions">
+                    <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                    <button class="btn btn-filled" type="button" data-ar="التالي">Next</button>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">320px (<code>w-xs</code>): the QR code above the key, the key on two lines.</figcaption>
+            </figure>
+          </div>
+          <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+            <!-- Demo QR code (not a real code). In the app it is an image made from the server's otpauth link -->
+            <symbol id="qr-demo" viewBox="0 0 33 33"><rect width="33" height="33" fill="#fff" /><path fill="#000" d="M4 4h7v1h-7zM12 4h2v1h-2zM15 4h1v1h-1zM17 4h2v1h-2zM20 4h1v1h-1zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h4v1h-4zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h4v1h-4zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM18 7h3v1h-3zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM16 8h2v1h-2zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM18 9h2v1h-2zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM12 11h3v1h-3zM19 11h1v1h-1zM6 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h5v1h-5zM26 12h3v1h-3zM5 13h2v1h-2zM12 13h3v1h-3zM17 13h5v1h-5zM23 13h4v1h-4zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h3v1h-3zM18 14h11v1h-11zM6 15h4v1h-4zM11 15h1v1h-1zM14 15h6v1h-6zM21 15h2v1h-2zM25 15h1v1h-1zM27 15h1v1h-1zM7 16h4v1h-4zM14 16h2v1h-2zM22 16h1v1h-1zM24 16h5v1h-5zM6 17h1v1h-1zM11 17h5v1h-5zM19 17h1v1h-1zM22 17h1v1h-1zM27 17h2v1h-2zM5 18h1v1h-1zM8 18h3v1h-3zM13 18h3v1h-3zM18 18h1v1h-1zM22 18h1v1h-1zM24 18h2v1h-2zM5 19h1v1h-1zM8 19h2v1h-2zM11 19h2v1h-2zM14 19h3v1h-3zM18 19h2v1h-2zM22 19h1v1h-1zM27 19h2v1h-2zM4 20h2v1h-2zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM18 20h7v1h-7zM13 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h2v1h-2zM4 22h7v1h-7zM13 22h1v1h-1zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h4v1h-4zM4 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h2v1h-2zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM14 24h2v1h-2zM17 24h8v1h-8zM26 24h1v1h-1zM28 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h2v1h-2zM16 25h1v1h-1zM20 25h3v1h-3zM24 25h3v1h-3zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h2v1h-2zM17 26h2v1h-2zM20 26h2v1h-2zM25 26h1v1h-1zM27 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM16 27h2v1h-2zM19 27h7v1h-7zM27 27h1v1h-1zM4 28h7v1h-7zM12 28h5v1h-5zM19 28h2v1h-2zM22 28h1v1h-1zM24 28h2v1h-2zM27 28h1v1h-1z" /></symbol>
+          </svg>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>two-factor-setup.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="two-factor-setup.css">/* "Step 1 of 3" above the title of each step */
+.dialog-head {
+  @apply flex flex-col gap-1;
+}
+
+.dialog-step {
+  @apply text-sm text-muted;
+}
+
+/* Step 1: the QR code, then the key for people who can't scan. Side by side from sm */
+.setup-scan {
+  @apply flex flex-col items-center gap-4 text-sm sm:flex-row sm:items-start;
+}
+
+/* The QR code is an image with its own white margin: it stays dark on white in dark mode, or apps can't read it */
+.qr-code {
+  @apply size-44 shrink-0 overflow-hidden rounded-md border border-outline-variant;
+}
+
+.setup-key {
+  @apply flex min-w-0 flex-col gap-2 self-stretch sm:flex-1;
+
+  /* The key wraps between its groups of 4: it must be read in full, never cut */
+  .copy-box-value {
+    @apply whitespace-normal;
+  }
+}
+
+/* Step 3: the 10 codes, 2 columns, on the copy box's tint */
+.recovery-codes {
+  @apply grid grid-cols-2 gap-x-6 gap-y-2 rounded-md border border-outline-variant bg-on-surface/5 p-4 font-mono text-sm;
+}
+
+.recovery-actions {
+  @apply flex flex-wrap gap-2;
+}</code></pre>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li><code>dialog.css</code> and <code>copy-box.css</code> are in section 08. The code input is the shared input, nothing added; <code>field-error</code> is on the <a class="underline" href="auth.html#two-factor-step">Log in page, section 10</a>.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="demo-section" id="two-factor-off">
+          <h2 class="demo-title">12 · Turn off, and new recovery codes</h2>
+          <p class="demo-lead">
+            Both open the shared confirmation dialog. Its design is <a class="underline" href="index.html#confirmation-dialog">Foundations 24</a>;
+            this page only gives its words.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example">
+              <span class="demo-label">Turn off</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Type:</b> danger</li>
+                <li><b>Icon:</b> <span>security</span></li>
+                <li><b>Title:</b> <span>Turn off two-factor authentication?</span></li>
+                <li><b>Message:</b> <span>You will log in with your password only. Enter a code from your app to confirm.</span></li>
+                <li><b>Field, under the message:</b> "6-digit code", the code input (Log in page, section 10). Wrong code: the field error "Wrong code. Check your app and try again." and the dialog stays open.</li>
+                <li><b>Buttons:</b> <span>Cancel, Turn off</span></li>
+                <li><b>After:</b> the row turns Off; the toast says "Two-factor authentication is off."</li>
+              </ul>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">New recovery codes</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Type:</b> normal</li>
+                <li><b>Icon:</b> <span>refresh</span></li>
+                <li><b>Title:</b> <span>Make new recovery codes?</span></li>
+                <li><b>Message:</b> <span>Your old codes stop working right away. You will see the new ones once.</span></li>
+                <li><b>Buttons:</b> <span>Cancel, Make new codes</span></li>
+                <li><b>After:</b> the dialog card of step 3 (section 11), without "Step 3 of 3": the 10 new codes, Copy, Download, I saved them.</li>
+              </ul>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>Turn off asks for a code, so a person at an open computer can't turn it off alone. The confirmation dialog needs a place for one field under its message (section 15).</li>
+            <li>New recovery codes asks no code: the user is logged in, and nothing gets weaker.</li>
+            <li>A new phone: Turn off, then Set up again. There is no separate "reset" button.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">13 · Phone</h2>
+          <p class="demo-lead">
+            The same page, 390px wide, with the same classes. A class with no prefix is the phone layout;
+            <code>sm:</code> and <code>lg:</code> change it on wider screens. Scroll inside the phone.
+          </p>
+          <div class="phone-row">
+            <div class="phone">
+              <div id="phone-screen" class="phone-screen"></div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Header</td><td>logo, notification bell, cart, menu</td><td></td><td>links (with Seller profile), theme, language, your initials</td></tr>
+                  <tr><td>Title</td><td>24px bold</td><td></td><td></td></tr>
+                  <tr><td>Settings tabs</td><td>four columns, icon above the word, no scroll</td><td></td><td>column, sticky under the header</td></tr>
+                  <tr><td>Profile and security forms</td><td>1 column</td><td>2 columns</td><td></td></tr>
+                  <tr><td>Preferences</td><td>full-width rows</td><td></td><td></td></tr>
+                  <tr><td>API keys</td><td>rows: icon, name, key, delete</td><td></td><td>Create button beside the title</td></tr>
+                  <tr><td>Two-factor row</td><td>the buttons go under the text</td><td>"Set up" beside the text</td><td></td></tr>
+                  <tr><td>Setup dialog</td><td>320px, QR code above the key</td><td>512px, QR code beside the key</td><td>672px from md</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 14 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">14 · Arabic</h2>
+          <p class="demo-lead">
+            Press العربية at the top: the page turns right to left, and the words change. The page's own text
+            does not change; only the design does.
+          </p>
+          <ol class="rules">
+            <li><b>Logical sides only.</b> <code>ms-</code>, <code>ps-</code>, <code>end-</code>, <code>text-start</code>, so the page flips with no extra CSS.</li>
+            <li><b>The switch and the eye button move.</b> They sit at the end edge, which is the left side in Arabic.</li>
+            <li><b>The tabs flip their order.</b> The first tab sits at the right edge. Each icon stays above its word.</li>
+            <li><b>Buttons don't wrap.</b> Arabic labels can be longer; <code>whitespace-nowrap</code> keeps each label on one line.</li>
+            <li><b>Codes are data, not words.</b> The key, the 6-digit code and the recovery codes are never translated. The key and the list of codes get <code>dir="ltr"</code>, so the groups and the 10 codes keep their order. The input gets no <code>dir</code>, like the email on the Log in page. Only their place moves: the copy button is at the end edge, the left side in Arabic.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 15 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">15 · Changes to today's files</h2>
+          <p class="demo-lead">
+            The account page exists (<code>features/settings</code>: the tabs and four panels). These are the differences between it and this design, and the text keys (en / fr / ar).
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Today</th><th>Change</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>settings.css</code></td><td><code>.settings-content</code>: <code>border-outline/30 rounded-2xl p-8</code></td><td><code>border-outline-variant rounded-lg</code></td><td>A token, not an opacity (Foundations 06). A card is <code>rounded-lg</code> (Foundations 14).</td></tr>
+                <tr><td><code>profile</code></td><td>camera badge: <code>add_a_photo</code>, icon 16px, <code>shadow-md</code></td><td><code>photo_camera</code>, icon 20, no shadow</td><td>Same camera icon and size as Foundations 21. It sits on the page, it does not float (Foundations 14).</td></tr>
+                <tr><td><code>profile</code></td><td>"Remove photo" is red with its own classes</td><td>the danger button (<code>.btn-danger</code>)</td><td>One destructive style (Foundations 25).</td></tr>
+                <tr><td><code>preferences</code></td><td>Language: a menu with the selection list. Theme: Dark and Light radios</td><td>Language: keep. Theme: Light, Dark, System. Add the notification switches</td><td>"System" follows the phone. Notifications: Modules A, C.</td></tr>
+                <tr><td><code>shared/directives</code></td><td>no switch</td><td>new shared class <code>switch</code> on a native checkbox</td><td>Same pattern as the checkbox: a native input with a class.</td></tr>
+                <tr><td><code>security</code></td><td>show / hide is a link with no <code>href</code> and no name</td><td>a <code>button type="button"</code> with <code>aria-label</code> "Show password"</td><td>A link without <code>href</code> can't get the keyboard focus (Foundations 16).</td></tr>
+                <tr><td><code>shared/components/button</code></td><td>outlined, filled, soft, text</td><td>new variant <code>danger</code> (<code>.btn-danger</code>)</td><td>Foundations 25: destructive, outlined in the error color.</td></tr>
+                <tr><td><code>api-keys</code></td><td>the delete button has no name; it turns red on hover</td><td><code>aria-label</code> "Delete API key Shop importer", then the confirmation dialog, danger type</td><td>A screen reader must say which key. Delete asks first (Foundations 24).</td></tr>
+                <tr><td><code>create-api-key-dialog</code></td><td>English text in the HTML</td><td>the <code>account.apiKeys.*</code> keys below</td><td>The page is in three languages.</td></tr>
+                <tr><td><code>public/icons</code></td><td>no <code>content_copy</code>, no <code>photo_camera</code></td><td>add both</td><td>Foundations 15, "Add a new icon".</td></tr>
+                <tr><td><code>security</code></td><td>the two-factor row: one state, the hint starts with "Off.", a soft Set up button</td><td>two states (section 10): the word Off / On, the codes left, outlined buttons, Turn off = danger</td><td>One filled button per section. The state is a word, not only a sentence.</td></tr>
+                <tr><td><code>security</code></td><td>no two-factor setup</td><td>new dialog, three steps (section 11), in the app's dialog card</td><td>Modules E: setup, QR code, verification, recovery codes.</td></tr>
+                <tr><td><code>shared/components/confirmation-dialog</code></td><td>title, message, two buttons</td><td>a place for one field under the message (Turn off asks for a code)</td><td>Section 12. Without the field, the dialog stays as it is.</td></tr>
+                <tr><td><code>public/icons</code></td><td>no <code>download</code></td><td>add <code>download</code></td><td>Download the recovery codes (Foundations 15).</td></tr>
+                <tr><td><code>header</code></td><td>the avatar is made 36px (<code>size-9</code>) in <code>.avatar-btn</code></td><td>the default avatar, 40px</td><td>One avatar, three sizes: 40, 64, 80 (Foundations 21).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>account.title</code></td><td>Profile and settings</td><td>Profil et paramètres</td><td>الملف الشخصي والإعدادات</td></tr>
+                <tr><td><code>account.apiKeys.create</code></td><td>Create API key</td><td>Créer une clé API</td><td>إنشاء مفتاح API</td></tr>
+                <tr><td><code>account.apiKeys.name</code></td><td>Name</td><td>Nom</td><td>الاسم</td></tr>
+                <tr><td><code>account.apiKeys.delete</code></td><td>Delete API key?</td><td>Supprimer la clé API ?</td><td>حذف مفتاح API؟</td></tr>
+                <tr><td><code>account.apiKeys.copyOnce</code></td><td>You won't see this key again. Copy it now and keep it somewhere safe.</td><td>Vous ne reverrez plus cette clé. Copiez-la maintenant et gardez-la en lieu sûr.</td><td>لن تظهر لك هذا المفتاح مرة أخرى. انسخه الآن واحفظه في مكان آمن.</td></tr>
+                <tr><td><code>account.apiKeys.empty</code></td><td>No API keys yet. Create one to connect an app.</td><td>Aucune clé API pour l'instant. Créez-en une pour connecter une application.</td><td>لا توجد مفاتيح API بعد. أنشئ مفتاحًا لربط تطبيق.</td></tr>
+                <tr><td><code>account.preferences.language</code></td><td>Language</td><td>Langue</td><td>اللغة</td></tr>
+                <tr><td><code>account.security.twoFactor</code></td><td>Two-factor authentication</td><td>Authentification à deux facteurs</td><td>المصادقة الثنائية</td></tr>
+                <tr><td><code>security.twoFactorOff</code> / <code>twoFactorOn</code></td><td>Off / On</td><td>Désactivée / Activée</td><td>معطّلة / مفعّلة</td></tr>
+                <tr><td><code>security.twoFactorDesc</code> (changed)</td><td>Ask for a code from an authenticator app when you log in.</td><td>Demander un code d'une application d'authentification à la connexion.</td><td>اطلب رمزًا من تطبيق المصادقة عند تسجيل الدخول.</td></tr>
+                <tr><td><code>security.twoFactorOnDesc</code> (the number is a parameter)</td><td>You enter a code from your app when you log in. 8 recovery codes left.</td><td>Vous saisissez un code de votre application à la connexion. Il reste 8 codes de récupération.</td><td>تُدخل رمزًا من تطبيقك عند تسجيل الدخول. تبقّى 8 رموز استرداد.</td></tr>
+                <tr><td><code>security.newRecoveryCodes</code></td><td>New recovery codes</td><td>Nouveaux codes de récupération</td><td>رموز استرداد جديدة</td></tr>
+                <tr><td><code>security.turnOff</code></td><td>Turn off</td><td>Désactiver</td><td>إيقاف</td></tr>
+                <tr><td><code>security.step</code> (two parameters)</td><td>Step 1 of 3</td><td>Étape 1 sur 3</td><td>الخطوة 1 من 3</td></tr>
+                <tr><td><code>security.scanTitle</code></td><td>Scan the QR code</td><td>Scannez le code QR</td><td>امسح رمز QR</td></tr>
+                <tr><td><code>security.scanText</code></td><td>Scan it with an authenticator app, like Google Authenticator or Microsoft Authenticator.</td><td>Scannez-le avec une application d'authentification, comme Google Authenticator ou Microsoft Authenticator.</td><td>امسحه بتطبيق مصادقة مثل Google Authenticator أو Microsoft Authenticator.</td></tr>
+                <tr><td><code>security.cantScan</code></td><td>Can't scan it? Type this key in the app.</td><td>Impossible de scanner ? Saisissez cette clé dans l'application.</td><td>لا يمكنك المسح؟ اكتب هذا المفتاح في التطبيق.</td></tr>
+                <tr><td><code>security.copyKey</code> (aria-label)</td><td>Copy the key</td><td>Copier la clé</td><td>نسخ المفتاح</td></tr>
+                <tr><td><code>security.next</code> / <code>back</code></td><td>Next / Back</td><td>Suivant / Retour</td><td>التالي / رجوع</td></tr>
+                <tr><td><code>security.codeTitle</code></td><td>Enter the code</td><td>Saisissez le code</td><td>أدخل الرمز</td></tr>
+                <tr><td><code>security.codeText</code></td><td>Open your app and enter the code it shows for SouqCraft.</td><td>Ouvrez votre application et saisissez le code affiché pour SouqCraft.</td><td>افتح التطبيق وأدخل الرمز الذي يعرضه لـ SouqCraft.</td></tr>
+                <tr><td><code>security.codeHint</code></td><td>The code changes every 30 seconds.</td><td>Le code change toutes les 30 secondes.</td><td>يتغيّر الرمز كل 30 ثانية.</td></tr>
+                <tr><td><code>security.recoveryTitle</code></td><td>Save your recovery codes</td><td>Gardez vos codes de récupération</td><td>احفظ رموز الاسترداد</td></tr>
+                <tr><td><code>security.recoveryText</code></td><td>If you lose your phone, each code lets you log in once. Keep them somewhere safe: you won't see them again.</td><td>Si vous perdez votre téléphone, chaque code permet de vous connecter une fois. Gardez-les en lieu sûr : vous ne les reverrez plus.</td><td>إذا فقدت هاتفك، يتيح لك كل رمز تسجيل الدخول مرة واحدة. احفظها في مكان آمن: لن تراها مرة أخرى.</td></tr>
+                <tr><td><code>security.copy</code> / <code>download</code> / <code>copied</code></td><td>Copy / Download / Copied</td><td>Copier / Télécharger / Copié</td><td>نسخ / تنزيل / تم النسخ</td></tr>
+                <tr><td><code>security.saved</code></td><td>I saved them</td><td>Je les ai gardés</td><td>حفظتها</td></tr>
+                <tr><td><code>security.turnOffTitle</code></td><td>Turn off two-factor authentication?</td><td>Désactiver l'authentification à deux facteurs ?</td><td>إيقاف المصادقة الثنائية؟</td></tr>
+                <tr><td><code>security.turnOffMessage</code></td><td>You will log in with your password only. Enter a code from your app to confirm.</td><td>Vous vous connecterez avec votre mot de passe seulement. Saisissez un code de votre application pour confirmer.</td><td>ستسجّل الدخول بكلمة المرور فقط. أدخل رمزًا من تطبيقك للتأكيد.</td></tr>
+                <tr><td><code>security.newCodesTitle</code></td><td>Make new recovery codes?</td><td>Créer de nouveaux codes de récupération ?</td><td>إنشاء رموز استرداد جديدة؟</td></tr>
+                <tr><td><code>security.newCodesMessage</code></td><td>Your old codes stop working right away. You will see the new ones once.</td><td>Vos anciens codes ne fonctionnent plus. Vous verrez les nouveaux une seule fois.</td><td>ستتوقف رموزك القديمة عن العمل فورًا. سترى الرموز الجديدة مرة واحدة.</td></tr>
+                <tr><td><code>security.makeNewCodes</code></td><td>Make new codes</td><td>Créer les codes</td><td>إنشاء الرموز</td></tr>
+                <tr><td><code>security.twoFactorOnToast</code> / <code>twoFactorOffToast</code></td><td>Two-factor authentication is on. / … is off.</td><td>L'authentification à deux facteurs est activée. / … désactivée.</td><td>تم تفعيل المصادقة الثنائية. / تم إيقاف المصادقة الثنائية.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!-- ================= 16 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">16 · Each section is a component</h2>
+          <p class="demo-lead">
+            The settings tabs and the four panels are separate Angular components. Each one has its own files, its own
+            input and output, and its own CSS region (sections 03 to 12). The page only places them and passes the user in.
+            Below, switch between them with the tabs: one component at a time, as on the page.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Section</th><th>Files</th><th>Uses</th></tr></thead>
+              <tbody>
+                <tr><td>3 Settings tabs</td><td><code>settings-tabs.css</code></td><td>tab role, one panel shown, icon above the word on phones, icon 20 + word on desktop</td></tr>
+                <tr><td>4 Profile</td><td><code>profile-form.css</code>, <code>avatar.css</code></td><td>the input, the button, camera icon button</td></tr>
+                <tr><td>5 Preferences</td><td><code>preferences.css</code></td><td>the switch, the radio, the input (language), <code>form-hint</code> (borrowed)</td></tr>
+                <tr><td>6 Security</td><td><code>security.css</code>, <code>two-factor.css</code></td><td>the input, the button, show / hide icon button, setting row (borrowed, 2FA), the danger button, the confirmation dialog (turn off, new codes)</td></tr>
+                <tr><td>Two-factor setup dialog</td><td><code>two-factor-setup.css</code>, <code>dialog.css</code>, <code>copy-box.css</code></td><td>the dialog card, the input, the button, the icon button, <code>field-error</code> and <code>form-hint</code> (borrowed), the toast. Opened by the Security component; the recovery-codes step is used again by "New recovery codes"</td></tr>
+                <tr><td>7 API keys</td><td><code>api-keys.css</code>, <code>copy-box.css</code>, <code>dialog.css</code></td><td>the create-key dialog (own), the confirmation dialog (shared), the danger button, <code>form-hint</code> (borrowed)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li>A component gets its data as an input and reports changes as outputs. It never reads another section.</li>
+            <li>Each one's styles come from its own CSS region and from the shared components: <code>btn</code>, <code>app-input</code>, <code>icon-btn</code>, <code>switch</code>.</li>
+            <li>Three classes are still borrowed across regions, and they should move to shared regions before the Angular build: the section frame (<code>settings-section</code>, <code>settings-head</code>, from <code>profile-page.css</code>, used by all four sections), <code>form-hint</code> (from <code>profile-form.css</code>, used by Preferences and API keys) and the setting row (from <code>preferences.css</code>, used by the 2FA row in Security).</li>
+            <li>The page is a shell: it places the components and passes the user in. Removing one component's markup changes nothing in the others.</li>
+          </ul>
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="flex flex-wrap gap-1" role="tablist" aria-label="Components">
+              <button class="settings-link active" type="button" role="tab" aria-selected="true" data-tab="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>Menu</button>
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="profile"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg>Profile</button>
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="preferences"><svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg>Preferences</button>
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="security"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Security</button>
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="api-keys"><svg class="icon" aria-hidden="true"><use href="#i-key" /></svg>API keys</button>
+            </div>
+            <figure class="demo-example" role="tabpanel" data-panel="menu">
+              <span class="demo-label">Settings tabs</span>
+              <div data-ui data-clone="3 Settings tabs"></div>
+            </figure>
+            <figure class="demo-example" role="tabpanel" data-panel="profile" hidden>
+              <span class="demo-label">Profile</span>
+              <div data-ui data-clone="4 Profile"></div>
+            </figure>
+            <figure class="demo-example" role="tabpanel" data-panel="preferences" hidden>
+              <span class="demo-label">Preferences</span>
+              <div data-ui data-clone="5 Preferences"></div>
+            </figure>
+            <figure class="demo-example" role="tabpanel" data-panel="security" hidden>
+              <span class="demo-label">Security</span>
+              <div data-ui data-clone="6 Security"></div>
+            </figure>
+            <figure class="demo-example" role="tabpanel" data-panel="api-keys" hidden>
+              <span class="demo-label">API keys</span>
+              <div data-ui data-clone="7 API keys"></div>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone (section 13): a copy of the page, in a 390px frame.
+      const phone = mock.cloneNode(true);
+      phone.removeAttribute("id");
+      phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      phone.querySelectorAll("[for]").forEach((el) => el.removeAttribute("for"));
+      phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+      document.getElementById("phone-screen").append(phone);
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        document.querySelectorAll("[data-ar-placeholder]").forEach((el) => {
+          el.dataset.enPlaceholder ??= el.placeholder;
+          el.placeholder = arabic ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top.
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+        if (target.matches("[data-toggle-password]")) {
+          const input = target.parentElement.querySelector("input");
+          input.type = input.type === "password" ? "text" : "password";
+          target.setAttribute("aria-label", input.type === "password" ? "Show password" : "Hide password");
+        }
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Copy buttons: a code block's button copies its code (data-copy); the key's icon button copies the key (data-copy-value)
+      async function copy(text, button) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          button.textContent = (await copy(code, button)) ? "Copied" : "Select the text to copy it";
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+      document.querySelectorAll("[data-copy-value]").forEach((button) =>
+        button.addEventListener("click", () => copy(button.closest(".copy-box").querySelector(".copy-box-value").textContent, button)),
+      );
+
+      // Components (section 16): each section is cloned into its card without ids, parts or shared radio names
+      document.querySelectorAll("[data-clone]").forEach((slot) => {
+        const copy = mock.querySelector(`[data-part="${slot.dataset.clone}"]`).cloneNode(true);
+        // A copy is a picture: no tabs, no panels, no hidden state
+        [copy, ...copy.querySelectorAll("*")].forEach((el) => {
+          ["data-part", "role", "data-tab", "data-panel", "aria-selected", "tabindex", "hidden"].forEach((name) => el.removeAttribute(name));
+        });
+        copy.querySelectorAll("[id], [data-part]").forEach((el) => {
+          el.removeAttribute("id");
+          el.removeAttribute("data-part");
+        });
+        copy.querySelectorAll("[for]").forEach((el) => el.removeAttribute("for"));
+        copy.querySelectorAll("[name]").forEach((el) => el.setAttribute("name", `${el.getAttribute("name")}-copy`));
+        slot.append(copy);
+      });
+
+      // Tabs: one panel at a time. A tablist and its panels share one [data-tabs] root, so the page,
+      // the phone copy and the gallery each switch on their own.
+      function selectTab(tab) {
+        const root = tab.closest("[data-tabs]");
+        root.querySelectorAll("[role='tab']").forEach((other) => {
+          const on = other === tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+          other.classList.toggle("active", on);
+        });
+        root.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+        });
+      }
+      document.addEventListener("click", (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (tab) selectTab(tab);
+      });
+      // Arrow keys move between tabs. In Arabic the right arrow goes back.
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest?.("[role='tab']");
+        if (!tab || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        const tabs = [...tab.parentElement.querySelectorAll("[role='tab']")];
+        const forward = (event.key === "ArrowRight") !== tab.matches(":dir(rtl)");
+        const next = tabs[(tabs.indexOf(tab) + (forward ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>

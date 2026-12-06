@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="orders.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#statuses">00 statuses</a>
+          <a href="#page">01 the pages</a>
+          <a href="#parts">02 parts</a>
+          <a href="#buyer-list">03 my orders</a>
+          <a href="#buyer-order">04 an order (buyer)</a>
+          <a href="#seller-list">05 sales</a>
+          <a href="#seller-order">06 a sale (seller)</a>
+          <a href="#actions">07 actions and empty lists</a>
+          <a href="#phone">08 phone</a>
+          <a href="#arabic">09 Arabic</a>
+          <a href="#changes">10 changes</a>
+          <a href="#components">11 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Orders</h1>
+          <p class="demo-lead">
+            Four pages: the buyer's orders and one order, the seller's sales and one sale. The data is skinet's order
+            (<code>Order</code>: date, address, delivery method, card, items, subtotal, discount, status) with the
+            per-seller split of Modules B: one order, one package per seller, each with its own status.
+          </p>
+          <ol class="rules">
+            <li><b>One order, one package per seller.</b> Each seller ships their own part, so the buyer sees each package with its own status and tracking.</li>
+            <li><b>Status is an icon and a word.</b> The same chip on every page, in five tones (section 00).</li>
+            <li><b>The buyer reads, the seller acts.</b> The buyer's pages are calm and complete. The seller's put what needs doing first: "To ship", and one "Mark as shipped" button.</li>
+            <li><b>A seller sees only their part.</b> Their items, their total, the buyer's name and address. Never the other sellers' items or the buyer's card.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 00 ================= -->
+        <section class="demo-section" id="statuses">
+          <h2 class="demo-title">00 · Statuses</h2>
+          <p class="demo-lead">
+            skinet's <code>OrderStatus</code> is about the payment (Pending, PaymentReceived, PaymentFailed, PaymentMismatch,
+            Refunded). A marketplace also needs each package's journey. Proposed: the order keeps the payment status; each
+            package gets Preparing → Shipped → Delivered, or Cancelled.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Chip</th><th>Tone</th><th>From</th><th>Means</th></tr></thead>
+              <tbody data-ui>
+                <tr><td><span class="status waiting"><svg class="icon" aria-hidden="true"><use href="#i-schedule" /></svg><span data-ar="بانتظار الدفع">Waiting for payment</span></span></td><td>waiting</td><td>order <code>Pending</code>, <code>PaymentMismatch</code></td><td>Stripe hasn't confirmed yet. Nothing to do.</td></tr>
+                <tr><td><span class="status failed"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="فشل الدفع">Payment failed</span></span></td><td>failed</td><td>order <code>PaymentFailed</code></td><td>The buyer must try another card.</td></tr>
+                <tr><td><span class="status active"><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><span data-ar="قيد التجهيز">Preparing</span></span></td><td>active</td><td>package, after <code>PaymentReceived</code></td><td>Paid. The seller packs it. For the seller: "To ship".</td></tr>
+                <tr><td><span class="status active"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="تم الشحن">Shipped</span></span></td><td>active</td><td>package, the seller's "Mark as shipped"</td><td>On its way, with a tracking number.</td></tr>
+                <tr><td><span class="status done"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="تم التسليم">Delivered</span></span></td><td>done</td><td>package, the carrier or the buyer</td><td>Finished.</td></tr>
+                <tr><td><span class="status closed"><svg class="icon" aria-hidden="true"><use href="#i-cancel" /></svg><span data-ar="أُلغي">Cancelled</span></span></td><td>closed</td><td>package, before it ships</td><td>Its part is refunded.</td></tr>
+                <tr><td><span class="status closed"><svg class="icon" aria-hidden="true"><use href="#i-credit-card" /></svg><span data-ar="تم الاسترداد">Refunded</span></span></td><td>closed</td><td>order <code>Refunded</code></td><td>The whole order was paid back.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">The order's own chip in a list is its most urgent part: Payment failed, else Waiting, else Preparing or Shipped if any package is, else Delivered.</p>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The pages</h2>
+          <p class="demo-lead">
+            Desktop width. The buttons below switch between the four pages; a click on an order or a sale opens it too.
+            Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Page">
+              <button type="button" role="tab" aria-selected="true" data-tab="my-orders" data-url="account/orders">Buyer · My orders</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="my-order" data-url="account/orders/1042">Buyer · Order #1042</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sales" data-url="sell/orders">Seller · Sales</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sale" data-url="sell/orders/1042">Seller · Sale #1042</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/account/orders</span></div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+                <div class="page-content">
+                  <!-- ================ Buyer: My orders ================ -->
+                  <div class="flex flex-col gap-6" role="tabpanel" data-panel="my-orders">
+                    <div class="orders-head" data-part="2 Title">
+                      <div>
+                        <h2 class="orders-title" data-ar="طلباتي">My orders</h2>
+                        <p class="orders-lead" data-ar="6 طلبات منذ مارس 2026">6 orders since March 2026</p>
+                      </div>
+                    </div>
+
+                    <div class="filter-chips" role="group" aria-label="Show" data-part="3 Filters" data-chips>
+                      <button class="filter-chip" type="button" aria-pressed="true"><span data-ar="الكل">All</span><span>6</span></button>
+                      <button class="filter-chip" type="button" aria-pressed="false"><span data-ar="قيد التنفيذ">In progress</span><span>2</span></button>
+                      <button class="filter-chip" type="button" aria-pressed="false"><span data-ar="تم التسليم">Delivered</span><span>3</span></button>
+                      <button class="filter-chip" type="button" aria-pressed="false"><span data-ar="أُلغي">Cancelled</span><span>1</span></button>
+                    </div>
+
+                    <ul class="order-list" data-part="4 Orders">
+                      <li class="order-card">
+                        <div class="flex flex-col gap-3">
+                          <div class="order-card-head">
+                            <h3 class="order-number"><a class="order-link" href="#" data-go="my-order"><span data-ar="الطلب">Order</span> #1042</a></h3>
+                            <span class="status active"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="تم شحن 1 من 2">1 of 2 shipped</span></span>
+                          </div>
+                          <p class="order-meta" data-ar="30 أكتوبر 2026 · 4 منتجات من بائعَين">30 Oct 2026 · 4 items from 2 sellers</p>
+                          <div class="thumbs" aria-hidden="true">
+                            <span class="thumb art-primary"><svg class="art"><use href="#art-headphones" /></svg></span>
+                            <span class="thumb art-muted"><svg class="art"><use href="#art-book" /></svg></span>
+                            <span class="thumb art-primary"><svg class="art"><use href="#art-shoe" /></svg></span>
+                          </div>
+                        </div>
+                        <div class="order-card-side">
+                          <span class="order-total">$170.00</span>
+                          <span class="text-sm font-medium text-primary" data-ar="عرض الطلب">View order</span>
+                        </div>
+                      </li>
+                      <li class="order-card">
+                        <div class="flex flex-col gap-3">
+                          <div class="order-card-head">
+                            <h3 class="order-number"><a class="order-link" href="#"><span data-ar="الطلب">Order</span> #1038</a></h3>
+                            <span class="status failed"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="فشل الدفع">Payment failed</span></span>
+                          </div>
+                          <p class="order-meta" data-ar="27 أكتوبر 2026 · منتج واحد">27 Oct 2026 · 1 item</p>
+                          <div class="thumbs" aria-hidden="true"><span class="thumb art-muted"><svg class="art"><use href="#art-phone" /></svg></span></div>
+                        </div>
+                        <div class="order-card-side">
+                          <span class="order-total">$325.00</span>
+                          <button class="btn btn-filled relative z-10 h-9" type="button"><svg class="icon" aria-hidden="true"><use href="#i-credit-card" /></svg><span data-ar="ادفع مجددًا">Pay again</span></button>
+                        </div>
+                      </li>
+                      <li class="order-card">
+                        <div class="flex flex-col gap-3">
+                          <div class="order-card-head">
+                            <h3 class="order-number"><a class="order-link" href="#"><span data-ar="الطلب">Order</span> #1017</a></h3>
+                            <span class="status done"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="تم التسليم">Delivered</span></span>
+                          </div>
+                          <p class="order-meta" data-ar="12 سبتمبر 2026 · 7 منتجات من 3 بائعين">12 Sep 2026 · 7 items from 3 sellers</p>
+                          <div class="thumbs" aria-hidden="true">
+                            <span class="thumb art-primary"><svg class="art"><use href="#art-teapot" /></svg></span>
+                            <span class="thumb art-muted"><svg class="art"><use href="#art-bowl" /></svg></span>
+                            <span class="thumb art-primary"><svg class="art"><use href="#art-ball" /></svg></span>
+                            <span class="thumb art-muted"><svg class="art"><use href="#art-bag" /></svg></span>
+                            <span class="thumb">+3</span>
+                          </div>
+                        </div>
+                        <div class="order-card-side">
+                          <span class="order-total">$212.40</span>
+                          <span class="text-sm font-medium text-primary" data-ar="عرض الطلب">View order</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- ================ Buyer: one order ================ -->
+                  <div role="tabpanel" data-panel="my-order" hidden>
+                    <a class="back-link" href="#" data-go="my-orders"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg><span data-ar="طلباتي">My orders</span></a>
+                    <div class="orders-head mt-2">
+                      <div>
+                        <h2 class="orders-title"><span data-ar="الطلب">Order</span> #1042</h2>
+                        <p class="orders-lead" data-ar="طُلب في 30 أكتوبر 2026 · مدفوع">Placed on 30 Oct 2026 · Paid</p>
+                      </div>
+                    </div>
+
+                    <div class="order-layout">
+                      <div class="order-main">
+                        <!-- Package 1: shipped -->
+                        <section class="package">
+                          <div class="package-head">
+                            <div class="package-seller">
+                              <span class="package-avatar" aria-hidden="true">A</span>
+                              <div class="flex min-w-0 flex-col">
+                                <h3 class="font-medium" data-ar="من عائشة">From Aicha</h3>
+                                <span class="text-xs text-muted" data-ar="الدار البيضاء · منتج واحد">Casablanca · 1 item</span>
+                              </div>
+                            </div>
+                            <span class="status active"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="تم الشحن">Shipped</span></span>
+                          </div>
+                          <ol class="timeline" aria-label="Progress">
+                            <li class="timeline-step done"><span class="timeline-dot"></span><span data-ar="مدفوع">Paid</span></li>
+                            <li class="timeline-step done"><span class="timeline-dot"></span><span data-ar="قيد التجهيز">Preparing</span></li>
+                            <li class="timeline-step current" aria-current="step"><span class="timeline-dot"></span><span data-ar="تم الشحن · 1 نوفمبر">Shipped · 1 Nov</span></li>
+                            <li class="timeline-step"><span class="timeline-dot"></span><span data-ar="تم التسليم">Delivered</span></li>
+                          </ol>
+                          <ul class="item-list">
+                            <li class="item-row">
+                              <span class="thumb art-primary"><svg class="art" aria-hidden="true"><use href="#art-shoe" /></svg></span>
+                              <span class="item-body"><a class="item-name hover:underline" href="#">Running shoes</a><span class="item-qty">1 × $60.00</span></span>
+                              <span class="item-price">$60.00</span>
+                            </li>
+                          </ul>
+                          <p class="package-note" dir="ltr"><svg class="icon text-muted" aria-hidden="true"><use href="#i-local-shipping" /></svg><span>UPS · 2–5 days ·</span><code>1Z999AA10123456784</code></p>
+                        </section>
+
+                        <!-- Package 2: preparing -->
+                        <section class="package">
+                          <div class="package-head">
+                            <div class="package-seller">
+                              <span class="package-avatar" aria-hidden="true">K</span>
+                              <div class="flex min-w-0 flex-col">
+                                <h3 class="font-medium" data-ar="من كريم">From Karim</h3>
+                                <span class="text-xs text-muted" data-ar="الرباط · 3 منتجات">Rabat · 3 items</span>
+                              </div>
+                            </div>
+                            <span class="status active"><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><span data-ar="قيد التجهيز">Preparing</span></span>
+                          </div>
+                          <ol class="timeline" aria-label="Progress">
+                            <li class="timeline-step done"><span class="timeline-dot"></span><span data-ar="مدفوع">Paid</span></li>
+                            <li class="timeline-step current" aria-current="step"><span class="timeline-dot"></span><span data-ar="قيد التجهيز">Preparing</span></li>
+                            <li class="timeline-step"><span class="timeline-dot"></span><span data-ar="تم الشحن">Shipped</span></li>
+                            <li class="timeline-step"><span class="timeline-dot"></span><span data-ar="تم التسليم">Delivered</span></li>
+                          </ol>
+                          <ul class="item-list">
+                            <li class="item-row">
+                              <span class="thumb art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></span>
+                              <span class="item-body"><a class="item-name hover:underline" href="#">Wireless noise-cancelling headphones</a><span class="item-qty">1 × $79.00</span></span>
+                              <span class="item-price">$79.00</span>
+                            </li>
+                            <li class="item-row">
+                              <span class="thumb art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></span>
+                              <span class="item-body"><a class="item-name hover:underline" href="#">Programming book</a><span class="item-qty">2 × $18.00</span></span>
+                              <span class="item-price">$36.00</span>
+                            </li>
+                          </ul>
+                          <div class="flex flex-wrap gap-2">
+                            <button class="btn h-9" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg><span data-ar="راسل كريم">Message Karim</span></button>
+                            <button class="btn btn-text h-9 text-error" type="button" data-ar="إلغاء هذا الجزء">Cancel this part</button>
+                          </div>
+                        </section>
+                      </div>
+
+                      <!-- Summary -->
+                      <aside class="order-aside">
+                        <section class="summary-card">
+                          <h3 class="summary-title" data-ar="الملخص">Summary</h3>
+                          <dl class="summary-lines">
+                            <div><dt data-ar="المنتجات (4)">Items (4)</dt><dd>$175.00</dd></div>
+                            <div><dt data-ar="التوصيل · UPS2">Delivery · UPS2</dt><dd>$5.00</dd></div>
+                            <div class="summary-discount"><dt data-ar="القسيمة SOUQ10">Coupon SOUQ10</dt><dd dir="ltr">−$10.00</dd></div>
+                            <div class="summary-total"><dt data-ar="المجموع">Total</dt><dd>$170.00</dd></div>
+                          </dl>
+                        </section>
+                        <section class="summary-card">
+                          <div class="info-block"><svg class="icon" aria-hidden="true"><use href="#i-credit-card" /></svg><div><p class="info-label" data-ar="الدفع">Payment</p><p class="info-text" dir="ltr">Visa •••• 4242 · 12/27</p></div></div>
+                          <div class="info-block"><svg class="icon" aria-hidden="true"><use href="#i-location-on" /></svg><div><p class="info-label" data-ar="التوصيل إلى">Delivery to</p><p class="info-text">Sara Benali<br />12 Rue Ibn Battouta<br />Casablanca 20250, Morocco</p></div></div>
+                        </section>
+                        <p class="text-center text-sm text-muted"><span data-ar="هل تحتاج إلى مساعدة؟">Need help?</span> <a class="font-medium text-primary hover:underline" href="#" data-ar="اتصل بنا">Contact us</a></p>
+                      </aside>
+                    </div>
+                  </div>
+
+                  <!-- ================ Seller: Sales ================ -->
+                  <div class="flex flex-col gap-6" role="tabpanel" data-panel="sales" hidden>
+                    <div class="orders-head">
+                      <div>
+                        <h2 class="orders-title" data-ar="المبيعات">Sales</h2>
+                        <p class="orders-lead" data-ar="الطلبات التي تتضمن منتجاتك.">The orders with your products in them.</p>
+                      </div>
+                    </div>
+
+                    <div class="stat-tiles">
+                      <div class="stat-tile"><span class="stat-label" data-ar="للشحن">To ship</span><span class="stat-value text-primary">2</span></div>
+                      <div class="stat-tile"><span class="stat-label" data-ar="في الطريق">On the way</span><span class="stat-value">5</span></div>
+                      <div class="stat-tile"><span class="stat-label" data-ar="هذا الشهر">This month</span><span class="stat-value">$1,240</span></div>
+                    </div>
+
+                    <div class="filter-chips" role="group" aria-label="Show" data-chips>
+                      <button class="filter-chip" type="button" aria-pressed="true"><span data-ar="للشحن">To ship</span><span>2</span></button>
+                      <button class="filter-chip" type="button" aria-pressed="false"><span data-ar="تم الشحن">Shipped</span><span>5</span></button>
+                      <button class="filter-chip" type="button" aria-pressed="false"><span data-ar="تم التسليم">Delivered</span><span>31</span></button>
+                      <button class="filter-chip" type="button" aria-pressed="false"><span data-ar="أُلغي">Cancelled</span><span>1</span></button>
+                      <button class="filter-chip" type="button" aria-pressed="false"><span data-ar="الكل">All</span><span>39</span></button>
+                    </div>
+
+                    <div class="sales-list">
+                      <div class="sales-row sales-row-head" aria-hidden="true">
+                        <span data-ar="الطلب">Order</span><span data-ar="التاريخ">Date</span><span data-ar="المشتري">Buyer</span><span data-ar="المنتجات">Items</span><span data-ar="مبلغك">Your total</span><span data-ar="الحالة">Status</span><span></span>
+                      </div>
+                      <div class="sales-row">
+                        <a class="order-link font-bold" href="#" data-go="sale">#1042</a>
+                        <span class="sales-cell-muted sales-wide-only" data-ar="30 أكتوبر 2026">30 Oct 2026</span>
+                        <span class="text-sm">Sara Benali</span>
+                        <span class="sales-cell-muted sales-wide-only">3</span>
+                        <span class="sales-total">$115.00</span>
+                        <span class="status active sales-status"><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><span data-ar="للشحن">To ship</span></span>
+                        <button class="btn btn-filled sales-action h-9" type="button" data-go="sale"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="شحن">Ship</span></button>
+                      </div>
+                      <div class="sales-row">
+                        <a class="order-link font-bold" href="#">#1040</a>
+                        <span class="sales-cell-muted sales-wide-only" data-ar="29 أكتوبر 2026">29 Oct 2026</span>
+                        <span class="text-sm">Youssef Alami</span>
+                        <span class="sales-cell-muted sales-wide-only">1</span>
+                        <span class="sales-total">$320.00</span>
+                        <span class="status active sales-status"><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><span data-ar="للشحن">To ship</span></span>
+                        <button class="btn btn-filled sales-action h-9" type="button"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="شحن">Ship</span></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ================ Seller: one sale ================ -->
+                  <div role="tabpanel" data-panel="sale" hidden>
+                    <a class="back-link" href="#" data-go="sales"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg><span data-ar="المبيعات">Sales</span></a>
+                    <div class="orders-head mt-2">
+                      <div>
+                        <h2 class="orders-title"><span data-ar="الطلب">Order</span> #1042</h2>
+                        <p class="orders-lead" data-ar="مدفوع في 30 أكتوبر 2026 · جزؤك فقط">Paid on 30 Oct 2026 · your part only</p>
+                      </div>
+                      <span class="status active"><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><span data-ar="للشحن">To ship</span></span>
+                    </div>
+
+                    <div class="order-layout">
+                      <div class="order-main">
+                        <section class="package">
+                          <h3 class="font-bold" data-ar="المنتجات المطلوب شحنها">Items to ship</h3>
+                          <ul class="item-list">
+                            <li class="item-row">
+                              <span class="thumb art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></span>
+                              <span class="item-body"><span class="item-name">Wireless noise-cancelling headphones</span><span class="item-qty">1 × $79.00</span></span>
+                              <span class="item-price">$79.00</span>
+                            </li>
+                            <li class="item-row">
+                              <span class="thumb art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></span>
+                              <span class="item-body"><span class="item-name">Programming book</span><span class="item-qty">2 × $18.00</span></span>
+                              <span class="item-price">$36.00</span>
+                            </li>
+                          </ul>
+                          <p class="package-note"><svg class="icon text-muted" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="اختار المشتري UPS2 · من 2 إلى 5 أيام">The buyer chose UPS2 · 2–5 days</span></p>
+                        </section>
+
+                        <section class="package">
+                          <h3 class="font-bold" data-ar="الشحن إلى">Ship to</h3>
+                          <div class="info-block"><svg class="icon" aria-hidden="true"><use href="#i-location-on" /></svg><div><p class="info-label">Sara Benali</p><p class="info-text">12 Rue Ibn Battouta<br />Casablanca 20250, Morocco</p></div></div>
+                          <div><button class="btn h-9" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg><span data-ar="راسل سارة">Message Sara</span></button></div>
+                        </section>
+                      </div>
+
+                      <aside class="order-aside">
+                        <section class="summary-card">
+                          <h3 class="summary-title" data-ar="جزؤك">Your part</h3>
+                          <dl class="summary-lines">
+                            <div><dt data-ar="المنتجات (3)">Items (3)</dt><dd>$115.00</dd></div>
+                            <div class="summary-total"><dt data-ar="تحصل على">You receive</dt><dd>$115.00</dd></div>
+                          </dl>
+                          <p class="text-xs text-muted" data-ar="دفع المشتري عبر Stripe في 30 أكتوبر. لا ترى بطاقته.">The buyer paid with Stripe on 30 Oct. You don't see their card.</p>
+                        </section>
+                        <section class="summary-card">
+                          <button class="btn btn-filled w-full" type="button"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="تأكيد الشحن">Mark as shipped</span></button>
+                          <button class="btn btn-danger w-full" type="button" data-ar="إلغاء واسترداد">Cancel and refund</button>
+                          <p class="text-xs text-muted" data-ar="يمكنك الإلغاء قبل الشحن فقط. يُرد المبلغ إلى المشتري عن جزئك.">You can cancel only before it ships. The buyer gets your part back.</p>
+                        </section>
+                      </aside>
+                    </div>
+                  </div>
+                </div>
+
+{{FOOTER:5}}
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">The header shows the buyer, Sara. On the seller's pages, the seller (Karim) is signed in.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts the numbers on My orders.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header; the avatar menu has "My orders" and, for sellers, "Sales"</td><td></td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Title</b></td><td>The page and how many orders</td><td><code>Pagination.count</code></td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Filters</b></td><td>Show one kind of order, with counts</td><td>skinet's <code>OrderSpecParams</code> + a status filter</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Orders</b></td><td>Newest first, 10 a page, the shop's paginator below</td><td><code>GET /orders</code></td></tr>
+                <tr><td></td><td><b>Package</b></td><td>One seller's part: status, timeline, items, tracking, actions</td><td>per-seller split (Modules B, not built)</td></tr>
+                <tr><td></td><td><b>Summary</b></td><td>Money, card, address</td><td><code>subtotal</code>, <code>shippingPrice</code>, <code>discount</code>, <code>total</code>, <code>paymentSummary</code>, <code>shippingAddress</code></td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Footer</b></td><td>The shared footer</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="buyer-list">
+          <h2 class="demo-title">03 · My orders (buyer)</h2>
+          <p class="demo-lead">
+            skinet shows a table: number, date, total, status. Here each order is a card with photos, because a buyer remembers
+            what they bought, not order numbers. The whole card opens the order.
+          </p>
+          <ul class="notes">
+            <li>The chip is the order's most urgent state (section 00). "1 of 2 shipped" when the packages differ.</li>
+            <li>A failed payment has its own filled button, "Pay again": the only thing in the list that needs the buyer.</li>
+            <li>Filters are toggle buttons (<code>aria-pressed</code>) with counts. They wrap on a phone; they never scroll.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>order-card.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="order-card.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>filter-chips.css · shared</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="filter-chips.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>orders-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="orders-page.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>status.css · shared/components/status</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="status.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="buyer-order">
+          <h2 class="demo-title">04 · An order (buyer)</h2>
+          <p class="demo-lead">
+            One card per seller's package, each with its timeline, items and tracking. The money, the card and the address are in
+            a summary beside them, which stays in view on desktop.
+          </p>
+          <ul class="notes">
+            <li>The timeline has four steps; done steps are filled, the current one has a ring and <code>aria-current="step"</code>, with its date.</li>
+            <li>The tracking number is <code>font-mono</code> and stays left to right in Arabic.</li>
+            <li>"Cancel this part" exists only while the package is Preparing. It opens the confirmation dialog (section 07).</li>
+            <li>The total is skinet's: <code>subtotal − discount + delivery</code>. The discount line is in the success color, with its coupon code.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>package.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="package.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>order-summary.css · shared/components/order-summary</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="order-summary.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="seller-list">
+          <h2 class="demo-title">05 · Sales (seller)</h2>
+          <p class="demo-lead">
+            The seller's page opens on "To ship": the orders waiting for them. Three numbers above say how the shop is doing. On
+            desktop the list has columns; on a phone each row becomes a small card (section 08).
+          </p>
+          <ul class="notes">
+            <li>A row shows the seller's part only: their items, their total, not the whole order's.</li>
+            <li>"Ship" in a row opens the sale. On "To ship" it is the only filled button per row, because shipping is the job.</li>
+            <li>The list is a set of rows in a grid, not a <code>&lt;table&gt;</code>, so it can turn into cards on a phone.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>sales-list.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="sales-list.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>stat-tiles.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="stat-tiles.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="seller-order">
+          <h2 class="demo-title">06 · A sale (seller)</h2>
+          <p class="demo-lead">
+            What to pack, where to send it, and the one button: Mark as shipped. The seller sees the buyer's name and address
+            (they need them to ship), never the card or the other sellers' items.
+          </p>
+          <ul class="notes">
+            <li>The same package, item and summary classes as the buyer's order.</li>
+            <li>Cancel and refund is outlined in red (Foundations 25), under the filled button, with a line that says when it is possible.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="actions">
+          <h2 class="demo-title">07 · Actions and empty lists</h2>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Seller · Mark as shipped</span>
+              <div class="dialog-panel">
+                <h3 class="dialog-title" data-ar="تأكيد شحن الطلب #1042">Mark order #1042 as shipped</h3>
+                <div class="form-field">
+                  <label class="form-label" for="trk" data-ar="رقم التتبع">Tracking number</label>
+                  <input class="app-input" id="trk" dir="ltr" placeholder="1Z999AA10123456784" />
+                  <p class="form-hint" data-ar="اختياري، لكنه يطمئن المشتري.">Optional, but it helps the buyer.</p>
+                </div>
+                <div class="dialog-actions">
+                  <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                  <button class="btn btn-filled" type="button" data-ar="تأكيد الشحن">Mark as shipped</button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The buyer gets a notification (Modules C) and the timeline moves to Shipped.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Buyer · Cancel a part</span>
+              <p class="text-sm">The shared confirmation dialog, danger type. Its design is <a class="underline" href="index.html#confirmation-dialog">Foundations 24</a>; this page only gives its words.</p>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Icon:</b> <span>cancel</span></li>
+                <li><b>Title:</b> <span data-ar="إلغاء جزء كريم؟">Cancel Karim's part?</span></li>
+                <li><b>Message:</b> <span data-ar="تُرد 115.00 دولار إلى بطاقتك خلال 5 إلى 10 أيام. جزء عائشة يبقى كما هو.">$115.00 goes back to your card in 5 to 10 days. Aicha's part stays as it is.</span></li>
+                <li><b>Buttons:</b> <span data-ar="الإبقاء عليه، إلغاء الجزء">Keep it, Cancel the part</span></li>
+              </ul>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Buyer · no orders yet</span>
+              <div class="empty-box">
+                <svg class="icon" aria-hidden="true"><use href="#i-receipt-long" /></svg>
+                <p class="font-bold" data-ar="لا توجد طلبات بعد">No orders yet</p>
+                <p class="text-sm text-muted" data-ar="ستظهر طلباتك هنا بعد الدفع.">Your orders show here after you pay.</p>
+                <a class="btn btn-filled" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="اذهب إلى المتجر">Go to the shop</span></a>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Seller · nothing to ship</span>
+              <div class="empty-box">
+                <svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg>
+                <p class="font-bold" data-ar="لا شيء للشحن">Nothing to ship</p>
+                <p class="text-sm text-muted" data-ar="شحنت كل الطلبات المدفوعة.">You've shipped every paid order.</p>
+                <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg><span data-ar="منتج جديد">New product</span></a>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">08 · Phone</h2>
+          <p class="demo-lead">The same pages, 390px wide. Switch with the buttons above the phone.</p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs justify-center" role="tablist" aria-label="Page on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="my-orders">My orders</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="my-order">Order</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sales">Sales</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sale">Sale</button>
+              </div>
+              <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Order card</td><td>photos, then total and "View order" on one line</td><td>total at the end of the card</td><td></td></tr>
+                  <tr><td>Order and sale</td><td>packages, then the summary</td><td></td><td>summary in a 352px column, sticky</td></tr>
+                  <tr><td>Timeline</td><td>four steps across, words under the dots</td><td></td><td></td></tr>
+                  <tr><td>Sales row</td><td>a card: number and status, buyer and total, Ship</td><td></td><td>seven columns</td></tr>
+                  <tr><td>Stat tiles</td><td>three across, smaller numbers</td><td>bigger numbers</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">09 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The timeline runs right to left</b>: Paid is on the right. Its lines use <code>start-1/2</code>, so they flip with no extra CSS.</li>
+            <li><b>The back arrow flips</b> (<code>flip-rtl</code>).</li>
+            <li><b>Numbers stay left to right</b>: order numbers, prices, the card, tracking (<code>dir="ltr"</code> on the tracking line).</li>
+            <li><b>Amounts stay at the end</b> of their line: <code>justify-between</code> puts them on the left in Arabic.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">10 · Changes to today's files</h2>
+          <p class="demo-lead">Nothing of this exists in ft_transcendence yet. skinet has <code>OrdersController</code>, the <code>Order</code> aggregate, <code>order.component</code> and <code>order-detailed</code> to start from.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>features/orders/</code> (buyer)</td><td><code>orders</code> on <code>account/orders</code>, <code>order-detail</code> on <code>account/orders/:id</code>; auth guard</td></tr>
+                <tr><td><code>features/sell/sales/</code> (seller)</td><td><code>sales</code> on <code>sell/orders</code>, <code>sale-detail</code> on <code>sell/orders/:id</code>; seller role guard</td></tr>
+                <tr><td>backend <code>Order</code></td><td>skinet's aggregate, plus <code>Package</code> (seller, status, tracking, items) for the per-seller split (Modules B)</td></tr>
+                <tr><td>backend endpoints</td><td><code>GET /orders</code>, <code>GET /orders/{id}</code> (skinet); new <code>GET /sales</code>, <code>POST /sales/{id}/ship</code>, <code>POST /orders/{id}/packages/{p}/cancel</code></td></tr>
+                <tr><td><code>shared/components/status</code></td><td>new: a status chip, icon + word + tone from one map</td></tr>
+                <tr><td><code>shared/components/order-summary</code></td><td>new (skinet has one): lines, total, card, address</td></tr>
+                <tr><td><code>layout/header</code></td><td>the avatar menu gets "My orders", and "Sales" for sellers</td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>receipt_long</code>, <code>local_shipping</code>, <code>inventory_2</code>, <code>schedule</code>, <code>credit_card</code>, <code>location_on</code>, <code>arrow_back</code>, <code>cancel</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>orders.title</code></td><td>My orders</td><td>Mes commandes</td><td>طلباتي</td></tr>
+                <tr><td><code>orders.order</code></td><td>Order #{{id}}</td><td>Commande n° {{id}}</td><td>الطلب #{{id}}</td></tr>
+                <tr><td><code>orders.status.waiting</code></td><td>Waiting for payment</td><td>En attente de paiement</td><td>بانتظار الدفع</td></tr>
+                <tr><td><code>orders.status.failed</code></td><td>Payment failed</td><td>Paiement refusé</td><td>فشل الدفع</td></tr>
+                <tr><td><code>orders.status.preparing</code></td><td>Preparing</td><td>En préparation</td><td>قيد التجهيز</td></tr>
+                <tr><td><code>orders.status.shipped</code></td><td>Shipped</td><td>Expédiée</td><td>تم الشحن</td></tr>
+                <tr><td><code>orders.status.delivered</code></td><td>Delivered</td><td>Livrée</td><td>تم التسليم</td></tr>
+                <tr><td><code>orders.status.cancelled</code></td><td>Cancelled</td><td>Annulée</td><td>أُلغي</td></tr>
+                <tr><td><code>orders.status.refunded</code></td><td>Refunded</td><td>Remboursée</td><td>تم الاسترداد</td></tr>
+                <tr><td><code>orders.payAgain</code></td><td>Pay again</td><td>Payer à nouveau</td><td>ادفع مجددًا</td></tr>
+                <tr><td><code>sales.title</code></td><td>Sales</td><td>Ventes</td><td>المبيعات</td></tr>
+                <tr><td><code>sales.toShip</code></td><td>To ship</td><td>À expédier</td><td>للشحن</td></tr>
+                <tr><td><code>sales.markShipped</code></td><td>Mark as shipped</td><td>Marquer comme expédiée</td><td>تأكيد الشحن</td></tr>
+                <tr><td><code>sales.cancelRefund</code></td><td>Cancel and refund</td><td>Annuler et rembourser</td><td>إلغاء واسترداد</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">11 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Used on</th></tr></thead>
+              <tbody>
+                <tr><td>Status chip</td><td>all four pages</td></tr>
+                <tr><td>Timeline</td><td>buyer's order</td></tr>
+                <tr><td>Order card</td><td>My orders</td></tr>
+                <tr><td>Package</td><td>both order pages</td></tr>
+                <tr><td>Summary</td><td>both order pages, checkout</td></tr>
+                <tr><td>Filters</td><td>My orders, Sales</td></tr>
+                <tr><td>Sales row</td><td>Sales</td></tr>
+                <tr><td>Ship dialog</td><td>a sale</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

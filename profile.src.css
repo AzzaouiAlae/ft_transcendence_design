@@ -1,0 +1,357 @@
+/* Source of profile.css. Don't edit profile.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./profile.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region settings-tabs.css */
+  /* Tabs: one panel at a time. Phones: four equal columns, so nothing scrolls. Desktop: a column that stays in view */
+  .settings-nav {
+    @apply grid grid-cols-4 gap-1 lg:sticky lg:top-24 lg:flex lg:flex-col lg:self-start;
+  }
+
+  /* Icon 20 (Foundations 15). Phone: the icon above the word. Desktop: the icon, then the word, 40px tall.
+     The active tab has the primary tint */
+  .settings-link {
+    --icon-size: 1.25rem;
+    @apply flex min-w-0 flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-xs font-medium hover:bg-on-surface/8 lg:h-10 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-0 lg:text-sm;
+
+    &.active {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  /* Phones: hidden, the panel says the count. Desktop: a badge at the end of the tab */
+  .settings-count {
+    @apply hidden ms-auto rounded-full bg-on-surface/8 px-2 text-xs lg:inline-block;
+  }
+  /* #endregion */
+
+  /* #region row-tabs.css */
+  /* Two or three settings tabs (Foundations 22) in a row, at every width:
+     the desktop sizes, no icon. Used by the Notifications and Following pages */
+  .row-tabs {
+    @apply flex gap-1;
+  }
+
+  /* 40px tall, the word, then the count (always shown, hidden at 0) */
+  .row-tab {
+    @apply h-10 flex-row justify-center gap-2 px-3 py-0 text-sm;
+
+    > .settings-count {
+      @apply ms-0 inline-block tabular-nums;
+    }
+  }
+  /* #endregion */
+
+  /* #region profile-page.css */
+  .settings-page-title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  .settings-layout {
+    @apply grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-12;
+  }
+
+  .settings-body {
+    @apply flex min-w-0 flex-col gap-12;
+  }
+
+  .settings-section {
+    @apply flex scroll-mt-24 flex-col gap-6;
+  }
+
+  .settings-head {
+    @apply flex flex-wrap items-end justify-between gap-4;
+  }
+
+  .settings-title {
+    @apply text-xl font-bold tracking-tight;
+  }
+
+  .settings-lead {
+    @apply max-w-prose text-sm text-muted;
+  }
+  /* #endregion */
+
+  /* #region avatar.css */
+  .avatar-row {
+    @apply flex flex-wrap items-center gap-5;
+  }
+
+  .avatar-wrap {
+    @apply relative shrink-0;
+  }
+
+  /* One avatar, three sizes, like the shared avatar in the app:
+     40 (header, lists), 64 (cards), 80 (account page) */
+  .avatar {
+    @apply flex size-10 shrink-0 select-none items-center justify-center rounded-full bg-primary font-medium text-on-primary;
+
+    &.md {
+      @apply size-16 text-xl;
+    }
+
+    &.lg {
+      @apply size-20 text-4xl;
+    }
+  }
+
+  /* Icon button on the photo's corner. The ring is the page color, so it cuts into the photo */
+  .avatar-edit {
+    --icon-size: 1.25rem;
+    @apply absolute -end-1 -bottom-1 flex size-9 cursor-pointer items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface hover:bg-on-surface/8;
+  }
+  /* #endregion */
+
+  /* #region profile-form.css */
+  .form-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .form-wide {
+    @apply sm:col-span-2;
+  }
+
+  .form-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply text-sm font-medium;
+  }
+
+  .form-hint {
+    --icon-size: 1rem;
+    @apply flex items-center gap-1 text-xs text-muted;
+  }
+
+  .form-actions {
+    @apply flex flex-wrap items-center justify-end gap-3 pt-2;
+  }
+
+  /* The show / hide button sits inside the input's end edge */
+  .password-field {
+    @apply relative;
+
+    .app-input {
+      @apply pe-12;
+    }
+  }
+
+  .password-toggle {
+    @apply absolute end-1 top-1/2 -translate-y-1/2;
+  }
+  /* #endregion */
+
+  /* #region switch.css */
+  /* Shared class: a native checkbox with role="switch". The thumb is placed from the
+     start edge, so Arabic flips it with no extra CSS. */
+  .switch {
+    @apply relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-outline bg-transparent transition-colors
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+    disabled:cursor-not-allowed disabled:opacity-50;
+
+    &::before {
+      @apply absolute start-0.5 top-1/2 size-4 -translate-y-1/2 rounded-full bg-outline transition-all content-[''];
+    }
+
+    &:checked {
+      @apply border-primary bg-primary;
+    }
+
+    &:checked::before {
+      @apply start-[calc(100%_-_1.125rem)] bg-on-primary;
+    }
+  }
+  /* #endregion */
+
+  /* #region preferences.css */
+  .preference-list {
+    @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant;
+  }
+
+  .preference-row {
+    @apply flex min-h-14 items-center justify-between gap-4 px-4 py-3;
+  }
+
+  .preference-text {
+    @apply flex min-w-0 flex-col gap-0.5;
+  }
+
+  .preference-title {
+    @apply text-sm font-medium;
+  }
+
+  .choice-group {
+    @apply flex flex-wrap justify-end gap-x-5 gap-y-2;
+  }
+
+  .choice {
+    @apply flex cursor-pointer items-center gap-2 text-sm;
+
+    input {
+      @apply size-4 accent-primary;
+    }
+  }
+  /* #endregion */
+
+  /* #region api-keys.css */
+  .api-key-list {
+    @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant;
+  }
+
+  .api-key {
+    @apply flex items-center gap-4 px-4 py-3;
+  }
+
+  /* Icon 20 on a soft tile in the primary color */
+  .api-key-icon {
+    --icon-size: 1.25rem;
+    @apply flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary;
+  }
+
+  .api-key-body {
+    @apply flex min-w-0 flex-1 flex-col gap-0.5;
+  }
+
+  .api-key-name {
+    @apply truncate text-sm font-medium;
+  }
+
+  /* The key is masked: its prefix and its last characters only */
+  .api-key-value {
+    @apply truncate font-mono text-xs text-muted;
+  }
+
+  .api-key-meta {
+    @apply text-xs text-muted;
+  }
+
+  .api-key-empty {
+    @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center text-muted;
+  }
+  /* #endregion */
+
+  /* #region copy-box.css */
+  /* The full key, shown once right after it is created */
+  .copy-box {
+    @apply flex items-center gap-2 rounded-md border border-outline-variant bg-on-surface/5 ps-3 pe-1;
+  }
+
+  .copy-box-value {
+    @apply min-w-0 flex-1 truncate py-2 font-mono text-sm;
+  }
+  /* #endregion */
+
+  /* #region dialog.css */
+  /* The app's dialog card (styles.css): a border, no shadow. 320px on phones, 512px from sm, 672px from md */
+  .dialog-card {
+    @apply flex w-xs flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container p-6 sm:w-lg md:w-2xl;
+  }
+
+  .dialog-title {
+    @apply text-lg font-bold;
+  }
+
+  .dialog-actions {
+    @apply flex justify-end gap-2;
+  }
+  /* #endregion */
+
+  /* #region two-factor.css */
+  /* The two-factor row: a setting row (preferences.css). Its buttons go under the text when there is no room */
+  .two-factor-row {
+    @apply flex-wrap;
+  }
+
+  .two-factor-title {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  /* Off or On as a word, so the color is never the only sign. On = a met password rule (auth.html 08) */
+  .two-factor-status {
+    --icon-size: 1rem;
+    @apply inline-flex items-center gap-1 text-xs font-medium text-muted;
+
+    &.on {
+      @apply text-success;
+    }
+  }
+
+  .two-factor-actions {
+    @apply flex flex-wrap gap-2;
+  }
+  /* #endregion */
+
+  /* #region two-factor-setup.css */
+  /* "Step 1 of 3" above the title of each step */
+  .dialog-head {
+    @apply flex flex-col gap-1;
+  }
+
+  .dialog-step {
+    @apply text-sm text-muted;
+  }
+
+  /* Step 1: the QR code, then the key for people who can't scan. Side by side from sm */
+  .setup-scan {
+    @apply flex flex-col items-center gap-4 text-sm sm:flex-row sm:items-start;
+  }
+
+  /* The QR code is an image with its own white margin: it stays dark on white in dark mode, or apps can't read it */
+  .qr-code {
+    @apply size-44 shrink-0 overflow-hidden rounded-md border border-outline-variant;
+  }
+
+  .setup-key {
+    @apply flex min-w-0 flex-col gap-2 self-stretch sm:flex-1;
+
+    /* The key wraps between its groups of 4: it must be read in full, never cut */
+    .copy-box-value {
+      @apply whitespace-normal;
+    }
+  }
+
+  /* Step 3: the 10 codes, 2 columns, on the copy box's tint */
+  .recovery-codes {
+    @apply grid grid-cols-2 gap-x-6 gap-y-2 rounded-md border border-outline-variant bg-on-surface/5 p-4 font-mono text-sm;
+  }
+
+  .recovery-actions {
+    @apply flex flex-wrap gap-2;
+  }
+  /* #endregion */
+
+  /* #region button.css */
+  /* Destructive (Foundations 25): outlined in the error color. There is no on-error token yet,
+     so no filled red button */
+  .btn-danger {
+    @apply border-error text-error hover:bg-error/8;
+  }
+  /* #endregion */
+}

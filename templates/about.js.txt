@@ -1,0 +1,19 @@
+      // The header's About link (the fourth page link) is the current page.
+      document.querySelectorAll(".nav-links .nav-link:nth-child(4)").forEach((link) => {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      });
+
+      // Filter chips: one on at a time. The others' features step back.
+      window.onDesignClick = (target) => {
+        if (!target.matches(".filter-chip")) return;
+        const work = target.closest(".work");
+        const person = target.dataset.person;
+        work.querySelectorAll(".filter-chip").forEach((chip) => {
+          chip.setAttribute("aria-pressed", String(chip === target));
+        });
+        work.querySelectorAll(".arch-part").forEach((part) => {
+          const mine = part.dataset.people.split(" ").includes(person);
+          part.classList.toggle("faded", person !== "all" && !mine);
+        });
+      };

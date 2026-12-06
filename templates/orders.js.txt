@@ -1,0 +1,6 @@
+
+      // Filter chips: one on at a time in each group
+      window.onDesignClick = (target) => {
+        if (!target.matches(".filter-chip")) return;
+        target.parentElement.querySelectorAll(".filter-chip").forEach((chip) => chip.setAttribute("aria-pressed", String(chip === target)));
+      };

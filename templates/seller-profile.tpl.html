@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft seller profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="profile.css" rel="stylesheet" />
+    <link href="auth.css" rel="stylesheet" />
+    <link href="shop.css" rel="stylesheet" />
+    <link href="admin.css" rel="stylesheet" />
+    <link href="seller-profile.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#own">04 your own profile</a>
+          <a href="#states">05 no products, loading</a>
+          <a href="#follow">06 follow and online</a>
+          <a href="#export-import">07 export and import</a>
+          <a href="#phone">08 phone</a>
+          <a href="#arabic">09 Arabic</a>
+          <a href="#changes">10 changes</a>
+          <a href="#components">11 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Seller profile</h1>
+          <p class="demo-lead">
+            A suggestion, for the team to decide. A public page on <code>/sellers/:id</code>: who the seller is and what they sell.
+            Any user can sell (roles are only Admin and User), so every user has this page. Today the route doesn't exist.
+          </p>
+          <ol class="rules">
+            <li><b>A person, then their products.</b> Photo, name, since when, how many products. Then the products, as in the shop.</li>
+            <li><b>Nothing private.</b> Never the email, never the address. Only what the seller already shows on their products.</li>
+            <li><b>Nothing new.</b> The avatar (Foundations 21), the shop's product card, grid and pages. Only the head is new.</li>
+            <li><b>Your own page has two actions and a ⋮ menu.</b> "New product" (filled) opens the product form; "Edit profile" (outlined) opens the settings; ⋮ has Export and Import (section 07).</li>
+            <li><b>A visitor can follow.</b> One button, Follow or Following. The followers count and the online dot are in the head. Signed in only, like the whole page.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. The buttons below switch between a visitor (online seller, not followed), a visitor who follows, an
+            offline seller, the seller on their own page, a seller with no products (seen by a visitor, then by that seller), and
+            loading. Click Follow: it becomes Following. Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Who is looking">
+              <button type="button" role="tab" aria-selected="true" data-tab="visitor" data-url="sellers/7">A visitor</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="following" data-url="sellers/7">A visitor who follows</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="offline" data-url="sellers/7">The seller is offline</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="own" data-url="sellers/7">The seller, on their own page</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="empty" data-url="sellers/31">No products yet</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="own-empty" data-url="sellers/31">Your own page, no products</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="loading" data-url="sellers/7">Loading</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/sellers/7</span></div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+                <div class="page-content">
+                  <div class="seller-profile">
+                    <!-- 2 Seller: Aicha -->
+                    <section class="profile-head" role="tabpanel" data-panel="visitor following offline own" data-part="2 Seller">
+                      <span class="profile-avatar">
+                        <span class="avatar lg" aria-hidden="true">AB</span>
+                        <span class="online-dot" role="tabpanel" data-panel="visitor following own" aria-hidden="true"></span>
+                      </span>
+                      <div class="profile-head-text">
+                        <h1 class="profile-name">Aicha Benali</h1>
+                        <p class="profile-meta">
+                          <span data-ar="عضو منذ مارس 2026">Member since March 2026</span>
+                          <span aria-hidden="true">·</span>
+                          <span data-ar="24 منتجًا">24 products</span>
+                          <span aria-hidden="true">·</span>
+                          <span role="tabpanel" data-panel="visitor offline own" data-ar="128 متابِعًا">128 followers</span>
+                          <span role="tabpanel" data-panel="following" hidden data-ar="129 متابِعًا">129 followers</span>
+                          <span role="tabpanel" data-panel="visitor following own" aria-hidden="true">·</span>
+                          <span class="online" role="tabpanel" data-panel="visitor following own" data-ar="متصل الآن">Online</span>
+                        </p>
+                      </div>
+                      <div class="profile-actions" role="tabpanel" data-panel="visitor offline">
+                        <button class="btn follow-btn" type="button" data-go="following">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-add" />
+                          </svg>
+                          <span data-ar="متابعة">Follow</span>
+                        </button>
+                      </div>
+                      <div class="profile-actions" role="tabpanel" data-panel="following" hidden>
+                        <button class="btn follow-btn" type="button" data-go="visitor">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-check" />
+                          </svg>
+                          <span data-ar="تتم المتابعة">Following</span>
+                        </button>
+                      </div>
+                      <div class="profile-actions" role="tabpanel" data-panel="own" hidden>
+                        <a class="btn" href="#">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-edit" />
+                          </svg>
+                          <span data-ar="تعديل الملف الشخصي">Edit profile</span>
+                        </a>
+                        <a class="btn btn-filled" href="#">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-add" />
+                          </svg>
+                          <span data-ar="منتج جديد">New product</span>
+                        </a>
+                        <div class="app-menu">
+                          <button class="icon-btn" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-more-menu>
+                            <svg class="icon" aria-hidden="true">
+                              <use href="#i-more-vert" />
+                            </svg>
+                          </button>
+                          <div class="app-menu-panel" role="menu" aria-label="More actions" hidden>
+                            <button class="menu-row" type="button" role="menuitem">
+                              <svg class="icon menu-icon" aria-hidden="true">
+                                <use href="#i-download" />
+                              </svg>
+                              <span data-ar="تصدير بصيغة CSV">Export as CSV</span>
+                            </button>
+                            <button class="menu-row" type="button" role="menuitem">
+                              <svg class="icon menu-icon" aria-hidden="true">
+                                <use href="#i-download" />
+                              </svg>
+                              <span data-ar="تصدير بصيغة JSON">Export as JSON</span>
+                            </button>
+                            <hr class="divider my-1" />
+                            <button class="menu-row" type="button" role="menuitem" data-open-import>
+                              <svg class="icon menu-icon" aria-hidden="true">
+                                <use href="#i-cloud-upload" />
+                              </svg>
+                              <span data-ar="استيراد منتجات">Import products</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- 2 Seller: Omar, no products, offline -->
+                    <section class="profile-head" role="tabpanel" data-panel="empty own-empty" hidden>
+                      <span class="profile-avatar">
+                        <span class="avatar lg" aria-hidden="true">OT</span>
+                      </span>
+                      <div class="profile-head-text">
+                        <h1 class="profile-name">Omar Tazi</h1>
+                        <p class="profile-meta">
+                          <span data-ar="عضو منذ نوفمبر 2026">Member since November 2026</span>
+                          <span aria-hidden="true">·</span>
+                          <span data-ar="لا منتجات بعد">No products yet</span>
+                          <span aria-hidden="true">·</span>
+                          <span data-ar="0 متابِعين">0 followers</span>
+                        </p>
+                      </div>
+                      <div class="profile-actions" role="tabpanel" data-panel="empty" hidden>
+                        <button class="btn follow-btn" type="button">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-add" />
+                          </svg>
+                          <span data-ar="متابعة">Follow</span>
+                        </button>
+                      </div>
+                      <div class="profile-actions" role="tabpanel" data-panel="own-empty" hidden>
+                        <a class="btn" href="#">
+                          <svg class="icon" aria-hidden="true">
+                            <use href="#i-edit" />
+                          </svg>
+                          <span data-ar="تعديل الملف الشخصي">Edit profile</span>
+                        </a>
+                        <div class="app-menu">
+                          <button class="icon-btn" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" data-more-menu>
+                            <svg class="icon" aria-hidden="true">
+                              <use href="#i-more-vert" />
+                            </svg>
+                          </button>
+                          <div class="app-menu-panel" role="menu" aria-label="More actions" hidden>
+                            <button class="menu-row" type="button" role="menuitem" data-open-import>
+                              <svg class="icon menu-icon" aria-hidden="true">
+                                <use href="#i-cloud-upload" />
+                              </svg>
+                              <span data-ar="استيراد منتجات">Import products</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- 2 Seller: loading -->
+                    <div class="profile-head" role="tabpanel" data-panel="loading" hidden aria-busy="true" aria-label="Loading the seller">
+                      <div class="skeleton size-20 rounded-full"></div>
+                      <div class="profile-head-text gap-2">
+                        <div class="skeleton h-8 w-56 max-w-full"></div>
+                        <div class="skeleton h-4 w-48 max-w-full"></div>
+                      </div>
+                    </div>
+
+                    <!-- 3 Products -->
+                    <section class="profile-products" role="tabpanel" data-panel="visitor following offline own loading" data-part="3 Products">
+                      <h2 class="profile-products-title" data-ar="المنتجات">Products</h2>
+                      <div class="shop-results">
+                        <ul class="shop-grid" role="tabpanel" data-panel="visitor following offline">
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Smartphone, 128 GB</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$320.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$79.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Phone case</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$12.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Earbuds, charging case</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$45.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Phone repair guide</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$15.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Laptop sleeve</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$25.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Smartphone, 64 GB</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$210.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Studio headphones</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$120.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Camera bag</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$38.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Photography book</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$22.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Old phone, for parts</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$30.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Kids' headphones</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$18.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                        </ul>
+                        <ul class="shop-grid" role="tabpanel" data-panel="own" hidden>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Smartphone, 128 GB</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$320.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Wireless headphones</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$79.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Phone case</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$12.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Earbuds, charging case</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$45.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Phone repair guide</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$15.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Laptop sleeve</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$25.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Smartphone, 64 GB</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$210.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Studio headphones</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$120.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Camera bag</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$38.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Photography book</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$22.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Old phone, for parts</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$30.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                          <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></div><div class="product-info"><h3 class="product-name"><a class="product-link" href="#">Kids' headphones</a></h3><p class="product-seller">Aicha · Casablanca</p><p class="product-price">$18.00</p></div><a class="btn add-to-cart-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل">Edit</span></a></article></li>
+                        </ul>
+                        <ul class="shop-grid" role="tabpanel" data-panel="loading" hidden aria-busy="true" aria-label="Loading the products">
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                          <li class="skeleton-card"><div class="skeleton aspect-square w-full"></div><div class="skeleton h-4 w-4/5"></div><div class="skeleton h-3 w-1/2"></div><div class="skeleton h-11 w-full"></div></li>
+                        </ul>
+
+                        <!-- 4 Pages: the shop's paginator -->
+                        <div class="pager" role="tabpanel" data-panel="visitor following offline own" data-part="4 Pages">
+                          <p class="pager-range" data-ar="1 – 12 من 24">1 – 12 of 24</p>
+                          <nav class="pager-pages" aria-label="Pages">
+                            <button class="icon-btn" type="button" aria-label="Previous page" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-left" /></svg></button>
+                            <button class="pager-page" type="button" aria-label="Page 1 of 2" aria-current="page">1</button>
+                            <button class="pager-page" type="button" aria-label="Page 2 of 2">2</button>
+                            <span class="pager-compact" data-ar="الصفحة 1 من 2">Page 1 of 2</span>
+                            <button class="icon-btn" type="button" aria-label="Next page"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
+                          </nav>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- 3 Products: none -->
+                    <div class="empty-state" role="tabpanel" data-panel="empty" hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg>
+                      <h2 class="empty-title" data-ar="لا منتجات بعد">No products yet</h2>
+                      <p class="empty-lead" data-ar="لم يعرض هذا البائع أي منتج للبيع بعد.">This seller has nothing for sale yet.</p>
+                      <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="اذهب إلى المتجر">Go to the shop</span></a>
+                    </div>
+
+                    <!-- 3 Products: none, your own page -->
+                    <div class="empty-state" role="tabpanel" data-panel="own-empty" hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg>
+                      <h2 class="empty-title" data-ar="لا منتجات بعد">No products yet</h2>
+                      <p class="empty-lead" data-ar="ما تبيعه يظهر هنا، للجميع.">What you sell shows here, for everyone.</p>
+                      <a class="btn btn-filled" href="#"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg><span data-ar="منتج جديد">New product</span></a>
+                    </div>
+                  </div>
+                </div>
+
+{{FOOTER:5}}
+              </div>
+            </div>
+          </div>
+          <dialog class="demo-dialog" aria-labelledby="imp-live-title" data-ui data-import-dialog>
+            <div class="dialog-card max-w-full" role="dialog" aria-labelledby="imp-live-title">
+              <h3 class="dialog-title" id="imp-live-title" data-ar="استيراد منتجات">Import products</h3>
+              <p class="text-sm" data-ar="أضف منتجات كثيرة دفعة واحدة من ملف ZIP واحد. كل منتج فيه يصبح منتجًا جديدًا في متجرك.">Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.</p>
+              <ul class="import-help">
+                <li data-ar="products.csv أو products.json: منتج واحد في كل سطر">products.csv or products.json: one product per row</li>
+                <li data-ar="مجلد images: من 1 إلى 5 صور لكل منتج">an images folder: 1 to 5 photos for each product</li>
+                <li data-ar="500 منتج و100 ميغابايت على الأكثر">500 products and 100 MB at most</li>
+                <li data-ar="استيراد الملف نفسه مرتين يضيف المنتجات مرتين.">Importing the same file twice adds the products twice.</li>
+              </ul>
+              <p class="text-sm text-muted" data-ar="صدّر منتجاتك أولًا لتحصل على ملف بالصيغة الصحيحة.">Export your products first to get a file in the right format.</p>
+              <div class="form-field">
+                <div class="import-file">
+                  <label class="btn import-pick">
+                    <input class="sr-only" type="file" accept=".zip,application/zip" data-import-input />
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-attach-file" />
+                    </svg>
+                    <span data-ar="اختر ملف ZIP">Choose a ZIP file</span>
+                  </label>
+                  <p class="import-file-none" data-ar="لم يتم اختيار ملف" data-import-name>No file chosen</p>
+                </div>
+              </div>
+              <div class="dialog-actions">
+                <button class="btn btn-text" type="button" data-close-dialog data-ar="إلغاء">Cancel</button>
+                <button class="btn btn-filled" type="button" disabled data-import-submit data-ar="استيراد">Import</button>
+              </div>
+            </div>
+          </dialog>
+          <p class="demo-caption">The header shows Sara, signed in. On "The seller, on their own page", Aicha is signed in; on "Your own page, no products", Omar is. On your own page the header's Seller profile link is the current one. Omar is offline: no dot, no "Online". The drawings stand in for the seller's photos.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts the numbers on the page.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header</td><td></td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Seller</b></td><td>Who sells: photo, name, since when, how many products, followers, online. A visitor: Follow or Following. Own page: Edit profile, New product, ⋮ (Export as CSV, Export as JSON, Import products)</td><td><code>GET /api/sellers/{id}</code>: <code>id</code>, <code>displayName</code>, <code>avatarUrl</code>, <code>memberSince</code>, <code>productCount</code>, <code>followerCount</code>, <code>isFollowing</code>. Online: the hub's list of online user ids. ⋮: <code>GET /api/products/export?format=csv|json</code>, <code>POST /api/products/import</code> (section 07)</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Products</b></td><td>What they sell, the shop's cards, newest first, 12 a page</td><td><code>GET /api/products?sellerId={id}&amp;pageIndex=1&amp;pageSize=12</code></td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Pages</b></td><td>The shop's paginator. Hidden when everything fits on one page</td><td><code>Pagination.count</code></td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Footer</b></td><td>The shared footer</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">The name, the product names and prices come from the API: never translated. Only the page's own words are in en, fr and ar.</p>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">
+            One column, the page's usual width (1280px at most). The head, then the products. Nothing beside them: the grid needs
+            the whole width, as in the shop.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Size</th><th>From</th></tr></thead>
+              <tbody>
+                <tr><td>Avatar</td><td>80px, initials on <code>bg-primary</code> when there is no photo (the default avatar)</td><td><code>.avatar.lg</code>, Foundations 21</td></tr>
+                <tr><td>Name</td><td><code>text-2xl</code>, <code>text-3xl</code> from sm, bold. Wraps when long</td><td>like the shop title</td></tr>
+                <tr><td>Facts</td><td><code>text-sm text-muted</code>: "Member since March 2026 · 24 products · 128 followers · Online". "Online" in <code>text-success</code>, only while the seller is online</td><td></td></tr>
+                <tr><td>Online dot</td><td>14px, green, a 2px ring in the page color, on the avatar's bottom end corner (<code>end-1 bottom-1</code>: on the circle's edge)</td><td><code>.online-dot</code>, home.css</td></tr>
+                <tr><td>Follow button</td><td>a visitor: outlined, 44px, at least 144px wide (<code>sm:min-w-36</code>) so Follow and Following have one width. Phones: its own line, full width</td><td>shared button</td></tr>
+                <tr><td>Own page buttons</td><td>Edit profile (outlined) then New product (filled, + icon), 44px, <code>gap-2</code>, then the ⋮ menu button (40px, centered). At the end of the head; on phones their own line, full width: the two buttons share it, ⋮ keeps 40px at the end</td><td>shared button, shared icon button, the app's menu</td></tr>
+                <tr><td>Space</td><td>40px between the head and the products, 24px under the title</td><td>Foundations 13</td></tr>
+                <tr><td>Products</td><td>the shop grid (1 / 2 / 3 / 4 columns), 12 a page, the shop's pages</td><td>Shop page, <code>.shop-grid</code>, <code>.pager</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li>The month and year only: "Member since March 2026". The day says nothing to a buyer.</li>
+            <li>"24 products" is the number the grid pages through (the same query). 1 is "1 product", 0 is "No products yet".</li>
+            <li>"128 followers": 1 is "1 follower", 0 is "0 followers" (the number is always shown, so a new seller reads as new).</li>
+            <li>The card is the shop's card, unchanged, so its seller line repeats the name. One card everywhere is worth that.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>seller-profile.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="seller-profile.css"></code></pre>
+            </figure>
+          </div>
+          <p class="demo-caption">The avatar's CSS is in Foundations 21. The grid, the pages, the empty state and the skeleton are on the Shop page.</p>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="own">
+          <h2 class="demo-title">04 · Your own profile</h2>
+          <p class="demo-lead">The seller sees the page as buyers see it, with two buttons: New product and Edit profile. This page is where a seller adds and edits products.</p>
+          <ul class="notes">
+            <li>How you get here: the header's Seller profile link (signed in only, also in the phone menu), the home page's Start selling and the footer's Sell on SouqCraft (signed in). A new seller with no products gets here too, and sees the empty state.</li>
+            <li>"New product" is the filled button: adding a product is the main job here. It is a link to the product form, <code>/products/new</code>. One filled button per area (Home page, rules).</li>
+            <li>"Edit profile" stays outlined. It is a link to <code>/account/settings/profile</code>, not a form on this page: one place to edit a profile.</li>
+            <li>No products yet: the head shows only Edit profile, and the empty state has the filled New product. Never two New product buttons on one screen.</li>
+            <li>On their own products the card's button is "Edit" (same size, the edit icon), not "Add to cart". Same rule as the Product page, section 06: your own product is not for sale to you. It opens the product form (<code>/products/42/edit</code>).</li>
+            <li>Your own page has no Follow button: you can't follow yourself. It shows your followers count and your online dot like any page.</li>
+            <li>After New product: the ⋮ menu with Export as CSV, Export as JSON and Import products (section 07). With no products, only Import products.</li>
+            <li>The page knows it is yours when the signed-in user's id is the page's id.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="states">
+          <h2 class="demo-title">05 · No products, loading, not found</h2>
+          <p class="demo-lead">Both "no products" pages are tabs in 01: a visitor's ("Go to the shop", outlined) and your own ("New product", filled).</p>
+          <figure class="demo-example">
+              <span class="demo-label">Rules</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>No products:</b> the head stays, the empty state takes the grid's place, no pages. Your own page: the empty state's button is New product, the head keeps only Edit profile.</li>
+                <li><b>Loading:</b> a grey circle and two lines for the head, then the shop's 6 grey cards. Same sizes, so nothing jumps.</li>
+                <li><b>Unknown id:</b> the 404 page (Error pages). Never an empty profile.</li>
+                <li><b>A deleted user:</b> the same 404. Their products leave the shop with them.</li>
+              </ul>
+            </figure>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="follow">
+          <h2 class="demo-title">06 · Follow and online status</h2>
+          <p class="demo-lead">
+            The subject's "Standard user management" module (IV.3): friends and online status. On a marketplace you follow a
+            shop, one way, with no request. The seller page is the only place with the Follow button and the online dot.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">The button: three moments</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button class="btn follow-btn" type="button">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-add" />
+                  </svg>
+                  <span data-ar="متابعة">Follow</span>
+                </button>
+                <button class="btn follow-btn" type="button">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg>
+                  <span data-ar="تتم المتابعة">Following</span>
+                </button>
+                <button class="btn follow-btn" type="button" disabled>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-add" />
+                  </svg>
+                  <span data-ar="متابعة">Follow</span>
+                </button>
+              </div>
+              <figcaption class="demo-caption">Follow · Following · while the request runs (disabled, Foundations 16)</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Online, offline</span>
+              <div class="flex items-center gap-6">
+                <span class="profile-avatar">
+                  <span class="avatar lg" aria-hidden="true">AB</span>
+                  <span class="online-dot" aria-hidden="true"></span>
+                </span>
+                <span class="profile-avatar">
+                  <span class="avatar lg" aria-hidden="true">OT</span>
+                </span>
+              </div>
+              <figcaption class="demo-caption">Online: the dot and the word "Online" in the facts. Offline: nothing (no grey dot, no "Offline")</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>Follow is outlined, with the <code>add</code> icon (Foundations 15). Click: the request, then "Following" with the <code>check</code> icon, and the count goes up by 1.</li>
+            <li>The reason: the word says the state, the icon says it too, and nothing depends on color.</li>
+            <li>"Following" is the same button: a click unfollows, with no confirmation. Following again is one click.</li>
+            <li>While the request runs, the button is disabled, so a double click sends one request. It fails: a toast, the button keeps its old state.</li>
+            <li>Follow and Following have one width (<code>sm:min-w-36</code>): the head does not jump when the word changes.</li>
+            <li>No button on your own page. A visitor who is not signed in never sees this page (auth guard).</li>
+            <li>The dot is <code>.online-dot</code> (home.css) on the avatar's corner, and the word "Online" says it too: never the color alone (Foundations 08).</li>
+            <li>Online comes from the realtime hub (signed in only): the list of online ids on connect, then "online" and "offline" events. It changes on the open page, with no reload.</li>
+            <li>Offline shows nothing. "Last seen" needs a stored time; not planned.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="export-import">
+          <h2 class="demo-title">07 · Export and import</h2>
+          <p class="demo-lead">
+            Your own page only. Export saves all your products in one ZIP file. Import adds the products of a ZIP file as new products.
+          </p>
+          <p class="demo-lead">
+            Try it in 01: "The seller, on their own page", then ⋮ and Import products.
+          </p>
+          <ul class="notes">
+            <li>The actions are in a ⋮ menu after New product: the app's menu (the notification ⋮ menu's look), rows from the user menu (<code>.menu-row</code>, h-12, text-base).</li>
+            <li>The reason: the head keeps one filled and one outlined button, and the phone line still fits. Export and import are rare jobs; a ⋮ "overflow" menu is the place for rare actions.</li>
+            <li>The ⋮ button is the shared round 40px icon button, <code>more_vert</code>, "More actions". It sits at the end, also on phones (Edit profile and New product share the rest of the line).</li>
+            <li>Rows: Export as CSV and Export as JSON (icon <code>download</code>), a line, Import products (icon <code>cloud_upload</code>).</li>
+            <li>The reason: two export rows, not a second dialog. One click picks the format.</li>
+            <li>No products: the menu has only Import products. Export is hidden, not disabled.</li>
+            <li>The reason: there is nothing to export, and a disabled row can't say why. Import is the useful job for a new seller.</li>
+            <li>A visitor never sees the ⋮ menu. The API answers 401 when you are logged out.</li>
+          </ul>
+            <div class="demo-grid">
+              <figure class="demo-example" data-ui>
+                <span class="demo-label">Your own page: the ⋮ menu, open</span>
+                <div class="flex min-h-56 items-start justify-end">
+                  <div class="profile-actions">
+                    <a class="btn" href="#">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-edit" />
+                      </svg>
+                      <span data-ar="تعديل الملف الشخصي">Edit profile</span>
+                    </a>
+                    <a class="btn btn-filled" href="#">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-add" />
+                      </svg>
+                      <span data-ar="منتج جديد">New product</span>
+                    </a>
+                    <div class="app-menu">
+                      <button class="icon-btn" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="true">
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu" aria-label="More actions">
+                        <button class="menu-row" type="button" role="menuitem">
+                          <svg class="icon menu-icon" aria-hidden="true">
+                            <use href="#i-download" />
+                          </svg>
+                          <span data-ar="تصدير بصيغة CSV">Export as CSV</span>
+                        </button>
+                        <button class="menu-row" type="button" role="menuitem">
+                          <svg class="icon menu-icon" aria-hidden="true">
+                            <use href="#i-download" />
+                          </svg>
+                          <span data-ar="تصدير بصيغة JSON">Export as JSON</span>
+                        </button>
+                        <hr class="divider my-1" />
+                        <button class="menu-row" type="button" role="menuitem">
+                          <svg class="icon menu-icon" aria-hidden="true">
+                            <use href="#i-cloud-upload" />
+                          </svg>
+                          <span data-ar="استيراد منتجات">Import products</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">Edit profile, New product, then ⋮. Its rows: Export as CSV, Export as JSON, a line, Import products.</figcaption>
+              </figure>
+              <figure class="demo-example" data-ui>
+                <span class="demo-label">Your own page, no products</span>
+                <div class="flex min-h-32 items-start justify-end">
+                  <div class="profile-actions">
+                    <a class="btn" href="#">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-edit" />
+                      </svg>
+                      <span data-ar="تعديل الملف الشخصي">Edit profile</span>
+                    </a>
+                    <div class="app-menu">
+                      <button class="icon-btn" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="true">
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-more-vert" />
+                        </svg>
+                      </button>
+                      <div class="app-menu-panel" role="menu" aria-label="More actions">
+                        <button class="menu-row" type="button" role="menuitem">
+                          <svg class="icon menu-icon" aria-hidden="true">
+                            <use href="#i-cloud-upload" />
+                          </svg>
+                          <span data-ar="استيراد منتجات">Import products</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">Nothing to export: the menu has only Import products. New product is in the empty state.</figcaption>
+              </figure>
+              <figure class="demo-example demo-wide" data-ui>
+                <span class="demo-label">Export: while the ZIP is built</span>
+                <div class="flex justify-end pb-7">
+                  <div class="profile-actions">
+                    <a class="btn" href="#">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-edit" />
+                      </svg>
+                      <span data-ar="تعديل الملف الشخصي">Edit profile</span>
+                    </a>
+                    <a class="btn btn-filled" href="#">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-add" />
+                      </svg>
+                      <span data-ar="منتج جديد">New product</span>
+                    </a>
+                    <div class="app-menu">
+                      <button class="icon-btn" type="button" aria-label="Exporting products…" aria-busy="true" disabled>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                    <span class="export-status" role="status" aria-live="polite">
+                      <span data-ar="جارٍ تصدير المنتجات…">Exporting products…</span>
+                      <span dir="ltr">45%</span>
+                    </span>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">The ⋮ button shows the spinner and is disabled, with the progress below the buttons. Then the browser saves products-export.zip.</figcaption>
+              </figure>
+              <figure class="demo-example" data-ui>
+                <span class="demo-label">Import · no file yet</span>
+                <div class="dialog-card max-w-full" role="dialog" aria-labelledby="imp-a-title">
+                  <h3 class="dialog-title" id="imp-a-title" data-ar="استيراد منتجات">Import products</h3>
+                  <p class="text-sm" data-ar="أضف منتجات كثيرة دفعة واحدة من ملف ZIP واحد. كل منتج فيه يصبح منتجًا جديدًا في متجرك.">Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.</p>
+                  <ul class="import-help">
+                    <li data-ar="products.csv أو products.json: منتج واحد في كل سطر">products.csv or products.json: one product per row</li>
+                    <li data-ar="مجلد images: من 1 إلى 5 صور لكل منتج">an images folder: 1 to 5 photos for each product</li>
+                    <li data-ar="500 منتج و100 ميغابايت على الأكثر">500 products and 100 MB at most</li>
+                    <li data-ar="استيراد الملف نفسه مرتين يضيف المنتجات مرتين.">Importing the same file twice adds the products twice.</li>
+                  </ul>
+                  <p class="text-sm text-muted" data-ar="صدّر منتجاتك أولًا لتحصل على ملف بالصيغة الصحيحة.">Export your products first to get a file in the right format.</p>
+                  <div class="form-field">
+                    <div class="import-file">
+                      <label class="btn import-pick">
+                        <input class="sr-only" type="file" accept=".zip,application/zip" />
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-attach-file" />
+                        </svg>
+                        <span data-ar="اختر ملف ZIP">Choose a ZIP file</span>
+                      </label>
+                      <p class="import-file-none" data-ar="لم يتم اختيار ملف">No file chosen</p>
+                    </div>
+                  </div>
+                  <div class="dialog-actions">
+                    <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                    <button class="btn btn-filled" type="button" disabled data-ar="استيراد">Import</button>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">Import is disabled until a file is chosen.</figcaption>
+              </figure>
+              <figure class="demo-example" data-ui>
+                <span class="demo-label">Import · a file is chosen</span>
+                <div class="dialog-card max-w-full" role="dialog" aria-labelledby="imp-b-title">
+                  <h3 class="dialog-title" id="imp-b-title" data-ar="استيراد منتجات">Import products</h3>
+                  <p class="text-sm" data-ar="أضف منتجات كثيرة دفعة واحدة من ملف ZIP واحد. كل منتج فيه يصبح منتجًا جديدًا في متجرك.">Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.</p>
+                  <ul class="import-help">
+                    <li data-ar="products.csv أو products.json: منتج واحد في كل سطر">products.csv or products.json: one product per row</li>
+                    <li data-ar="مجلد images: من 1 إلى 5 صور لكل منتج">an images folder: 1 to 5 photos for each product</li>
+                    <li data-ar="500 منتج و100 ميغابايت على الأكثر">500 products and 100 MB at most</li>
+                    <li data-ar="استيراد الملف نفسه مرتين يضيف المنتجات مرتين.">Importing the same file twice adds the products twice.</li>
+                  </ul>
+                  <p class="text-sm text-muted" data-ar="صدّر منتجاتك أولًا لتحصل على ملف بالصيغة الصحيحة.">Export your products first to get a file in the right format.</p>
+                  <div class="form-field">
+                    <div class="import-file">
+                      <label class="btn import-pick">
+                        <input class="sr-only" type="file" accept=".zip,application/zip" />
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-attach-file" />
+                        </svg>
+                        <span data-ar="اختر ملف ZIP">Choose a ZIP file</span>
+                      </label>
+                      <p class="import-file-name">
+                        <bdi>products-export.zip</bdi>
+                        <span class="import-file-size" data-ar="4.2 ميغابايت">4.2 MB</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="dialog-actions">
+                    <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                    <button class="btn btn-filled" type="button" data-ar="استيراد">Import</button>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">The name (it ends with “…” when long) and the size.</figcaption>
+              </figure>
+              <figure class="demo-example" data-ui>
+                <span class="demo-label">Import · not a ZIP file</span>
+                <div class="dialog-card max-w-full" role="dialog" aria-labelledby="imp-c-title">
+                  <h3 class="dialog-title" id="imp-c-title" data-ar="استيراد منتجات">Import products</h3>
+                  <p class="text-sm" data-ar="أضف منتجات كثيرة دفعة واحدة من ملف ZIP واحد. كل منتج فيه يصبح منتجًا جديدًا في متجرك.">Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.</p>
+                  <ul class="import-help">
+                    <li data-ar="products.csv أو products.json: منتج واحد في كل سطر">products.csv or products.json: one product per row</li>
+                    <li data-ar="مجلد images: من 1 إلى 5 صور لكل منتج">an images folder: 1 to 5 photos for each product</li>
+                    <li data-ar="500 منتج و100 ميغابايت على الأكثر">500 products and 100 MB at most</li>
+                    <li data-ar="استيراد الملف نفسه مرتين يضيف المنتجات مرتين.">Importing the same file twice adds the products twice.</li>
+                  </ul>
+                  <p class="text-sm text-muted" data-ar="صدّر منتجاتك أولًا لتحصل على ملف بالصيغة الصحيحة.">Export your products first to get a file in the right format.</p>
+                  <div class="form-field">
+                    <div class="import-file">
+                      <label class="btn import-pick">
+                        <input class="sr-only" type="file" accept=".zip,application/zip" aria-invalid="true" aria-describedby="imp-c-error" />
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-attach-file" />
+                        </svg>
+                        <span data-ar="اختر ملف ZIP">Choose a ZIP file</span>
+                      </label>
+                      <p class="import-file-name">
+                        <bdi>photos.rar</bdi>
+                        <span class="import-file-size" data-ar="3.1 ميغابايت">3.1 MB</span>
+                      </p>
+                    </div>
+                    <p class="field-error" id="imp-c-error">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-error" />
+                      </svg>
+                      <span data-ar="اختر ملفًا بصيغة zip.">Choose a .zip file.</span>
+                    </p>
+                  </div>
+                  <div class="dialog-actions">
+                    <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                    <button class="btn btn-filled" type="button" disabled data-ar="استيراد">Import</button>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">Checked in the browser, before any upload. Over 100 MB: “The file is larger than 100 MB.”</figcaption>
+              </figure>
+              <figure class="demo-example" data-ui>
+                <span class="demo-label">Import · sending</span>
+                <div class="dialog-card max-w-full" role="dialog" aria-labelledby="imp-d-title">
+                  <h3 class="dialog-title" id="imp-d-title" data-ar="استيراد منتجات">Import products</h3>
+                  <p class="text-sm" data-ar="أضف منتجات كثيرة دفعة واحدة من ملف ZIP واحد. كل منتج فيه يصبح منتجًا جديدًا في متجرك.">Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.</p>
+                  <ul class="import-help">
+                    <li data-ar="products.csv أو products.json: منتج واحد في كل سطر">products.csv or products.json: one product per row</li>
+                    <li data-ar="مجلد images: من 1 إلى 5 صور لكل منتج">an images folder: 1 to 5 photos for each product</li>
+                    <li data-ar="500 منتج و100 ميغابايت على الأكثر">500 products and 100 MB at most</li>
+                    <li data-ar="استيراد الملف نفسه مرتين يضيف المنتجات مرتين.">Importing the same file twice adds the products twice.</li>
+                  </ul>
+                  <p class="text-sm text-muted" data-ar="صدّر منتجاتك أولًا لتحصل على ملف بالصيغة الصحيحة.">Export your products first to get a file in the right format.</p>
+                  <div class="form-field">
+                    <div class="import-file">
+                      <label class="btn import-pick">
+                        <input class="sr-only" type="file" accept=".zip,application/zip" disabled />
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-attach-file" />
+                        </svg>
+                        <span data-ar="اختر ملف ZIP">Choose a ZIP file</span>
+                      </label>
+                      <p class="import-file-name">
+                        <bdi>products-export.zip</bdi>
+                        <span class="import-file-size" data-ar="4.2 ميغابايت">4.2 MB</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="dialog-actions">
+                    <button class="btn btn-text" type="button" disabled data-ar="إلغاء">Cancel</button>
+                    <button class="btn btn-filled" type="button" disabled aria-busy="true">
+                      <span class="btn-spinner" aria-hidden="true"></span>
+                      <span data-ar="جارٍ الاستيراد…">Importing…</span>
+                    </button>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">Everything is disabled. Escape and the backdrop don't close the dialog.</figcaption>
+              </figure>
+              <figure class="demo-example demo-wide" data-ui>
+                <span class="demo-label">Import · the API says no</span>
+                <div class="dialog-card max-w-full" role="dialog" aria-labelledby="imp-e-title">
+                  <h3 class="dialog-title" id="imp-e-title" data-ar="استيراد منتجات">Import products</h3>
+                  <p class="text-sm" data-ar="أضف منتجات كثيرة دفعة واحدة من ملف ZIP واحد. كل منتج فيه يصبح منتجًا جديدًا في متجرك.">Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.</p>
+                  <ul class="import-help">
+                    <li data-ar="products.csv أو products.json: منتج واحد في كل سطر">products.csv or products.json: one product per row</li>
+                    <li data-ar="مجلد images: من 1 إلى 5 صور لكل منتج">an images folder: 1 to 5 photos for each product</li>
+                    <li data-ar="500 منتج و100 ميغابايت على الأكثر">500 products and 100 MB at most</li>
+                    <li data-ar="استيراد الملف نفسه مرتين يضيف المنتجات مرتين.">Importing the same file twice adds the products twice.</li>
+                  </ul>
+                  <p class="text-sm text-muted" data-ar="صدّر منتجاتك أولًا لتحصل على ملف بالصيغة الصحيحة.">Export your products first to get a file in the right format.</p>
+                  <div class="form-field">
+                    <div class="import-file">
+                      <label class="btn import-pick">
+                        <input class="sr-only" type="file" accept=".zip,application/zip" />
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-attach-file" />
+                        </svg>
+                        <span data-ar="اختر ملف ZIP">Choose a ZIP file</span>
+                      </label>
+                      <p class="import-file-name">
+                        <bdi>products-export.zip</bdi>
+                        <span class="import-file-size" data-ar="4.2 ميغابايت">4.2 MB</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="alert alert-error" role="alert">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-error" />
+                    </svg>
+                    <span dir="auto">Product row 3 must contain between 1 and 5 images.</span>
+                  </div>
+                  <div class="dialog-actions">
+                    <button class="btn btn-text" type="button" data-ar="إلغاء">Cancel</button>
+                    <button class="btn btn-filled" type="button" data-ar="استيراد">Import</button>
+                  </div>
+                </div>
+                <figcaption class="demo-caption">The API's text, as it comes. The file stays chosen; nothing was imported.</figcaption>
+              </figure>
+            </div>
+          <ul class="notes">
+            <li>Export: <code>GET /api/products/export?format=csv</code> (or <code>json</code>). It returns <code>products-export.zip</code>: <code>products.csv</code> or <code>products.json</code>, and an <code>images/</code> folder. Every product you own.</li>
+            <li>While it runs, the ⋮ button shows the button spinner (Log in page) and is disabled. Then the browser saves the file.</li>
+            <li>The reason: a big ZIP takes seconds; the spinner sits where you clicked, and a second click can't start a second export.</li>
+            <li>The progress (<code>Exporting products… 45%</code>, or loaded MB when total size is unknown) sits below <code>.profile-actions</code>, positioned absolutely at the end edge (<code>.export-status</code>).</li>
+            <li>The reason: the action buttons do not jump horizontally, and the products section below does not jump vertically.</li>
+            <li>Export fails (400): an error toast with the API's text (Foundations 19), for example "Product 'Phone case' must have between 1 and 5 images to export."</li>
+            <li>Import opens the app's dialog card (profile.css: border, no shadow). Title, one line, what the ZIP holds, a tip, the file, Cancel and Import.</li>
+            <li>The file picker is the shared outlined button around a hidden file input (<code>accept=".zip"</code>). After the choice: the name in a <code>bdi</code> and the size.</li>
+            <li>The reason: one ZIP, so no drop area. The native input keeps the keyboard and the screen reader working.</li>
+            <li>The browser checks the file before the upload: not a .zip, or over 100 MB, is a field error under the button (Log in page), and Import stays disabled.</li>
+            <li>Import: <code>POST /api/products/import</code>, multipart, field <code>File</code>. While it runs: Import shows the spinner and "Importing…"; Cancel and the picker are disabled.</li>
+            <li>The API says no (400): one sentence, shown in the alert (Log in page) above the buttons, as it comes. The dialog stays open and the file stays chosen.</li>
+            <li>It works (200, <code>importedCount</code>): the dialog closes, a success toast "12 products imported." (1: "1 product imported."), and the products load again, page 1.</li>
+            <li>The reason for the toast: the new products are on the page right after it; the count in the head goes up too.</li>
+            <li>The focus goes to "Choose a ZIP file" when the dialog opens, and back to ⋮ when it closes.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head">
+                <b>import-export.css</b>
+                <button class="btn copy-btn" type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre><code data-region="import-export.css"></code></pre>
+            </figure>
+          </div>
+          <p class="demo-caption">The menu, the rows, the dialog card, the alert, the field error and the spinner are not here: their pages own them (Home, Admin, Profile and settings, Log in and Register).</p>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">08 · Phone</h2>
+          <p class="demo-lead">The same page, 390px wide. Switch with the buttons above the phone.</p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs justify-center" role="tablist" aria-label="Page on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="visitor">Visitor</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="following">Following</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="offline">Offline</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="own">Own page</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="empty">No products</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="own-empty">Own, none</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="loading">Loading</button>
+              </div>
+              <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Head</td><td>avatar and name on one line, the buttons under them, full width (Follow alone; Edit profile and New product share the line, ⋮ 40px at the end)</td><td>the buttons at the end of the line</td><td></td></tr>
+                  <tr><td>Name</td><td>24px, wraps</td><td>30px</td><td></td></tr>
+                  <tr><td>Products</td><td>1 column</td><td>2 columns, 3 at md</td><td>4 columns</td></tr>
+                  <tr><td>Pages</td><td>arrows and "Page 1 of 2"</td><td>the page numbers</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">09 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The avatar is on the right</b>, the buttons on the left: the head is a flex row, so it flips with no extra CSS. New product stays the last one, on the far left.</li>
+            <li><b>The name is not translated</b>: it is data. It stays on the right like the rest of the head; no <code>dir="auto"</code> on it, or a Latin name would jump to the left.</li>
+            <li><b>The ⋮ menu opens on the left</b> (its end side, <code>inset-e-0</code>), under the button. Its icons stay on the row's start side, on the right.</li>
+            <li><b>The API's error text is English</b>: shown as it comes, in a <code>dir="auto"</code> span, so it reads left to right.</li>
+            <li><b>The pager's arrows flip</b> (<code>flip-rtl</code>), as in the shop.</li>
+            <li><b>The online dot</b> sits on the avatar's end corner: <code>end-1 bottom-1</code>, bottom left in Arabic.</li>
+            <li><b>The counts stay Latin digits</b> ("128 متابِعًا"), like every number on the site.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">10 · Changes to today's files</h2>
+          <p class="demo-lead">Nothing of this exists yet. Products already have an owner (<code>Product.OwnerId</code>).</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>app.routes.ts</code></td><td><code>sellers/:id</code>, signed in only (<code>authGuard</code>)</td></tr>
+                <tr><td><code>features/sellers/seller-profile</code></td><td>new page: the head, then the shop's product card, grid and paginator</td></tr>
+                <tr><td>backend <code>AppUser</code></td><td>new <code>CreatedAt</code> (for "Member since" and the admin's "Joined"); the avatar picture when the avatar endpoint exists</td></tr>
+                <tr><td>backend endpoints</td><td>new <code>GET /api/sellers/{id}</code>, public, returns <code>id</code>, <code>displayName</code> (first and last name), <code>pictureUrl</code>, <code>memberSince</code>, <code>productCount</code>. Never the email or the address. 404 when the id is unknown</td></tr>
+                <tr><td><code>ProductSpecParams</code></td><td>new <code>sellerId</code> filter on <code>GET /api/products</code></td></tr>
+                <tr><td>Product page, seller box (section 06)</td><td>the seller's name links to <code>/sellers/:id</code></td></tr>
+                <tr><td>Product page, "More from Karim" (section 01, part 7)</td><td>"See all" links to <code>/sellers/:id</code></td></tr>
+                <tr><td>Home page, "Meet the sellers" (part 5)</td><td>each card's name link (<code>.seller-link</code>, it covers the card) goes to <code>/sellers/:id</code></td></tr>
+                <tr><td><code>header.html</code>, <code>sidenav-menu.html</code></td><td>signed in: a Seller profile link to <code>/sellers/{your id}</code> between Shop and About (Home page, section 04)</td></tr>
+                <tr><td>product form routes</td><td><code>products/new</code> and <code>products/:id/edit</code>, signed in only (New and edit product page)</td></tr>
+                <tr><td>backend <code>PublicSellerDto</code></td><td>add <code>followerCount</code>, <code>isFollowing</code> (for the signed-in user), <code>avatarUrl</code></td></tr>
+                <tr><td>backend follows</td><td><code>POST api/follows/{sellerId}</code> follows, <code>DELETE api/follows/{sellerId}</code> unfollows. 400 for your own id</td></tr>
+                <tr><td>realtime hub</td><td>the list of online user ids on connect, then one event when a user comes online and one when they go offline. Signed in only</td></tr>
+                <tr><td>avatar</td><td>an "online" option that shows <code>.online-dot</code> on its corner</td></tr>
+                <tr><td>backend import and export</td><td>Export: <code>GET /api/products/export?format=csv|json</code>, signed in, returns <code>products-export.zip</code>. Import: <code>POST /api/products/import</code>, multipart field <code>File</code>, one .zip, 100 MB at most; 200 <code>{ message, importedCount }</code>, 400 with one sentence. 500 products at most, 1 to 5 photos each</td></tr>
+                <tr><td><code>features/seller-profile</code></td><td>own page only: the ⋮ menu (the app's menu, rows like the user menu) after New product; the import dialog (the dialog card, through the dialog host)</td></tr>
+                <tr><td>icon button</td><td>a loading option, like the button's: the spinner in place of the icon, disabled, <code>aria-busy</code></td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>edit</code>, <code>inventory_2</code>, <code>badge</code>, <code>download</code>, <code>cloud_upload</code>, <code>attach_file</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>seller.memberSince</code></td><td>Member since {{date}}</td><td>Membre depuis {{date}}</td><td>عضو منذ {{date}}</td></tr>
+                <tr><td><code>seller.productCount</code></td><td>{{count}} products</td><td>{{count}} produits</td><td>{{count}} منتجًا</td></tr>
+                <tr><td><code>seller.productCountOne</code></td><td>1 product</td><td>1 produit</td><td>منتج واحد</td></tr>
+                <tr><td><code>seller.products</code></td><td>Products</td><td>Produits</td><td>المنتجات</td></tr>
+                <tr><td><code>seller.editProfile</code></td><td>Edit profile</td><td>Modifier le profil</td><td>تعديل الملف الشخصي</td></tr>
+                <tr><td><code>seller.newProduct</code></td><td>New product</td><td>Nouveau produit</td><td>منتج جديد</td></tr>
+                <tr><td><code>seller.empty</code></td><td>No products yet</td><td>Aucun produit pour l'instant</td><td>لا منتجات بعد</td></tr>
+                <tr><td><code>seller.emptyLead</code></td><td>This seller has nothing for sale yet.</td><td>Ce vendeur n'a encore rien en vente.</td><td>لم يعرض هذا البائع أي منتج للبيع بعد.</td></tr>
+                <tr><td><code>seller.emptyOwnLead</code></td><td>What you sell shows here, for everyone.</td><td>Ce que vous vendez s'affiche ici, pour tout le monde.</td><td>ما تبيعه يظهر هنا، للجميع.</td></tr>
+                <tr><td><code>sellerProfile.follow</code></td><td>Follow</td><td>Suivre</td><td>متابعة</td></tr>
+                <tr><td><code>sellerProfile.following</code></td><td>Following</td><td>Abonné</td><td>تتم المتابعة</td></tr>
+                <tr><td><code>sellerProfile.followers</code></td><td>{{count}} followers</td><td>{{count}} abonnés</td><td>{{count}} متابِعًا</td></tr>
+                <tr><td><code>sellerProfile.followersOne</code></td><td>1 follower</td><td>1 abonné</td><td>متابِع واحد</td></tr>
+                <tr><td><code>sellerProfile.online</code></td><td>Online</td><td>En ligne</td><td>متصل الآن</td></tr>
+                <tr><td><code>sellerProfile.moreActions</code></td><td>More actions</td><td>Plus d'actions</td><td>إجراءات أخرى</td></tr>
+                <tr><td><code>sellerProfile.exportCsv</code></td><td>Export as CSV</td><td>Exporter en CSV</td><td>تصدير بصيغة CSV</td></tr>
+                <tr><td><code>sellerProfile.exportJson</code></td><td>Export as JSON</td><td>Exporter en JSON</td><td>تصدير بصيغة JSON</td></tr>
+                <tr><td><code>sellerProfile.exporting</code></td><td>Exporting products…</td><td>Export des produits…</td><td>جارٍ تصدير المنتجات…</td></tr>
+                <tr><td><code>sellerProfile.importProducts</code></td><td>Import products</td><td>Importer des produits</td><td>استيراد منتجات</td></tr>
+                <tr><td><code>sellerProfile.importLead</code></td><td>Add many products at once from one ZIP file. Each product in it becomes a new product in your shop.</td><td>Ajoutez de nombreux produits en une fois depuis un fichier ZIP. Chaque produit devient un nouveau produit de votre boutique.</td><td>أضف منتجات كثيرة دفعة واحدة من ملف ZIP واحد. كل منتج فيه يصبح منتجًا جديدًا في متجرك.</td></tr>
+                <tr><td><code>sellerProfile.importFile</code></td><td>products.csv or products.json: one product per row</td><td>products.csv ou products.json : un produit par ligne</td><td>products.csv أو products.json: منتج واحد في كل سطر</td></tr>
+                <tr><td><code>sellerProfile.importImages</code></td><td>an images folder: 1 to 5 photos for each product</td><td>un dossier images : 1 à 5 photos par produit</td><td>مجلد images: من 1 إلى 5 صور لكل منتج</td></tr>
+                <tr><td><code>sellerProfile.importLimits</code></td><td>500 products and 100 MB at most</td><td>500 produits et 100 Mo au maximum</td><td>500 منتج و100 ميغابايت على الأكثر</td></tr>
+                <tr><td><code>sellerProfile.importTwice</code></td><td>Importing the same file twice adds the products twice.</td><td>Importer deux fois le même fichier ajoute les produits deux fois.</td><td>استيراد الملف نفسه مرتين يضيف المنتجات مرتين.</td></tr>
+                <tr><td><code>sellerProfile.importTip</code></td><td>Export your products first to get a file in the right format.</td><td>Exportez d'abord vos produits pour obtenir un fichier au bon format.</td><td>صدّر منتجاتك أولًا لتحصل على ملف بالصيغة الصحيحة.</td></tr>
+                <tr><td><code>sellerProfile.chooseZip</code></td><td>Choose a ZIP file</td><td>Choisir un fichier ZIP</td><td>اختر ملف ZIP</td></tr>
+                <tr><td><code>sellerProfile.noFile</code></td><td>No file chosen</td><td>Aucun fichier choisi</td><td>لم يتم اختيار ملف</td></tr>
+                <tr><td><code>sellerProfile.notZip</code></td><td>Choose a .zip file.</td><td>Choisissez un fichier .zip.</td><td>اختر ملفًا بصيغة zip.</td></tr>
+                <tr><td><code>sellerProfile.zipTooLarge</code></td><td>The file is larger than 100 MB.</td><td>Le fichier dépasse 100 Mo.</td><td>الملف أكبر من 100 ميغابايت.</td></tr>
+                <tr><td><code>sellerProfile.import</code></td><td>Import</td><td>Importer</td><td>استيراد</td></tr>
+                <tr><td><code>sellerProfile.importing</code></td><td>Importing…</td><td>Importation…</td><td>جارٍ الاستيراد…</td></tr>
+                <tr><td><code>sellerProfile.imported</code></td><td>{{count}} products imported.</td><td>{{count}} produits importés.</td><td>تم استيراد {{count}} منتجًا.</td></tr>
+                <tr><td><code>sellerProfile.importedOne</code></td><td>1 product imported.</td><td>1 produit importé.</td><td>تم استيراد منتج واحد.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">The date is formatted by the language (Angular's date pipe): "March 2026", "mars 2026", "مارس 2026".</p>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">11 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Owner</th></tr></thead>
+              <tbody>
+                <tr><td>Header, footer</td><td>Home page, Profile and settings</td></tr>
+                <tr><td>Avatar (80, initials or photo)</td><td>Foundations 21</td></tr>
+                <tr><td>Product card</td><td>Home page</td></tr>
+                <tr><td>Grid, paginator, empty state, skeleton</td><td>Shop page</td></tr>
+                <tr><td>Profile head, own page buttons, Follow button</td><td>this page</td></tr>
+                <tr><td>The ⋮ menu (Export, Import) and the import dialog's own parts (<code>.import-*</code>)</td><td>this page, section 07</td></tr>
+                <tr><td>Menu, menu rows</td><td>Home page (the app's menu), Admin (<code>.menu-row</code>)</td></tr>
+                <tr><td>Dialog card</td><td>Profile and settings</td></tr>
+                <tr><td>Alert, field error, button spinner</td><td>Log in and Register</td></tr>
+                <tr><td>Toast</td><td>Foundations 19</td></tr>
+                <tr><td>Online dot (<code>.online-dot</code>, <code>.online</code>)</td><td>home.css; shown on this page only</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

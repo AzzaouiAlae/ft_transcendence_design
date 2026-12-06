@@ -1,0 +1,380 @@
+/* Source of messages.css. Don't edit messages.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./messages.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant max-md {
+  @container page (width < 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region messages-page.css */
+  /* The inbox fills the window under the header: the list and the thread scroll on their own,
+     the page doesn't. md and up: side by side. Phones: one or the other (.show-thread) */
+  .inbox {
+    @apply grid h-[calc(100dvh-4rem)] overflow-hidden border-outline-variant bg-surface-container
+    md:mx-auto md:my-6 md:h-[calc(100dvh-7rem)] md:w-[calc(100%_-_2rem)] md:max-w-[78rem] md:grid-cols-[20rem_1fr] md:rounded-xl md:border;
+  }
+
+  .inbox-list {
+    @apply flex min-h-0 flex-col md:border-e md:border-outline-variant;
+
+    .show-thread & {
+      @apply max-md:hidden;
+    }
+  }
+
+  .inbox-thread {
+    @apply flex min-h-0 min-w-0 flex-col;
+
+    .inbox:not(.show-thread) & {
+      @apply max-md:hidden;
+    }
+  }
+  /* #endregion */
+
+  /* #region conversation-list.css */
+  .list-head {
+    @apply flex flex-col gap-3 border-b border-outline-variant p-4;
+  }
+
+  .list-title {
+    @apply text-xl font-bold tracking-tight;
+  }
+
+  .list-search {
+    --icon-size: 1.25rem;
+    @apply relative;
+
+    .icon {
+      @apply pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted;
+    }
+
+    .app-input {
+      @apply h-10 ps-10;
+    }
+  }
+
+  .list-filters {
+    @apply flex flex-wrap gap-1.5;
+  }
+
+  .list-filter {
+    @apply h-8 cursor-pointer rounded-full border border-outline-variant px-3 text-xs font-medium hover:bg-on-surface/8;
+
+    &[aria-pressed="true"] {
+      @apply border-transparent bg-primary/10 text-primary;
+    }
+  }
+
+  .conversations {
+    @apply flex-1 overflow-y-auto overscroll-contain p-2;
+  }
+
+  /* Avatar, name and time, then the last message and the unread count */
+  .conversation {
+    @apply grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-0.5 rounded-lg p-2.5 text-start hover:bg-on-surface/5;
+
+    &[aria-current="true"] {
+      @apply bg-primary/10;
+    }
+  }
+
+  .conversation-name {
+    @apply truncate text-sm font-medium;
+  }
+
+  .conversation-time {
+    @apply text-xs text-muted tabular-nums;
+  }
+
+  .conversation-preview {
+    @apply col-start-2 truncate text-sm text-muted;
+
+    .unread & {
+      @apply font-medium text-on-surface;
+    }
+  }
+
+  .unread-badge {
+    @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-on-primary;
+  }
+  /* #endregion */
+
+  /* #region presence.css */
+  /* An avatar with its online dot (the home page's sellers) */
+  .chat-avatar {
+    @apply relative row-span-2 flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-on-primary;
+
+    &.alt {
+      @apply bg-on-surface/15 text-on-surface;
+    }
+  }
+
+  .presence-dot {
+    @apply absolute -end-0.5 -bottom-0.5 size-3.5 rounded-full border-2 border-surface-container bg-success;
+  }
+
+  /* "typing…": three dots that only move if the user allows motion */
+  .typing {
+    @apply inline-flex items-center gap-1;
+
+    span {
+      @apply size-1.5 rounded-full bg-current motion-safe:animate-bounce;
+    }
+
+    span:nth-child(2) {
+      @apply [animation-delay:150ms];
+    }
+
+    span:nth-child(3) {
+      @apply [animation-delay:300ms];
+    }
+  }
+  /* #endregion */
+
+  /* #region thread.css */
+  .thread-head {
+    @apply flex items-center gap-3 border-b border-outline-variant px-3 py-2.5 md:px-4;
+  }
+
+  .thread-back {
+    @apply md:hidden;
+  }
+
+  .thread-who {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .thread-name {
+    @apply w-fit truncate font-medium hover:underline;
+  }
+
+  .thread-status {
+    @apply text-xs text-success;
+
+    &.offline {
+      @apply text-muted;
+    }
+  }
+
+  /* What the conversation is about: the product, with its price and a link */
+  .context-bar {
+    @apply flex items-center gap-3 border-b border-outline-variant bg-on-surface/3 px-4 py-2;
+  }
+
+  .context-photo {
+    @apply flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-on-surface/5;
+  }
+
+  .context-text {
+    @apply flex min-w-0 flex-1 flex-col text-sm;
+
+    b {
+      @apply truncate font-medium;
+    }
+
+    span {
+      @apply text-xs text-muted tabular-nums;
+    }
+  }
+
+  /* The messages scroll; the newest is at the bottom */
+  .messages {
+    @apply flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-3 py-4 md:px-6;
+  }
+
+  .day-divider {
+    @apply my-3 flex items-center gap-3 text-xs text-muted;
+
+    &::before,
+    &::after {
+      @apply h-px flex-1 bg-outline-variant content-[''];
+    }
+
+    &.new {
+      @apply text-primary;
+
+      &::before,
+      &::after {
+        @apply bg-primary/40;
+      }
+    }
+  }
+
+  /* Something that happened, not something someone said: the order shipped */
+  .event {
+    --icon-size: 1rem;
+    @apply my-2 flex items-center gap-1.5 self-center rounded-full bg-on-surface/5 px-3 py-1 text-xs text-muted;
+
+    a {
+      @apply font-medium text-primary hover:underline;
+    }
+  }
+  /* #endregion */
+
+  /* #region bubble.css */
+  /* Theirs at the start, on the container color with a border. Mine at the end, in primary.
+     The corner nearest the sender is less round, so a group reads as one voice */
+  .bubble-row {
+    @apply flex flex-col items-start gap-1;
+
+    &.mine {
+      @apply items-end;
+    }
+
+    & + & {
+      @apply mt-0.5;
+    }
+
+    &.group-start {
+      @apply mt-3;
+    }
+  }
+
+  .bubble {
+    @apply max-w-[min(32rem,85%)] rounded-2xl rounded-es-md border border-outline-variant bg-surface px-3.5 py-2 text-sm leading-relaxed break-words whitespace-pre-line;
+
+    .mine & {
+      @apply rounded-es-2xl rounded-ee-md border-transparent bg-primary text-on-primary;
+    }
+  }
+
+  /* A photo in a message */
+  .bubble-photo {
+    @apply flex aspect-[4/3] w-56 items-center justify-center overflow-hidden rounded-2xl bg-on-surface/5;
+  }
+
+  /* Time and sent / read under the last message of a group */
+  .bubble-meta {
+    --icon-size: 1rem;
+    @apply flex items-center gap-1 px-1 text-xs text-muted tabular-nums;
+
+    .read {
+      @apply text-primary;
+    }
+  }
+
+  .bubble-failed {
+    --icon-size: 1rem;
+    @apply flex items-center gap-1 px-1 text-xs text-error;
+
+    button {
+      @apply cursor-pointer font-medium underline;
+    }
+  }
+  /* #endregion */
+
+  /* #region composer.css */
+  /* Attach, the text, Send. The text grows up to 5 lines; Enter sends, Shift+Enter is a new line */
+  .composer {
+    --icon-size: 1.25rem;
+    @apply flex items-end gap-2 border-t border-outline-variant p-3;
+  }
+
+  .composer-input {
+    @apply max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-outline bg-transparent px-4 py-2.5 text-sm leading-6 [field-sizing:content]
+    placeholder:text-muted focus:border-on-surface focus:ring-1 focus:ring-on-surface focus:outline-hidden;
+  }
+
+  /* Send: filled when there is something to send */
+  .send-btn {
+    @apply flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-on-primary hover:bg-primary/90
+    disabled:cursor-not-allowed disabled:bg-on-surface/10 disabled:text-muted;
+  }
+
+  .composer-note {
+    @apply px-4 pb-2 text-center text-xs text-muted;
+  }
+  /* #endregion */
+}
+
+/* Demo only */
+@layer components {
+  .demo-tabs {
+    @apply flex w-fit flex-wrap gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  /* In the frames, the inbox has a fixed height instead of the window's */
+  .browser-frame .inbox {
+    @apply h-[40rem];
+  }
+
+  .phone-screen .inbox {
+    @apply h-[42rem];
+  }
+
+  .context-photo .art,
+  .bubble-photo .art {
+    @apply w-3/4;
+  }
+
+  .alert {
+    --icon-size: 1.25rem;
+    @apply flex items-start gap-3 rounded-md border-s-4 px-4 py-3 text-sm;
+  }
+
+  .alert-info {
+    @apply border-primary bg-primary/5;
+
+    .icon {
+      @apply text-primary;
+    }
+  }
+
+  .empty-box {
+    --icon-size: 2rem;
+    @apply flex flex-col items-center gap-3 px-4 py-10 text-center;
+
+    > .icon {
+      @apply text-muted;
+    }
+  }
+
+  .menu-panel {
+    --icon-size: 1.25rem;
+    @apply flex w-56 flex-col rounded-lg border border-outline-variant bg-surface-container p-1 shadow-lg;
+
+    /* Menu rows: 48px, text-base, like every menu (Foundations 23) */
+    button {
+      @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3 text-start text-base hover:bg-on-surface/8;
+    }
+
+    .danger {
+      @apply text-error;
+    }
+  }
+}

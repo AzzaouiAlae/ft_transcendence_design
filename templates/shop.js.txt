@@ -1,0 +1,124 @@
+      // The header: Shop is the active link (page and phone copy).
+      document.querySelectorAll(".nav-links .nav-link:nth-child(2)").forEach((link) => link.classList.add("active"));
+
+      // The applied filters live on the page (page.applied). The dialog ticks a copy:
+      // "Show products" applies it, Close / Esc drops it. Chips and the Filters number show the applied ones.
+      const arabic = () => mock.dir === "rtl";
+      const pages = () => document.querySelectorAll("[data-ui].main-container");
+      const pageOf = (el) => el.closest(".main-container");
+      const dialogOf = (page) => page.querySelector("[data-filter-dialog]");
+      const boxes = (page) => dialogOf(page).querySelectorAll(".filter-option input");
+      const nameOf = (page, value) => [...boxes(page)].find((box) => box.value === value)?.nextElementSibling.textContent ?? value;
+
+      function renderChips(page) {
+        const box = page.querySelector("[data-chips]");
+        if (!box) return;
+        const applied = page.applied ?? [];
+        const chips = [];
+        const search = page.querySelector("[data-search]");
+        if (search?.dataset.applied) chips.push({ label: `“${search.dataset.applied}”`, key: "search" });
+        applied.forEach((value) => chips.push({ label: nameOf(page, value), key: value }));
+        const remove = arabic() ? "إزالة الفلتر: " : "Remove filter: ";
+        box.innerHTML = chips
+          .map(
+            (chip) =>
+              `<button class="filter-chip" type="button" data-remove="${chip.key}" aria-label="${remove}${chip.label}"><span>${chip.label}</span><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>`,
+          )
+          .join("");
+        if (chips.length) box.insertAdjacentHTML("beforeend", `<button class="btn btn-text" type="button" data-clear>${arabic() ? "مسح الكل" : "Clear all"}</button>`);
+        page.querySelectorAll("[data-filter-count]").forEach((badge) => {
+          badge.hidden = !applied.length;
+          badge.textContent = applied.length;
+        });
+      }
+
+      // Demo numbers for the count in the dialog's head: the app asks GET /products?pageSize=1 for it
+      function renderShowButton(page) {
+        const ticked = [...boxes(page)].filter((box) => box.checked).length;
+        const n = [128, 24, 5][ticked] ?? 3;
+        dialogOf(page).querySelector("[data-dialog-count]").textContent = arabic() ? `${n} منتجات` : `${n} products`;
+      }
+
+
+      // The dialog's search: only the rows that match, in both groups
+      function findInLists(page) {
+        const dialog = dialogOf(page);
+        const field = dialog.querySelector("[data-filter-search]");
+        const q = field.value.trim().toLowerCase();
+        dialog.querySelectorAll(".filter-group").forEach((group) => {
+          let found = 0;
+          group.querySelectorAll(".filter-option").forEach((row) => {
+            const match = row.textContent.toLowerCase().includes(q);
+            row.hidden = Boolean(q) && !match;
+            if (match) found++;
+          });
+          group.hidden = Boolean(q) && !found;
+        });
+        const none = dialog.querySelector("[data-no-match]");
+        none.hidden = !q || dialog.querySelector(".filter-group:not([hidden])") !== null;
+        none.textContent = arabic() ? `لا توجد فئة أو علامة تطابق «${field.value.trim()}»` : `No category or brand matches “${field.value.trim()}”`;
+      }
+
+      function openDialog(page) {
+        const dialog = dialogOf(page);
+        boxes(page).forEach((box) => (box.checked = (page.applied ?? []).includes(box.value)));
+        dialog.querySelector("[data-filter-search]").value = "";
+        findInLists(page);
+        renderShowButton(page);
+        dialog.showModal();
+      }
+
+      function setFilters(page, values, search = "") {
+        page.applied = values;
+        const field = page.querySelector("[data-search]");
+        field.value = search;
+        field.dataset.applied = search;
+        renderChips(page);
+      }
+
+      document.addEventListener("change", (event) => {
+        if (event.target.closest("[data-filter-dialog]")) renderShowButton(pageOf(event.target));
+      });
+      document.addEventListener("input", (event) => {
+        if (event.target.matches("[data-filter-search]")) findInLists(pageOf(event.target));
+      });
+      langButton.addEventListener("click", () => pages().forEach(renderChips));
+
+      window.onTabSelect = (tab, tabsRoot) => {
+        const page = tabsRoot.querySelector(".main-container");
+        if (!page) return;
+        const states = { filtered: [["Electronics", "Nova"]], empty: [["Books"], "blue teapot lamp"] };
+        setFilters(page, ...(states[tab.dataset.tab] ?? [[]]));
+      };
+
+      window.onDesignClick = (target) => {
+        const page = pageOf(target);
+        if (!page) return;
+        if (target.matches(".filters-btn")) openDialog(page);
+        if (target.matches("[data-dialog-close]")) dialogOf(page).close();
+        if (target.matches("[data-dialog-clear]")) {
+          boxes(page).forEach((box) => (box.checked = false));
+          renderShowButton(page);
+        }
+        if (target.matches("[data-dialog-apply]")) {
+          page.applied = [...boxes(page)].filter((box) => box.checked).map((box) => box.value);
+          dialogOf(page).close();
+          renderChips(page);
+        }
+        if (target.matches("[data-remove]")) {
+          const key = target.dataset.remove;
+          if (key === "search") {
+            const field = page.querySelector("[data-search]");
+            field.value = field.dataset.applied = "";
+          } else {
+            page.applied = (page.applied ?? []).filter((value) => value !== key);
+          }
+          renderChips(page);
+        }
+        if (target.matches("[data-clear]")) setFilters(page, []);
+        if (target.matches(".pager-page")) {
+          target.parentElement.querySelectorAll(".pager-page").forEach((link) => link.toggleAttribute("aria-current", link === target));
+          target.setAttribute("aria-current", "page");
+        }
+      };
+      pages().forEach(renderChips);

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft messages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="messages.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#list">04 conversations</a>
+          <a href="#thread">05 thread and context</a>
+          <a href="#bubbles">06 messages</a>
+          <a href="#composer-section">07 writing</a>
+          <a href="#live">08 live</a>
+          <a href="#safety">09 block and report</a>
+          <a href="#empty">10 empty</a>
+          <a href="#phone">11 phone</a>
+          <a href="#arabic">12 Arabic</a>
+          <a href="#changes">13 changes</a>
+          <a href="#components">14 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Messages</h1>
+          <p class="demo-lead">
+            Buyers and sellers talk here (Modules D: "User interaction — chat"), live through SignalR, with who is online
+            (Modules C: presence, reconnection). A conversation starts from "Message seller" on a product, or from an order.
+          </p>
+          <ol class="rules">
+            <li><b>Every conversation says what it is about.</b> A bar at the top shows the product (or the order), so nobody asks "which one?".</li>
+            <li><b>Mine and theirs never look alike.</b> Mine at the end, filled in primary; theirs at the start, on the container color with a border.</li>
+            <li><b>Status is quiet.</b> Sent and read are a small check under my last message; online is a green dot and a word.</li>
+            <li><b>The inbox fills the window.</b> The list and the thread scroll on their own; the page itself doesn't scroll, and has no footer.</li>
+            <li><b>Safe by default.</b> Block and Report are one menu away. Card numbers and passwords are never asked for here.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. Type a message and press Enter or Send; open the ⋮ menu; pick another conversation. Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/messages/karim</span></div>
+
+            <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+              <div class="inbox" data-inbox>
+                <!-- 2 Conversations -->
+                <section class="inbox-list" aria-label="Conversations" data-part="2 Conversations">
+                  <div class="list-head">
+                    <h2 class="list-title" data-ar="الرسائل">Messages</h2>
+                    <div class="list-search"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><input class="app-input" type="search" aria-label="Search messages" placeholder="Search" data-ar-placeholder="بحث" /></div>
+                    <div class="list-filters" role="group" aria-label="Show">
+                      <button class="list-filter" type="button" aria-pressed="true" data-ar="الكل">All</button>
+                      <button class="list-filter" type="button" aria-pressed="false" data-ar="غير مقروءة">Unread</button>
+                      <button class="list-filter" type="button" aria-pressed="false" data-ar="مشترياتي">Buying</button>
+                      <button class="list-filter" type="button" aria-pressed="false" data-ar="مبيعاتي">Selling</button>
+                    </div>
+                  </div>
+                  <div class="conversations">
+                    <button class="conversation unread" type="button" aria-current="true" data-conversation data-open-thread>
+                      <span class="chat-avatar" aria-hidden="true">K<span class="presence-dot"></span></span>
+                      <span class="conversation-name">Karim</span>
+                      <span class="conversation-time">10:09</span>
+                      <span class="conversation-preview" data-ar="هل تريد تغليف الهدية؟ إنه مجاني.">Do you want gift wrapping? It's free.</span>
+                      <span class="unread-badge" aria-label="1 unread">1</span>
+                    </button>
+                    <button class="conversation" type="button" data-conversation data-open-thread>
+                      <span class="chat-avatar" aria-hidden="true">A<span class="presence-dot"></span></span>
+                      <span class="conversation-name">Aicha</span>
+                      <span class="conversation-time" data-ar="أمس">Yesterday</span>
+                      <span class="conversation-preview" data-ar="حذاؤك في الطريق.">Your shoes are on the way.</span>
+                    </button>
+                    <button class="conversation unread" type="button" data-conversation data-open-thread>
+                      <span class="chat-avatar alt" aria-hidden="true">Y</span>
+                      <span class="conversation-name">Youssef Alami</span>
+                      <span class="conversation-time" data-ar="الإثنين">Mon</span>
+                      <span class="conversation-preview" data-ar="هل الهاتف ما زال متوفرًا؟">Is the phone still available?</span>
+                      <span class="unread-badge" aria-label="2 unread">2</span>
+                    </button>
+                    <button class="conversation" type="button" data-conversation data-open-thread>
+                      <span class="chat-avatar alt" aria-hidden="true">N</span>
+                      <span class="conversation-name">Nadia</span>
+                      <span class="conversation-time" data-ar="28 أكتوبر">28 Oct</span>
+                      <span class="conversation-preview" data-ar="أنت: شكرًا، وصلني!">You: Thanks, got it!</span>
+                    </button>
+                  </div>
+                </section>
+
+                <!-- 3 Thread -->
+                <section class="inbox-thread" aria-label="Conversation with Karim" data-part="3 Thread">
+                  <div class="thread-head">
+                    <button class="icon-btn thread-back" type="button" aria-label="Back to conversations" data-close-thread><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg></button>
+                    <span class="chat-avatar size-10!" aria-hidden="true">K<span class="presence-dot"></span></span>
+                    <div class="thread-who">
+                      <a class="thread-name" href="#">Karim</a>
+                      <span class="thread-status" data-ar="متصل الآن · بائع في الرباط">Online · Seller in Rabat</span>
+                    </div>
+                    <div class="relative">
+                      <button class="icon-btn" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="false" data-menu-button><svg class="icon" aria-hidden="true"><use href="#i-more-vert" /></svg></button>
+                      <div class="menu-panel absolute end-0 top-11 z-30" role="menu" hidden data-menu>
+                        <button type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="عرض الملف الشخصي">View profile</span></button>
+                        <button type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-flag" /></svg><span data-ar="إبلاغ">Report</span></button>
+                        <button class="danger" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-block" /></svg><span data-ar="حظر كريم">Block Karim</span></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 4 About -->
+                  <div class="context-bar" data-part="4 About">
+                    <span class="context-photo art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></span>
+                    <span class="context-text"><b>Wireless noise-cancelling headphones</b><span><span>$79.00</span> · <span data-ar="في الطلب #1042">in order #1042</span></span></span>
+                    <a class="btn btn-text h-9" href="#" data-ar="عرض">View</a>
+                  </div>
+
+                  <!-- 5 Messages -->
+                  <div class="messages" role="log" aria-live="polite" aria-label="Messages" data-part="5 Messages" data-messages>
+                    <p class="event"><svg class="icon" aria-hidden="true"><use href="#i-receipt-long" /></svg><span data-ar="تم دفع الطلب #1042 ·">Order #1042 was paid ·</span> <a href="#" data-ar="عرض الطلب">View order</a></p>
+                    <p class="day-divider" data-ar="اليوم">Today</p>
+                    <div class="bubble-row group-start">
+                      <p class="bubble" data-ar="مرحبًا سارة! شكرًا على طلبك.">Hi Sara! Thanks for your order.</p>
+                    </div>
+                    <div class="bubble-row">
+                      <p class="bubble" data-ar="سأشحن السماعات والكتب صباح الغد.">I'll ship the headphones and the books tomorrow morning.</p>
+                      <span class="bubble-meta">10:02</span>
+                    </div>
+                    <div class="bubble-row mine group-start">
+                      <p class="bubble" data-ar="رائع، شكرًا!">Great, thank you!</p>
+                    </div>
+                    <div class="bubble-row mine">
+                      <p class="bubble" data-ar="هل الكابل الأصلي في العلبة؟">Is the original cable in the box?</p>
+                      <span class="bubble-meta">10:05 <svg class="icon read" role="img" aria-label="Read"><use href="#i-done-all" /></svg></span>
+                    </div>
+                    <div class="bubble-row group-start">
+                      <span class="bubble-photo art-primary"><svg class="art" role="img" aria-label="Photo: the headphones, the cable and the box"><use href="#art-headphones" /></svg></span>
+                    </div>
+                    <div class="bubble-row">
+                      <p class="bubble" data-ar="نعم، ها هي مع كل شيء.">Yes, here it is with everything.</p>
+                      <span class="bubble-meta">10:07</span>
+                    </div>
+                    <p class="day-divider new" data-ar="جديد">New</p>
+                    <div class="bubble-row group-start">
+                      <p class="bubble" data-ar="هل تريد تغليف الهدية؟ إنه مجاني.">Do you want gift wrapping? It's free.</p>
+                      <span class="bubble-meta">10:09</span>
+                    </div>
+                    <p class="mt-2 flex items-center gap-2 text-xs text-muted" data-typing><span class="typing" aria-hidden="true"><span></span><span></span><span></span></span><span data-ar="كريم يكتب…">Karim is typing…</span></p>
+                  </div>
+
+                  <!-- 6 Composer -->
+                  <form class="composer" data-ui-form data-part="6 Write" data-composer>
+                    <button class="icon-btn" type="button" aria-label="Attach a photo"><svg class="icon" aria-hidden="true"><use href="#i-attach-file" /></svg></button>
+                    <textarea class="composer-input" rows="1" maxlength="1000" aria-label="Message to Karim" placeholder="Write a message" data-ar-placeholder="اكتب رسالة"></textarea>
+                    <button class="send-btn" type="submit" aria-label="Send" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-send" /></svg></button>
+                  </form>
+                </section>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">No footer here: the inbox fills the window, like the app's other full-screen tools.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts these numbers on the page.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header, with a Messages icon and its unread count (section 13)</td><td>unread total, live</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Conversations</b></td><td>Search, filter, pick a conversation</td><td>conversations: the other person, last message, time, unread count, online</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Thread</b></td><td>Who you're talking to, if they're online, the menu</td><td>the other person, presence (Modules C)</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>About</b></td><td>The product or order the conversation is about</td><td><code>productId</code> or <code>orderId</code> on the conversation</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Messages</b></td><td>The conversation, oldest at the top, newest at the bottom; order events in between</td><td>messages, 30 at a time, older ones on scroll up</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Write</b></td><td>Write, attach a photo, send</td><td>SignalR <code>SendMessage</code>; photos through the upload module (Modules E)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">
+            The inbox is one framed box under the header, as tall as the window (<code>100dvh</code> minus the header). From
+            <code>md</code>: the list (320px) and the thread side by side. On a phone: the list, or the thread, never both (section 11).
+          </p>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>messages-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="messages-page.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="list">
+          <h2 class="demo-title">04 · Conversations</h2>
+          <p class="demo-lead">
+            One row per person: avatar with the online dot, name, time of the last message, the message, and how many are unread.
+            The open conversation has the primary tint and <code>aria-current</code>.
+          </p>
+          <ul class="notes">
+            <li>Unread rows have a darker preview and a count badge; opening the conversation clears both.</li>
+            <li>Filters: All, Unread, Buying (I'm the buyer), Selling (I'm the seller). They wrap; they never scroll.</li>
+            <li>The time is short: "10:09" today, "Yesterday", the weekday this week, then the date.</li>
+            <li>"You: " in front of the preview when the last message is mine.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>conversation-list.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="conversation-list.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>presence.css · shared</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="presence.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="thread">
+          <h2 class="demo-title">05 · Thread and what it's about</h2>
+          <p class="demo-lead">
+            The head says who and whether they're online ("Online", or "Last seen 2 hours ago"). Under it, the product the
+            conversation is about, with its price and a View link. When an order exists, order events (paid, shipped, delivered) show in the thread as small grey lines.
+          </p>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>thread.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="thread.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="bubbles">
+          <h2 class="demo-title">06 · Messages</h2>
+          <p class="demo-lead">
+            Messages from one person in a row are a group: one gap above it, the time and status only under its last message,
+            and a less round corner on the sender's side.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Sending · sent · read</span>
+              <div class="flex flex-col gap-3">
+                <div class="bubble-row mine"><p class="bubble opacity-70" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-meta"><span data-ar="جارٍ الإرسال…">Sending…</span></span></div>
+                <div class="bubble-row mine"><p class="bubble" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-meta">10:12 <svg class="icon" role="img" aria-label="Sent"><use href="#i-done" /></svg></span></div>
+                <div class="bubble-row mine"><p class="bubble" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-meta">10:12 <svg class="icon read" role="img" aria-label="Read"><use href="#i-done-all" /></svg></span></div>
+              </div>
+              <figcaption class="demo-caption">One check: sent. Two checks in primary: read. Each icon has a name for screen readers.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Not sent</span>
+              <div class="bubble-row mine"><p class="bubble opacity-70" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-failed"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="لم تُرسل.">Not sent.</span> <button type="button" data-ar="أعد المحاولة">Try again</button></span></div>
+              <figcaption class="demo-caption">The text stays, so nothing is typed twice.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>bubble.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="bubble.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="composer-section">
+          <h2 class="demo-title">07 · Writing</h2>
+          <p class="demo-lead">
+            Attach, the text, Send. Send is a round filled button, grey and disabled while the text is empty. The text grows up to
+            5 lines, then scrolls.
+          </p>
+          <ul class="notes">
+            <li>Enter sends; Shift+Enter starts a new line. On a phone the keyboard's own Send key sends.</li>
+            <li>1000 characters at most. The count appears only from 900.</li>
+            <li>A photo is uploaded first (progress on the photo, the product form's upload), then sent.</li>
+            <li>The text is kept per conversation while you switch between them.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>composer.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="composer.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="live">
+          <h2 class="demo-title">08 · Live</h2>
+          <p class="demo-lead">Everything arrives through SignalR (Modules C), without reloading.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Typing and new messages</span>
+              <p class="day-divider new" data-ar="جديد">New</p>
+              <p class="flex items-center gap-2 text-xs text-muted"><span class="typing" aria-hidden="true"><span></span><span></span><span></span></span><span data-ar="كريم يكتب…">Karim is typing…</span></p>
+              <figcaption class="demo-caption">"New" marks the first unread message when the thread opens. The dots move only if the user allows motion.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Connection lost</span>
+              <div class="alert alert-info" role="status"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg><span data-ar="انقطع الاتصال. نعيد الاتصال… رسائلك محفوظة وستُرسل لاحقًا.">Connection lost. Reconnecting… Your messages are kept and will be sent.</span></div>
+              <figcaption class="demo-caption">Modules C: "Reconnection and disconnect handling". It sits above the composer and goes away by itself.</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>A new message in another conversation moves it to the top of the list and adds to its count, and to the header's count. No sound, no pop-up while the user is in Messages.</li>
+            <li>Outside Messages, a new message is a notification in the bell (Modules C), not a toast.</li>
+            <li>The thread scrolls to a new message only if the user is already at the bottom; otherwise a "1 new message ↓" button appears.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="safety">
+          <h2 class="demo-title">09 · Block and report</h2>
+          <p class="demo-lead">The ⋮ menu in the thread's head: View profile, Report, Block. Block is in the error color and asks first.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">The menu</span>
+              <div class="menu-panel">
+                <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="عرض الملف الشخصي">View profile</span></button>
+                <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-flag" /></svg><span data-ar="إبلاغ">Report</span></button>
+                <button class="danger" type="button"><svg class="icon" aria-hidden="true"><use href="#i-block" /></svg><span data-ar="حظر كريم">Block Karim</span></button>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">After blocking</span>
+              <p class="composer-note border-t border-outline-variant pt-3" data-ar="حظرت كريم. لا يمكنكما مراسلة بعضكما.">You blocked Karim. You can't message each other.</p>
+              <button class="btn btn-text mx-auto" type="button" data-ar="إلغاء الحظر">Unblock</button>
+              <figcaption class="demo-caption">The composer is replaced by this line. Past messages stay readable.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="empty">
+          <h2 class="demo-title">10 · Empty</h2>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">No conversations yet</span>
+              <div class="empty-box">
+                <svg class="icon" aria-hidden="true"><use href="#i-forum" /></svg>
+                <p class="font-bold" data-ar="لا توجد رسائل بعد">No messages yet</p>
+                <p class="text-sm text-muted" data-ar="اضغط «راسل البائع» في صفحة منتج لطرح سؤال.">Press “Message seller” on a product to ask a question.</p>
+                <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="اذهب إلى المتجر">Go to the shop</span></a>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Desktop, nothing open</span>
+              <div class="empty-box">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+                <p class="text-sm text-muted" data-ar="اختر محادثة لقراءتها.">Pick a conversation to read it.</p>
+              </div>
+              <figcaption class="demo-caption">On /messages with no conversation in the URL, the thread side shows this.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">11 · Phone</h2>
+          <p class="demo-lead">
+            390px wide: the list fills the screen; a tap on a conversation opens the thread over it, with a back arrow.
+            Switch with the buttons above the phone, or tap a conversation in it.
+          </p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs justify-center" role="tablist" aria-label="Screen on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="list">Conversations</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="thread">Thread</button>
+              </div>
+              <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>md 768</th></tr></thead>
+                <tbody>
+                  <tr><td>Inbox</td><td>full width, no frame</td><td>a framed box, 24px from the edges</td></tr>
+                  <tr><td>List and thread</td><td>one at a time; the URL has the conversation, so Back works</td><td>side by side</td></tr>
+                  <tr><td>Thread head</td><td>back arrow, then the person</td><td>no back arrow</td></tr>
+                  <tr><td>Bubbles</td><td>85% of the width at most</td><td>512px at most</td></tr>
+                  <tr><td>Composer</td><td>sticks above the keyboard</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">12 · Arabic</h2>
+          <ol class="rules">
+            <li><b>Mine moves to the left, theirs to the right</b>: "start" and "end", not left and right. The sharp corner follows.</li>
+            <li><b>Each message keeps its own direction</b>: <code>dir="auto"</code> on every bubble, so an English message on an Arabic page reads left to right.</li>
+            <li><b>Send and back arrows flip</b> (<code>flip-rtl</code>).</li>
+            <li><b>The list moves to the right</b>, the thread to the left, by the grid itself.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">13 · Changes to today's files</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>features/messages/</code></td><td>new: <code>messages</code> on <code>/messages</code> and <code>/messages/:userId</code>; auth guard; the layout hides the footer on this route</td></tr>
+                <tr><td><code>core/services/chat.service.ts</code></td><td>new: conversations and messages as signals, fed by the SignalR hub (Modules B: "SignalR hub"; C: "SignalR client service")</td></tr>
+                <tr><td><code>layout/header</code></td><td>a Messages icon button (<code>chat</code>) with the unread count, between the cart and the avatar</td></tr>
+                <tr><td>Product page, Orders</td><td>"Message seller", "Message Karim", "Message Sara" open <code>/messages/:userId?product=42</code> or <code>?order=1042</code></td></tr>
+                <tr><td>backend</td><td><code>Conversation</code> (two users, product or order) and <code>Message</code> (text, photo, sentAt, readAt); hub methods <code>SendMessage</code>, <code>Typing</code>, <code>MarkRead</code>; block list</td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>send</code>, <code>attach_file</code>, <code>more_vert</code>, <code>done</code>, <code>done_all</code>, <code>block</code>, <code>flag</code>, <code>forum</code>, <code>wifi_off</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>messages.title</code></td><td>Messages</td><td>Messages</td><td>الرسائل</td></tr>
+                <tr><td><code>messages.filters.*</code></td><td>All · Unread · Buying · Selling</td><td>Tout · Non lus · Achats · Ventes</td><td>الكل · غير مقروءة · مشترياتي · مبيعاتي</td></tr>
+                <tr><td><code>messages.write</code></td><td>Write a message</td><td>Écrire un message</td><td>اكتب رسالة</td></tr>
+                <tr><td><code>messages.online</code></td><td>Online</td><td>En ligne</td><td>متصل الآن</td></tr>
+                <tr><td><code>messages.lastSeen</code></td><td>Last seen {{time}}</td><td>Vu {{time}}</td><td>آخر ظهور {{time}}</td></tr>
+                <tr><td><code>messages.typing</code></td><td>{{name}} is typing…</td><td>{{name}} écrit…</td><td>{{name}} يكتب…</td></tr>
+                <tr><td><code>messages.you</code></td><td>You: {{text}}</td><td>Vous : {{text}}</td><td>أنت: {{text}}</td></tr>
+                <tr><td><code>messages.notSent</code></td><td>Not sent.</td><td>Non envoyé.</td><td>لم تُرسل.</td></tr>
+                <tr><td><code>messages.reconnecting</code></td><td>Connection lost. Reconnecting… Your messages are kept and will be sent.</td><td>Connexion perdue. Reconnexion… Vos messages seront envoyés.</td><td>انقطع الاتصال. نعيد الاتصال… رسائلك محفوظة وستُرسل لاحقًا.</td></tr>
+                <tr><td><code>messages.block</code></td><td>Block {{name}}</td><td>Bloquer {{name}}</td><td>حظر {{name}}</td></tr>
+                <tr><td><code>messages.blocked</code></td><td>You blocked {{name}}. You can't message each other.</td><td>Vous avez bloqué {{name}}. Vous ne pouvez plus vous écrire.</td><td>حظرت {{name}}. لا يمكنكما مراسلة بعضكما.</td></tr>
+                <tr><td><code>messages.empty</code></td><td>No messages yet</td><td>Aucun message</td><td>لا توجد رسائل بعد</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 14 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">14 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td>Page</td><td><code>messages-page.css</code></td></tr>
+                <tr><td>List</td><td><code>conversation-list.css</code></td></tr>
+                <tr><td>Avatar</td><td><code>presence.css</code></td></tr>
+                <tr><td>Thread</td><td><code>thread.css</code></td></tr>
+                <tr><td>Message</td><td><code>bubble.css</code></td></tr>
+                <tr><td>Composer</td><td><code>composer.css</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

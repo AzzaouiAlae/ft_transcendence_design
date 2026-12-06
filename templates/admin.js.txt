@@ -1,0 +1,7 @@
+
+      // Settings tabs: the active tab gets .active; the desktop page shows its address in the browser bar.
+      window.onTabSelect = (tab, tabsRoot) => {
+        tabsRoot.querySelectorAll(".settings-link").forEach((link) => link.classList.toggle("active", link === tab));
+        const bar = tab.closest(".browser-frame")?.querySelector(".browser-bar span");
+        if (bar && tab.dataset.url) bar.textContent = `souqcraft.local/${tab.dataset.url}`;
+      };

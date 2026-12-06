@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft product page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="product.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#photos">04 photos</a>
+          <a href="#buy">05 buy box and stock</a>
+          <a href="#seller">06 seller, and your own product</a>
+          <a href="#loading">07 loading</a>
+          <a href="#phone">08 phone</a>
+          <a href="#arabic">09 Arabic</a>
+          <a href="#changes">10 changes</a>
+          <a href="#components">11 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Product page</h1>
+          <p class="demo-lead">
+            One product, its photos, its price and stock, who sells it, and the button to buy it. Today the route
+            doesn't exist (Modules C: "Product detail page"). The data is today's <code>Product</code>: name, description,
+            price, picture, type, brand, stock; plus the seller, which comes with seller ownership (Modules A).
+          </p>
+          <ol class="rules">
+            <li><b>Price, stock and the button together.</b> Everything you need to decide is in one box, next to the photos, before you scroll.</li>
+            <li><b>Stock in words and an icon.</b> "In stock", "Only 3 left", "Out of stock": never a color alone.</li>
+            <li><b>One filled button.</b> Add to cart. Message the seller is outlined.</li>
+            <li><b>The seller is a person.</b> Name, city, a way to talk to them (Modules D: chat). The online dot is on the seller page only.</li>
+            <li><b>Your own product is not for sale to you.</b> The seller sees Edit in place of Add to cart.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. The buttons below switch between what a buyer sees and what the seller sees on their own product.
+            Try the photos, the − and + buttons, Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="flex flex-col gap-4" data-tabs>
+            <div class="demo-tabs" role="tablist" aria-label="Who is looking">
+              <button type="button" role="tab" aria-selected="true" data-tab="buyer">A buyer</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="owner">The seller, on their own product</button>
+            </div>
+
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/shop/42</span></div>
+
+              <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+                <div class="page-content">
+                  <!-- 2 Breadcrumb -->
+                  <nav class="breadcrumb" aria-label="Breadcrumb" data-part="2 Breadcrumb">
+                    <a href="#" data-ar="المتجر">Shop</a>
+                    <svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                    <a href="#" data-ar="سماعات">Headphones</a>
+                    <svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                    <span aria-current="page" data-ar="سماعات لاسلكية">Wireless headphones</span>
+                  </nav>
+
+                  <!-- Owner only -->
+                  <div class="owner-bar mt-4" role="tabpanel" data-panel="owner" hidden>
+                    <span class="flex items-center gap-2"><svg class="icon text-primary" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="هذا منتجك. هكذا يراه المشترون.">This is your product. Buyers see it like this.</span></span>
+                    <a class="btn btn-filled h-9" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل المنتج">Edit product</span></a>
+                  </div>
+
+                  <div class="product-layout">
+                    <!-- 3 Photos -->
+                    <div class="gallery" data-part="3 Photos" data-gallery>
+                      <div class="gallery-main art-primary" data-gallery-main><svg class="art" role="img" aria-label="Wireless headphones"><use href="#art-headphones" /></svg></div>
+                      <div class="gallery-thumbs" role="group" aria-label="Photos">
+                        <button class="gallery-thumb art-primary" type="button" aria-current="true" aria-label="Photo 1 of 5" data-art="art-headphones"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></button>
+                        <button class="gallery-thumb art-muted" type="button" aria-label="Photo 2 of 5" data-art="art-bag"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></button>
+                        <button class="gallery-thumb art-primary" type="button" aria-label="Photo 3 of 5" data-art="art-phone"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></button>
+                        <button class="gallery-thumb art-muted" type="button" aria-label="Photo 4 of 5" data-art="art-bowl"><svg class="art" aria-hidden="true"><use href="#art-bowl" /></svg></button>
+                        <button class="gallery-thumb art-primary" type="button" aria-label="Photo 5 of 5" data-art="art-teapot"><svg class="art" aria-hidden="true"><use href="#art-teapot" /></svg></button>
+                      </div>
+                    </div>
+
+                    <!-- 4 Buy box -->
+                    <div class="buy-box" data-part="4 Buy box">
+                      <div class="buy-head">
+                        <a class="product-brand" href="#">Nova</a>
+                        <h2 class="product-title" data-ar="سماعات لاسلكية بإلغاء الضوضاء">Wireless noise-cancelling headphones</h2>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <p class="product-price-lg">$79.00</p>
+                        <p class="stock in"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="متوفر · 12 قطعة">In stock · 12 left</span></p>
+                      </div>
+
+                      <!-- Buyer: quantity and Add to cart -->
+                      <div class="flex flex-col gap-2" role="tabpanel" data-panel="buyer">
+                        <div class="buy-row">
+                          <div class="qty-stepper" role="group" aria-label="Quantity" data-stepper>
+                            <button class="icon-btn" type="button" aria-label="One less" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-remove" /></svg></button>
+                            <input type="number" value="1" min="1" max="12" aria-label="Quantity" />
+                            <button class="icon-btn" type="button" aria-label="One more" data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg></button>
+                          </div>
+                          <button class="btn btn-filled buy-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button>
+                        </div>
+                        <p class="in-cart"><svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg><span data-ar="لديك 1 في سلتك">You have 1 in your cart</span></p>
+                      </div>
+
+                      <!-- Owner: no buying -->
+                      <div class="buy-row" role="tabpanel" data-panel="owner" hidden>
+                        <a class="btn btn-filled buy-btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg><span data-ar="تعديل المنتج">Edit product</span></a>
+                        <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-receipt-long" /></svg><span data-ar="المبيعات">Sales</span></a>
+                      </div>
+
+                      <!-- 5 Seller -->
+                      <div class="seller-box" data-part="5 Seller">
+                        <span class="seller-avatar" aria-hidden="true">K</span>
+                        <div class="seller-box-body">
+                          <a class="seller-box-name" href="#">Karim</a>
+                          <span class="seller-box-meta" data-ar="الرباط · 38 منتجًا">Rabat · 38 products</span>
+                        </div>
+                        <button class="btn" type="button" role="tabpanel" data-panel="buyer"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg><span data-ar="راسل البائع">Message seller</span></button>
+                      </div>
+
+                      <ul class="trust-list">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="التوصيل من 1 إلى 14 يومًا، من 0 إلى 10 دولارات. تختاره عند الدفع.">Delivery in 1 to 14 days, from $0 to $10. You choose at checkout.</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-ar="دفع آمن عبر Stripe. لا يرى البائع بطاقتك.">Secure payment with Stripe. The seller never sees your card.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- 6 Description -->
+                  <section class="product-section mt-12" data-part="6 Description">
+                    <h3 class="product-section-title" data-ar="الوصف">Description</h3>
+                    <p class="product-description" data-ar="سماعات فوق الأذن بإلغاء نشط للضوضاء وبطارية تدوم 30 ساعة.&#10;مستعملة لشهرين فقط، مع العلبة والكابل الأصلي.">Over-ear headphones with active noise cancelling and a 30-hour battery.
+Used for two months only, with the box and the original cable.</p>
+                    <dl class="details-list">
+                      <dt data-ar="العلامة">Brand</dt><dd>Nova</dd>
+                      <dt data-ar="النوع">Type</dt><dd data-ar="سماعات">Headphones</dd>
+                      <dt data-ar="المخزون">In stock</dt><dd>12</dd>
+                      <dt data-ar="رقم المنتج">Product number</dt><dd>42</dd>
+                    </dl>
+                  </section>
+
+                  <!-- 7 More from the seller -->
+                  <section class="product-section mt-12" data-part="7 More from Karim">
+                    <div class="section-head">
+                      <h3 class="product-section-title" data-ar="المزيد من كريم">More from Karim</h3>
+                      <a class="see-all" href="#"><span data-ar="عرض الكل">See all</span><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-forward" /></svg></a>
+                    </div>
+                    <ul class="product-grid">
+                      <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></div><div class="product-info"><h4 class="product-name"><a class="product-link" href="#">Smartphone, 128 GB</a></h4><p class="product-seller">Karim · Rabat</p><p class="product-price">$320.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                      <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></div><div class="product-info"><h4 class="product-name"><a class="product-link" href="#">Laptop bag</a></h4><p class="product-seller">Karim · Rabat</p><p class="product-price">$45.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                      <li><article class="product-card"><div class="product-image art-muted"><svg class="art" aria-hidden="true"><use href="#art-book" /></svg></div><div class="product-info"><h4 class="product-name"><a class="product-link" href="#">Programming book</a></h4><p class="product-seller">Karim · Rabat</p><p class="product-price">$18.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                      <li><article class="product-card"><div class="product-image art-primary"><svg class="art" aria-hidden="true"><use href="#art-shoe" /></svg></div><div class="product-info"><h4 class="product-name"><a class="product-link" href="#">Running shoes</a></h4><p class="product-seller">Karim · Rabat</p><p class="product-price">$60.00</p></div><button class="btn add-to-cart-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></article></li>
+                    </ul>
+                  </section>
+                </div>
+
+{{FOOTER:8}}
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">The drawings stand in for the seller's photos.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" at the top puts these numbers on the page.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header</td><td>cart count, the user</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Breadcrumb</b></td><td>Where the product is, and the way back to its type</td><td><code>type</code>, <code>name</code></td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Photos</b></td><td>One big photo; with 2 to 5 photos, a small one for each</td><td><code>pictureUrl</code> today; a list of photos with the upload module (Modules E)</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Buy box</b></td><td>Brand, name, price, stock, quantity, Add to cart</td><td><code>brand</code>, <code>name</code>, <code>price</code>, <code>quantityInStock</code>, the cart</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Seller</b></td><td>Who sells it, a way to talk</td><td>seller ownership (Modules A), chat (Modules D). Not built</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Description</b></td><td>The seller's words and the facts</td><td><code>description</code>, <code>brand</code>, <code>type</code>, <code>id</code></td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>More from the seller</b></td><td>Keep looking, from someone you already trust</td><td>the shop, filtered by seller (4 products)</td></tr>
+                <tr><td><span class="part-number">8</span></td><td><b>Footer</b></td><td>The shared footer</td><td>none</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">
+            Two equal columns from <code>lg</code>: the photos stay in view (<code>sticky</code>) while the buy box and the
+            description scroll. Below <code>lg</code>, one column: photos, then the buy box.
+          </p>
+          <div class="demo-grid">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Space</th><th>Class</th><th>Size</th></tr></thead>
+                <tbody>
+                  <tr><td>Breadcrumb to content</td><td><code>mt-4</code></td><td>16px</td></tr>
+                  <tr><td>Photos to buy box</td><td><code>gap-8 lg:gap-12</code></td><td>32px, 48px</td></tr>
+                  <tr><td>Inside the buy box</td><td><code>gap-6</code></td><td>24px</td></tr>
+                  <tr><td>Between the sections below</td><td><code>mt-12</code>, a line, <code>pt-8</code></td><td>48px + 32px</td></tr>
+                  <tr><td>Photos, sticky</td><td><code>lg:sticky lg:top-24</code></td><td>96px from the top</td></tr>
+                  <tr><td>Big photo, at most</td><td><code>minmax(0,32rem)</code> from sm, <code>lg:max-w-md</code></td><td>512px, 448px from lg</td></tr>
+                  <tr><td>Small photos to big photo</td><td><code>gap-3</code> in a row, <code>me-2</code> + 4px in the column</td><td>12px</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Text</th><th>Class</th></tr></thead>
+                <tbody>
+                  <tr><td>Product name (h1)</td><td><code>text-2xl sm:text-3xl font-bold tracking-tight text-balance</code></td></tr>
+                  <tr><td>Price</td><td><code>text-3xl font-bold tabular-nums</code></td></tr>
+                  <tr><td>Brand</td><td><code>text-sm font-medium text-primary</code>, a link</td></tr>
+                  <tr><td>Section title</td><td><code>text-xl font-bold tracking-tight</code></td></tr>
+                  <tr><td>Description</td><td><code>text-base leading-relaxed</code>, <code>max-w-prose</code>, keeps the seller's line breaks</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>product-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="product-page.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="photos">
+          <h2 class="demo-title">04 · Photos</h2>
+          <p class="demo-lead">
+            One square photo. Where the small photos go depends on the width: a row under the photo on phones, a column on its start
+            side from <code>sm</code> (40rem, 640px) to <code>lg</code> (left in English, right in Arabic), and a row under it again from
+            <code>lg</code>, where the page has two columns. A click on a small photo shows it in the big one.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Width</th><th>Small photos</th><th>Big photo</th></tr></thead>
+              <tbody>
+                <tr><td>Under <code>sm</code> (phones)</td><td>a row under the photo</td><td>full width (up to 608px)</td></tr>
+                <tr><td><code>sm</code> to <code>lg</code> (one column)</td><td>a column on the start side</td><td>at most 32rem (512px)</td></tr>
+                <tr><td>From <code>lg</code> (two columns)</td><td>a row under the photo</td><td>at most 28rem (448px), sticky</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li><b>Why <code>sm</code> (40rem) for the column.</b> It is a breakpoint the app already has, so no new token. Every phone held upright is narrower (430px at most); from 640px a full-width square photo is taller than most windows, so the photo stops at 512px and the small photos use the free space at its side.</li>
+            <li><b>Why a row again from <code>lg</code>.</b> The photo's column is only 472px at a 1024px window: a side column would take 76px more from it. The gallery is sticky 96px under the top, so it must fit a laptop window (768px high): 96 + 448 + 76 = 620px. The two columns of the page stay equal.</li>
+            <li><b>One photo (today): no small photos.</b> One small photo would be a button that changes nothing, and it would take a row or a column of space.</li>
+            <li><b>More photos than fit: the list scrolls, never "+N".</b> The product form allows 5 (its section 04). 5 fit in every layout from a 390px phone up (5 × 64 + 4 × 8 = 352px). On a 320px phone the row scrolls and the last photo is cut, so you see there is more. "+N" hides photos behind one more click.</li>
+            <li><b>Each small photo is a real button</b> named "Photo 2 of 5": Tab, then Enter or Space. Its photo has <code>alt=""</code> (the button has the name). The big photo's <code>alt</code> is the product's name.</li>
+            <li><b>The shown one has a 2px <code>on-surface</code> frame and <code>aria-current="true"</code>.</b> A frame, not a color alone (WCAG 1.4.1). The primary outline is for the keyboard focus only.</li>
+            <li><b>Same size everywhere:</b> 64px (<code>size-16</code>), <code>rounded-md</code>, on phones and desktop. Bigger than the 44px touch target (WCAG 2.5.5).</li>
+            <li><b>From 1 photo to many with a small change.</b> Today's <code>pictureUrl</code> is a list of one. With <code>pictureUrls</code> (Modules E) the same button repeats for each photo, and the list shows when there are 2 or more.</li>
+            <li>Square everywhere: the seller's photos are cropped to 1:1 at upload (the product form, section 04), so the page never jumps.</li>
+          </ul>
+          <div class="demo-grid">
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Desktop, 1024px window · one photo (today)</span>
+              <div class="lg-preview-wrap">
+                <div class="lg-preview @container/page">
+                  <div class="product-layout mt-0">
+                    <div class="gallery">
+                      <div class="gallery-main art-primary"><svg class="art" role="img" aria-label="Wireless headphones"><use href="#art-headphones" /></svg></div>
+                    </div>
+                    <div class="buy-box">
+                      <div class="buy-head">
+                        <a class="product-brand" href="#">Nova</a>
+                        <p class="product-title" data-ar="سماعات لاسلكية بإلغاء الضوضاء">Wireless noise-cancelling headphones</p>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <p class="product-price-lg">$79.00</p>
+                        <p class="stock in"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="متوفر · 12 قطعة">In stock · 12 left</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">Shown at 75%. The photo only, at most 448px.</figcaption>
+            </figure>
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Desktop, 1024px window · five photos (later)</span>
+              <div class="lg-preview-wrap">
+                <div class="lg-preview @container/page">
+                  <div class="product-layout mt-0">
+                    <div class="gallery" data-gallery>
+                      <div class="gallery-main art-primary" data-gallery-main><svg class="art" role="img" aria-label="Wireless headphones"><use href="#art-headphones" /></svg></div>
+                      <div class="gallery-thumbs" role="group" aria-label="Photos">
+                        <button class="gallery-thumb art-primary" type="button" aria-current="true" aria-label="Photo 1 of 5" data-art="art-headphones"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></button>
+                        <button class="gallery-thumb art-muted" type="button" aria-label="Photo 2 of 5" data-art="art-bag"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></button>
+                        <button class="gallery-thumb art-primary" type="button" aria-label="Photo 3 of 5" data-art="art-phone"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></button>
+                        <button class="gallery-thumb art-muted" type="button" aria-label="Photo 4 of 5" data-art="art-bowl"><svg class="art" aria-hidden="true"><use href="#art-bowl" /></svg></button>
+                        <button class="gallery-thumb art-primary" type="button" aria-label="Photo 5 of 5" data-art="art-teapot"><svg class="art" aria-hidden="true"><use href="#art-teapot" /></svg></button>
+                      </div>
+                    </div>
+                    <div class="buy-box">
+                      <div class="buy-head">
+                        <a class="product-brand" href="#">Nova</a>
+                        <p class="product-title" data-ar="سماعات لاسلكية بإلغاء الضوضاء">Wireless noise-cancelling headphones</p>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <p class="product-price-lg">$79.00</p>
+                        <p class="stock in"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="متوفر · 12 قطعة">In stock · 12 left</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">Shown at 75%. The row under the photo. Click a small photo; press Tab to see the focus.</figcaption>
+            </figure>
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Tablet, 768px window · one photo (today)</span>
+              <div class="lg-preview-wrap">
+                <div class="md-preview @container/page">
+                  <div class="product-layout mt-0">
+                    <div class="gallery">
+                      <div class="gallery-main art-primary"><svg class="art" role="img" aria-label="Wireless headphones"><use href="#art-headphones" /></svg></div>
+                    </div>
+                    <div class="buy-box">
+                      <div class="buy-head">
+                        <a class="product-brand" href="#">Nova</a>
+                        <p class="product-title" data-ar="سماعات لاسلكية بإلغاء الضوضاء">Wireless noise-cancelling headphones</p>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <p class="product-price-lg">$79.00</p>
+                        <p class="stock in"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="متوفر · 12 قطعة">In stock · 12 left</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">Shown at 75%. One column: the photo stops at 512px, the buy box under it.</figcaption>
+            </figure>
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Tablet, 768px window · five photos (later)</span>
+              <div class="lg-preview-wrap">
+                <div class="md-preview @container/page">
+                  <div class="product-layout mt-0">
+                    <div class="gallery" data-gallery>
+                      <div class="gallery-main art-primary" data-gallery-main><svg class="art" role="img" aria-label="Wireless headphones"><use href="#art-headphones" /></svg></div>
+                      <div class="gallery-thumbs" role="group" aria-label="Photos">
+                        <button class="gallery-thumb art-primary" type="button" aria-current="true" aria-label="Photo 1 of 5" data-art="art-headphones"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></button>
+                        <button class="gallery-thumb art-muted" type="button" aria-label="Photo 2 of 5" data-art="art-bag"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></button>
+                        <button class="gallery-thumb art-primary" type="button" aria-label="Photo 3 of 5" data-art="art-phone"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></button>
+                        <button class="gallery-thumb art-muted" type="button" aria-label="Photo 4 of 5" data-art="art-bowl"><svg class="art" aria-hidden="true"><use href="#art-bowl" /></svg></button>
+                        <button class="gallery-thumb art-primary" type="button" aria-label="Photo 5 of 5" data-art="art-teapot"><svg class="art" aria-hidden="true"><use href="#art-teapot" /></svg></button>
+                      </div>
+                    </div>
+                    <div class="buy-box">
+                      <div class="buy-head">
+                        <a class="product-brand" href="#">Nova</a>
+                        <p class="product-title" data-ar="سماعات لاسلكية بإلغاء الضوضاء">Wireless noise-cancelling headphones</p>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <p class="product-price-lg">$79.00</p>
+                        <p class="stock in"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="متوفر · 12 قطعة">In stock · 12 left</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">Shown at 75%. The column on the start side, as tall as the photo.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Phone · one photo (today)</span>
+              <div class="small-phone @container/page">
+                <div class="gallery">
+                  <div class="gallery-main art-primary"><svg class="art" role="img" aria-label="Wireless headphones"><use href="#art-headphones" /></svg></div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The photo only, full width.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Phone, 320px · five photos</span>
+              <div class="small-phone @container/page">
+                <div class="gallery" data-gallery>
+                  <div class="gallery-main art-primary" data-gallery-main><svg class="art" role="img" aria-label="Wireless headphones"><use href="#art-headphones" /></svg></div>
+                  <div class="gallery-thumbs" role="group" aria-label="Photos">
+                    <button class="gallery-thumb art-primary" type="button" aria-current="true" aria-label="Photo 1 of 5" data-art="art-headphones"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></button>
+                    <button class="gallery-thumb art-muted" type="button" aria-label="Photo 2 of 5" data-art="art-bag"><svg class="art" aria-hidden="true"><use href="#art-bag" /></svg></button>
+                    <button class="gallery-thumb art-primary" type="button" aria-label="Photo 3 of 5" data-art="art-phone"><svg class="art" aria-hidden="true"><use href="#art-phone" /></svg></button>
+                    <button class="gallery-thumb art-muted" type="button" aria-label="Photo 4 of 5" data-art="art-bowl"><svg class="art" aria-hidden="true"><use href="#art-bowl" /></svg></button>
+                    <button class="gallery-thumb art-primary" type="button" aria-label="Photo 5 of 5" data-art="art-teapot"><svg class="art" aria-hidden="true"><use href="#art-teapot" /></svg></button>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="demo-caption">A row under the photo. It scrolls sideways when the photos don't fit.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>gallery.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="gallery.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="buy">
+          <h2 class="demo-title">05 · Buy box and stock</h2>
+          <p class="demo-lead">
+            The quantity can't go under 1 or over the stock. If the product is already in the cart, a line says how many, and the
+            button says "Update cart" (as skinet's product page does).
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">In stock</span>
+              <p class="stock in"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="متوفر · 12 قطعة">In stock · 12 left</span></p>
+              <div class="buy-row"><button class="btn btn-filled buy-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Low stock (5 or fewer)</span>
+              <p class="stock low"><svg class="icon" aria-hidden="true"><use href="#i-warning" /></svg><span data-ar="بقيت 3 قطع فقط">Only 3 left</span></p>
+              <div class="buy-row"><button class="btn btn-filled buy-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-add-shopping-cart" /></svg><span data-ar="أضف إلى السلة">Add to cart</span></button></div>
+              <figcaption class="demo-caption">Uses the warning color of Foundations 17. Add it to styles.css first.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Out of stock</span>
+              <p class="stock out"><svg class="icon" aria-hidden="true"><use href="#i-cancel" /></svg><span data-ar="غير متوفر">Out of stock</span></p>
+              <div class="buy-row"><button class="btn btn-filled buy-btn" type="button" disabled><span data-ar="غير متوفر">Out of stock</span></button><button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg><span data-ar="اسأل البائع">Ask the seller</span></button></div>
+              <figcaption class="demo-caption">The page stays: the buyer can still read it and ask the seller when it's back.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Already in the cart (2)</span>
+              <div class="buy-row">
+                <div class="qty-stepper" role="group" aria-label="Quantity" data-stepper>
+                  <button class="icon-btn" type="button" aria-label="One less" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-remove" /></svg></button>
+                  <input type="number" value="3" min="1" max="12" aria-label="Quantity" />
+                  <button class="icon-btn" type="button" aria-label="One more" data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-add" /></svg></button>
+                </div>
+                <button class="btn btn-filled buy-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg><span data-ar="تحديث السلة">Update cart</span></button>
+              </div>
+              <p class="in-cart"><svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg><span data-ar="لديك 2 في سلتك">You have 2 in your cart</span></p>
+              <figcaption class="demo-caption">Update cart is disabled while the quantity equals the one in the cart.</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>Live stock (Modules C, SignalR): when someone else buys, the stock line changes in place. If it reaches 0, the button turns into Out of stock, with a toast.</li>
+            <li>Live price: if the seller changes the price while you look, the new price shows with a small "Price changed" line under it. It is never changed silently in the cart.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>buy-box.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="buy-box.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="seller">
+          <h2 class="demo-title">06 · The seller, and your own product</h2>
+          <p class="demo-lead">
+            A marketplace buyer buys from a person. The seller box shows who, where, and opens a chat. The seller
+            avatar is the home page's (<code>seller-avatar</code>). No online dot here: it is on the seller page only (Seller profile, section 06).
+          </p>
+          <ul class="notes">
+            <li>When the seller looks at their own product, a primary bar says so. Add to cart and Message seller go away; Edit product takes the filled button, and Sales opens their orders (the Orders page).</li>
+            <li>An admin sees the buyer's view plus the same bar, with "Remove product" (outlined in red, Foundations 25).</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>seller-box.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="seller-box.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>owner-bar.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="owner-bar.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="loading">
+          <h2 class="demo-title">07 · Loading</h2>
+          <p class="demo-lead">
+            While the product loads, grey blocks hold each part's place, so nothing jumps when the data arrives. If the product
+            doesn't exist, the 404 page's "This product isn't available" (Error pages, 04).
+          </p>
+          <ul class="notes">
+            <li>The photo block is the big photo's square, in its place and at its size (<code>.skeleton-photo</code>, in <code>gallery.css</code>). The small photos are not drawn: the count is not known yet, and most products have one photo.</li>
+          </ul>
+          <div class="demo-grid">
+            <figure class="demo-example demo-wide" data-ui>
+              <span class="demo-label">Loading</span>
+              <div class="product-layout mt-0" aria-busy="true" aria-label="Loading the product">
+                <div class="gallery"><div class="skeleton skeleton-photo"></div></div>
+                <div class="buy-box">
+                  <div class="skeleton h-4 w-20"></div>
+                  <div class="skeleton h-8 w-4/5"></div>
+                  <div class="skeleton h-9 w-32"></div>
+                  <div class="skeleton h-11 w-full"></div>
+                  <div class="skeleton h-20 w-full rounded-lg"></div>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>skeleton.css · styles.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="skeleton.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">08 · Phone</h2>
+          <p class="demo-lead">The same page, 390px wide, with the same classes. Scroll inside the phone.</p>
+          <div class="phone-row">
+            <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Photos and buy box</td><td>one under the other, photos first</td><td>side by side, photos sticky</td></tr>
+                  <tr><td>Small photos</td><td>a row under the big photo (a column on the start side from sm), scrolls if they don't fit</td><td>a row under the photo</td></tr>
+                  <tr><td>Name</td><td>24px</td><td>30px (from <code>sm</code>)</td></tr>
+                  <tr><td>Quantity and Add to cart</td><td>one line: 120px stepper, the button takes the rest</td><td></td></tr>
+                  <tr><td>More from the seller</td><td>2 columns</td><td>4 columns</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">09 · Arabic</h2>
+          <p class="demo-lead">Press العربية at the top.</p>
+          <ol class="rules">
+            <li><b>From sm to lg the small photos move to the right</b> of the big one: the start side (<code>me-2</code>, grid order), never "left".</li>
+            <li><b>The breadcrumb's arrows flip</b> (<code>flip-rtl</code>): they point from the shop to the product, right to left.</li>
+            <li><b>− and + don't swap.</b> The stepper keeps − at the start and + at the end, which is the right side in Arabic, like a number line read in the page's direction.</li>
+            <li><b>Prices stay as they are</b>: "$79.00", Western digits, like the rest of the app.</li>
+            <li><b>The seller writes the description in their own language.</b> It is not translated; <code>dir="auto"</code> on it lets an English description stay left to right on an Arabic page.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">10 · Changes to today's files</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Today</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>features/shop/product-details/</code></td><td>one photo, <code>.gallery-main</code> fills the whole column</td><td><code>gallery.css</code>: the small photos (2 or more) in a row under the photo, in a column on the start side from <code>sm</code> to <code>lg</code>; the big photo at most 32rem, 28rem from <code>lg</code>; <code>.skeleton-photo</code> in the big photo's place</td></tr>
+                <tr><td><code>product-item</code></td><td>the card is not a link</td><td>the name is a link to <code>shop/:id</code> covering the card (home page, product card)</td></tr>
+                <tr><td><code>shared/components/qty-stepper</code></td><td>does not exist</td><td>new, also for the cart page: <code>value</code>, <code>min</code>, <code>max</code> → <code>valueChange</code></td></tr>
+                <tr><td><code>styles.css</code></td><td>no warning color, no skeleton</td><td><code>--color-warning</code> (Foundations 17), <code>.skeleton</code></td></tr>
+                <tr><td><code>Product</code> model</td><td>one <code>pictureUrl</code>, no seller</td><td>later: <code>pictureUrls</code>, <code>seller { id, name, city }</code> (Modules A and E)</td></tr>
+                <tr><td><code>public/icons</code></td><td></td><td>add <code>remove</code>, <code>add</code>, <code>edit</code>, <code>warning</code>, <code>local_shipping</code>, <code>lock</code>, <code>chat</code>, <code>receipt_long</code>, <code>arrow_forward</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>product.inStock</code></td><td>In stock · {{n}} left</td><td>En stock · {{n}} restants</td><td>متوفر · {{n}} قطعة</td></tr>
+                <tr><td><code>product.lowStock</code></td><td>Only {{n}} left</td><td>Plus que {{n}}</td><td>بقيت {{n}} قطع فقط</td></tr>
+                <tr><td><code>product.outOfStock</code></td><td>Out of stock</td><td>Rupture de stock</td><td>غير متوفر</td></tr>
+                <tr><td><code>product.addToCart</code></td><td>Add to cart</td><td>Ajouter au panier</td><td>أضف إلى السلة</td></tr>
+                <tr><td><code>product.updateCart</code></td><td>Update cart</td><td>Mettre à jour le panier</td><td>تحديث السلة</td></tr>
+                <tr><td><code>product.inCart</code></td><td>You have {{n}} in your cart</td><td>Vous en avez {{n}} dans votre panier</td><td>لديك {{n}} في سلتك</td></tr>
+                <tr><td><code>product.messageSeller</code></td><td>Message seller</td><td>Écrire au vendeur</td><td>راسل البائع</td></tr>
+                <tr><td><code>product.yours</code></td><td>This is your product. Buyers see it like this.</td><td>C'est votre produit. Les acheteurs le voient ainsi.</td><td>هذا منتجك. هكذا يراه المشترون.</td></tr>
+                <tr><td><code>product.description</code></td><td>Description</td><td>Description</td><td>الوصف</td></tr>
+                <tr><td><code>product.moreFrom</code></td><td>More from {{seller}}</td><td>Plus de {{seller}}</td><td>المزيد من {{seller}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">11 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td>Page</td><td><code>product-page.css</code></td></tr>
+                <tr><td>Photos</td><td><code>gallery.css</code></td></tr>
+                <tr><td>Buy box</td><td><code>buy-box.css</code>, <code>owner-bar.css</code></td></tr>
+                <tr><td>Quantity</td><td>in <code>buy-box.css</code> (<code>.qty-stepper</code>)</td></tr>
+                <tr><td>Seller</td><td><code>seller-box.css</code></td></tr>
+                <tr><td>More from the seller</td><td><code>product-item.css</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

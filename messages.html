@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft messages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="messages.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <symbol id="i-arrow-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+      <symbol id="i-arrow-drop-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></symbol>
+      <symbol id="i-attach-file" viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></symbol>
+      <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 0 1 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0 1 20 12c0 4.42-3.58 8-8 8z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></symbol>
+      <symbol id="i-dark-mode" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+      <symbol id="i-done" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></symbol>
+      <symbol id="i-done-all" viewBox="0 0 24 24"><path d="m18 7-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41 6 19l1.41-1.41L1.83 12 .41 13.41z"/></symbol>
+      <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/></symbol>
+      <symbol id="i-forum" viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+      <symbol id="i-language" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+      <symbol id="i-light-mode" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+      <symbol id="i-more-vert" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+      <symbol id="i-notifications" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+      <symbol id="i-receipt-long" viewBox="0 0 24 24"><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14z"/><path d="M9 7h6v2H9zm7 0h2v2h-2zm-7 3h6v2H9zm7 0h2v2h-2z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+      <symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+      <symbol id="i-storefront" viewBox="0 0 24 24"><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M22.99 9C19.15 5.16 13.8 3.76 8.84 4.78l2.52 2.52c3.47-.17 6.99 1.05 9.63 3.7l2-2zm-4 4a9.793 9.793 0 0 0-4.49-2.56l3.53 3.53.96-.97zM2 3.05 5.07 6.1C3.6 6.82 2.22 7.78 1 9l1.99 2c1.24-1.24 2.67-2.16 4.2-2.77l2.24 2.24A9.684 9.684 0 0 0 5 13v.01L6.99 15a7.042 7.042 0 0 1 4.92-2.06L18.98 20l1.27-1.26L3.29 1.79 2 3.05zM9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/></symbol>
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+      <symbol id="art-bowl" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M16 50h88c0 26-18 42-44 42S16 76 16 50z" />
+        <ellipse cx="60" cy="50" rx="44" ry="9" fill="currentColor" />
+        <ellipse cx="60" cy="50" rx="37" ry="5.5" style="fill: var(--art-detail)" opacity=".55" />
+        <path fill="currentColor" d="M46 91h28v7H46z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M28 66c16 8 48 8 64 0M38 80c12 5 32 5 44 0" />
+      </symbol>
+      <symbol id="art-teapot" viewBox="0 0 120 120">
+        <circle cx="60" cy="16" r="4" fill="currentColor" />
+        <path fill="currentColor" d="M60 20c-8 0-13 6-14 14h28c-1-8-6-14-14-14z" />
+        <path fill="currentColor" d="M46 36h28v6H46z" />
+        <path fill="currentColor" d="M48 44h24c6 6 12 16 12 28 0 12-6 20-12 24H48c-6-4-12-12-12-24 0-12 6-22 12-28z" />
+        <path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M82 54c12 0 16 8 14 18-2 9-8 14-14 16" />
+        <path fill="currentColor" d="M40 70c-10-2-18-14-22-28l5-2c4 10 10 18 19 20z" />
+        <path fill="currentColor" d="M44 96h32v6H44z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M42 66c12 5 24 5 36 0M44 80c11 4 21 4 32 0" />
+      </symbol>
+      <symbol id="art-bag" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="5" d="M44 46V36c0-10 7-16 16-16s16 6 16 16v10" />
+        <rect x="24" y="44" width="72" height="58" rx="10" fill="currentColor" />
+        <path style="fill: var(--art-detail)" opacity=".35" d="M24 54c0-6 4-10 10-10h52c6 0 10 4 10 10v6c-10 10-24 14-36 14s-26-4-36-14z" />
+        <circle cx="60" cy="74" r="4.5" style="fill: var(--art-detail)" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2" stroke-dasharray="3 4" d="M32 94h56" />
+      </symbol>
+      <symbol id="art-phone" viewBox="0 0 120 120">
+        <rect x="38" y="12" width="44" height="96" rx="8" fill="currentColor" />
+        <rect x="43" y="22" width="34" height="70" rx="2" style="fill: var(--art-detail)" opacity=".85" />
+        <circle cx="60" cy="100" r="3" style="fill: var(--art-detail)" />
+      </symbol>
+      <symbol id="art-headphones" viewBox="0 0 120 120">
+        <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M28 72V58a32 32 0 0 1 64 0v14" />
+        <rect x="20" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <rect x="80" y="64" width="20" height="36" rx="8" fill="currentColor" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M30 74v16M90 74v16" />
+      </symbol>
+      <symbol id="art-shoe" viewBox="0 0 120 120">
+        <path fill="currentColor" d="M12 86V50c0-4 3-6 7-5l19 5c6 2 12 1 16-3l6-6c10 14 26 22 44 26 6 1 10 6 10 12v7z" />
+        <path fill="currentColor" d="M12 90h102v6c0 4-3 7-7 7H19c-4 0-7-3-7-7z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="2.5" stroke-linecap="round" d="M60 52l8 8M68 47l8 8M76 44l8 8M12 90h102" />
+      </symbol>
+      <symbol id="art-ball" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="44" fill="currentColor" />
+        <path style="fill: var(--art-detail)" d="M60 44l16 11-6 19H50l-6-19z" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" d="M60 44V17M76 55l25-9M70 74l15 22M50 74 35 96M44 55l-25-9" />
+      </symbol>
+      <symbol id="art-book" viewBox="0 0 120 120">
+        <rect x="28" y="14" width="64" height="92" rx="4" fill="currentColor" />
+        <rect x="28" y="14" width="10" height="92" rx="3" style="fill: var(--art-detail)" opacity=".35" />
+        <path fill="none" style="stroke: var(--art-detail)" stroke-width="3" stroke-linecap="round" d="M50 38h30M50 48h22" />
+      </symbol>
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="index.html" data-foundations>Foundations</a>
+            <a href="home.html">Home page</a>
+            <a href="shop.html">Shop page</a>
+            <a href="profile.html">Profile and settings</a>
+            <a href="auth.html">Log in and Register</a>
+            <a href="errors.html">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html" aria-current="page">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#list">04 conversations</a>
+          <a href="#thread">05 thread and context</a>
+          <a href="#bubbles">06 messages</a>
+          <a href="#composer-section">07 writing</a>
+          <a href="#live">08 live</a>
+          <a href="#safety">09 block and report</a>
+          <a href="#empty">10 empty</a>
+          <a href="#phone">11 phone</a>
+          <a href="#arabic">12 Arabic</a>
+          <a href="#changes">13 changes</a>
+          <a href="#components">14 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Messages</h1>
+          <p class="demo-lead">
+            Buyers and sellers talk here (Modules D: "User interaction — chat"), live through SignalR, with who is online
+            (Modules C: presence, reconnection). A conversation starts from "Message seller" on a product, or from an order.
+          </p>
+          <ol class="rules">
+            <li><b>Every conversation says what it is about.</b> A bar at the top shows the product (or the order), so nobody asks "which one?".</li>
+            <li><b>Mine and theirs never look alike.</b> Mine at the end, filled in primary; theirs at the start, on the container color with a border.</li>
+            <li><b>Status is quiet.</b> Sent and read are a small check under my last message; online is a green dot and a word.</li>
+            <li><b>The inbox fills the window.</b> The list and the thread scroll on their own; the page itself doesn't scroll, and has no footer.</li>
+            <li><b>Safe by default.</b> Block and Report are one menu away. Card numbers and passwords are never asked for here.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. Type a message and press Enter or Send; open the ⋮ menu; pick another conversation. Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/messages/karim</span></div>
+
+            <div id="mock" class="main-container @container/page" data-ui>
+              <!-- 1 Header: the home page header, signed in -->
+              <header class="header" data-part="1 Header">
+                <div class="header-content">
+                  <a class="logo" href="#" aria-label="SouqCraft">
+                    <svg class="logo-svg" viewBox="-4 -4 212 64" direction="ltr" aria-hidden="true">
+                      <path class="logo-mark" fill-rule="evenodd" d="M14 0 H42 A14 14 0 0 1 56 14 V42 A14 14 0 0 1 42 56 H14 A14 14 0 0 1 0 42 V14 A14 14 0 0 1 14 0 Z M18 42 V27 A10 10 0 0 1 38 27 V42 Z" />
+                      <path class="logo-mark" d="M28 28 L32 33 L28 38 L24 33 Z" />
+                      <text class="logo-word" x="68" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="500">Souq<tspan class="logo-mark">Craft</tspan></text>
+                    </svg>
+                  </a>
+                  <nav class="nav-links" aria-label="Main">
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span data-ar="الرئيسية">Home</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="المتجر">Shop</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-badge" /></svg><span data-ar="ملف البائع">Seller profile</span></a>
+                    <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-info" /></svg><span data-ar="حول">About</span></a>
+                  </nav>
+                  <div class="nav-actions">
+                    <div class="nav-tools">
+                      <button class="icon-btn" type="button" aria-label="Switch theme" data-toggle-theme>
+                        <svg class="icon dark:hidden" aria-hidden="true"><use href="#i-light-mode" /></svg>
+                        <svg class="icon hidden dark:inline-block" aria-hidden="true"><use href="#i-dark-mode" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" aria-label="Change language" data-toggle-lang>
+                        <svg class="icon" aria-hidden="true"><use href="#i-language" /></svg>
+                      </button>
+                    </div>
+                    <div class="app-menu notifications-menu">
+                      <button class="icon-btn" type="button" aria-label="Notifications, 3 unread" aria-expanded="false" data-bell>
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#i-notifications" />
+                        </svg>
+                        <span class="badge" dir="ltr">3</span>
+                      </button>
+                    </div>
+                    <a class="icon-btn" href="#" aria-label="Shopping cart, 2 items">
+                      <svg class="icon" aria-hidden="true"><use href="#i-shopping-cart" /></svg>
+                      <span class="badge" dir="ltr">2</span>
+                    </a>
+                    <div class="auth-links">
+                      <span class="separator"></span>
+                      <button class="avatar-btn" type="button" aria-label="Account menu" aria-expanded="false">
+                        <span class="user-avatar">SB</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg>
+                      </button>
+                    </div>
+                    <button class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="inbox" data-inbox>
+                <!-- 2 Conversations -->
+                <section class="inbox-list" aria-label="Conversations" data-part="2 Conversations">
+                  <div class="list-head">
+                    <h2 class="list-title" data-ar="الرسائل">Messages</h2>
+                    <div class="list-search"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><input class="app-input" type="search" aria-label="Search messages" placeholder="Search" data-ar-placeholder="بحث" /></div>
+                    <div class="list-filters" role="group" aria-label="Show">
+                      <button class="list-filter" type="button" aria-pressed="true" data-ar="الكل">All</button>
+                      <button class="list-filter" type="button" aria-pressed="false" data-ar="غير مقروءة">Unread</button>
+                      <button class="list-filter" type="button" aria-pressed="false" data-ar="مشترياتي">Buying</button>
+                      <button class="list-filter" type="button" aria-pressed="false" data-ar="مبيعاتي">Selling</button>
+                    </div>
+                  </div>
+                  <div class="conversations">
+                    <button class="conversation unread" type="button" aria-current="true" data-conversation data-open-thread>
+                      <span class="chat-avatar" aria-hidden="true">K<span class="presence-dot"></span></span>
+                      <span class="conversation-name">Karim</span>
+                      <span class="conversation-time">10:09</span>
+                      <span class="conversation-preview" data-ar="هل تريد تغليف الهدية؟ إنه مجاني.">Do you want gift wrapping? It's free.</span>
+                      <span class="unread-badge" aria-label="1 unread">1</span>
+                    </button>
+                    <button class="conversation" type="button" data-conversation data-open-thread>
+                      <span class="chat-avatar" aria-hidden="true">A<span class="presence-dot"></span></span>
+                      <span class="conversation-name">Aicha</span>
+                      <span class="conversation-time" data-ar="أمس">Yesterday</span>
+                      <span class="conversation-preview" data-ar="حذاؤك في الطريق.">Your shoes are on the way.</span>
+                    </button>
+                    <button class="conversation unread" type="button" data-conversation data-open-thread>
+                      <span class="chat-avatar alt" aria-hidden="true">Y</span>
+                      <span class="conversation-name">Youssef Alami</span>
+                      <span class="conversation-time" data-ar="الإثنين">Mon</span>
+                      <span class="conversation-preview" data-ar="هل الهاتف ما زال متوفرًا؟">Is the phone still available?</span>
+                      <span class="unread-badge" aria-label="2 unread">2</span>
+                    </button>
+                    <button class="conversation" type="button" data-conversation data-open-thread>
+                      <span class="chat-avatar alt" aria-hidden="true">N</span>
+                      <span class="conversation-name">Nadia</span>
+                      <span class="conversation-time" data-ar="28 أكتوبر">28 Oct</span>
+                      <span class="conversation-preview" data-ar="أنت: شكرًا، وصلني!">You: Thanks, got it!</span>
+                    </button>
+                  </div>
+                </section>
+
+                <!-- 3 Thread -->
+                <section class="inbox-thread" aria-label="Conversation with Karim" data-part="3 Thread">
+                  <div class="thread-head">
+                    <button class="icon-btn thread-back" type="button" aria-label="Back to conversations" data-close-thread><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-arrow-back" /></svg></button>
+                    <span class="chat-avatar size-10!" aria-hidden="true">K<span class="presence-dot"></span></span>
+                    <div class="thread-who">
+                      <a class="thread-name" href="#">Karim</a>
+                      <span class="thread-status" data-ar="متصل الآن · بائع في الرباط">Online · Seller in Rabat</span>
+                    </div>
+                    <div class="relative">
+                      <button class="icon-btn" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="false" data-menu-button><svg class="icon" aria-hidden="true"><use href="#i-more-vert" /></svg></button>
+                      <div class="menu-panel absolute end-0 top-11 z-30" role="menu" hidden data-menu>
+                        <button type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="عرض الملف الشخصي">View profile</span></button>
+                        <button type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-flag" /></svg><span data-ar="إبلاغ">Report</span></button>
+                        <button class="danger" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-block" /></svg><span data-ar="حظر كريم">Block Karim</span></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 4 About -->
+                  <div class="context-bar" data-part="4 About">
+                    <span class="context-photo art-primary"><svg class="art" aria-hidden="true"><use href="#art-headphones" /></svg></span>
+                    <span class="context-text"><b>Wireless noise-cancelling headphones</b><span><span>$79.00</span> · <span data-ar="في الطلب #1042">in order #1042</span></span></span>
+                    <a class="btn btn-text h-9" href="#" data-ar="عرض">View</a>
+                  </div>
+
+                  <!-- 5 Messages -->
+                  <div class="messages" role="log" aria-live="polite" aria-label="Messages" data-part="5 Messages" data-messages>
+                    <p class="event"><svg class="icon" aria-hidden="true"><use href="#i-receipt-long" /></svg><span data-ar="تم دفع الطلب #1042 ·">Order #1042 was paid ·</span> <a href="#" data-ar="عرض الطلب">View order</a></p>
+                    <p class="day-divider" data-ar="اليوم">Today</p>
+                    <div class="bubble-row group-start">
+                      <p class="bubble" data-ar="مرحبًا سارة! شكرًا على طلبك.">Hi Sara! Thanks for your order.</p>
+                    </div>
+                    <div class="bubble-row">
+                      <p class="bubble" data-ar="سأشحن السماعات والكتب صباح الغد.">I'll ship the headphones and the books tomorrow morning.</p>
+                      <span class="bubble-meta">10:02</span>
+                    </div>
+                    <div class="bubble-row mine group-start">
+                      <p class="bubble" data-ar="رائع، شكرًا!">Great, thank you!</p>
+                    </div>
+                    <div class="bubble-row mine">
+                      <p class="bubble" data-ar="هل الكابل الأصلي في العلبة؟">Is the original cable in the box?</p>
+                      <span class="bubble-meta">10:05 <svg class="icon read" role="img" aria-label="Read"><use href="#i-done-all" /></svg></span>
+                    </div>
+                    <div class="bubble-row group-start">
+                      <span class="bubble-photo art-primary"><svg class="art" role="img" aria-label="Photo: the headphones, the cable and the box"><use href="#art-headphones" /></svg></span>
+                    </div>
+                    <div class="bubble-row">
+                      <p class="bubble" data-ar="نعم، ها هي مع كل شيء.">Yes, here it is with everything.</p>
+                      <span class="bubble-meta">10:07</span>
+                    </div>
+                    <p class="day-divider new" data-ar="جديد">New</p>
+                    <div class="bubble-row group-start">
+                      <p class="bubble" data-ar="هل تريد تغليف الهدية؟ إنه مجاني.">Do you want gift wrapping? It's free.</p>
+                      <span class="bubble-meta">10:09</span>
+                    </div>
+                    <p class="mt-2 flex items-center gap-2 text-xs text-muted" data-typing><span class="typing" aria-hidden="true"><span></span><span></span><span></span></span><span data-ar="كريم يكتب…">Karim is typing…</span></p>
+                  </div>
+
+                  <!-- 6 Composer -->
+                  <form class="composer" data-ui-form data-part="6 Write" data-composer>
+                    <button class="icon-btn" type="button" aria-label="Attach a photo"><svg class="icon" aria-hidden="true"><use href="#i-attach-file" /></svg></button>
+                    <textarea class="composer-input" rows="1" maxlength="1000" aria-label="Message to Karim" placeholder="Write a message" data-ar-placeholder="اكتب رسالة"></textarea>
+                    <button class="send-btn" type="submit" aria-label="Send" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-send" /></svg></button>
+                  </form>
+                </section>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">No footer here: the inbox fills the window, like the app's other full-screen tools.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts these numbers on the page.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header, with a Messages icon and its unread count (section 13)</td><td>unread total, live</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Conversations</b></td><td>Search, filter, pick a conversation</td><td>conversations: the other person, last message, time, unread count, online</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Thread</b></td><td>Who you're talking to, if they're online, the menu</td><td>the other person, presence (Modules C)</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>About</b></td><td>The product or order the conversation is about</td><td><code>productId</code> or <code>orderId</code> on the conversation</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Messages</b></td><td>The conversation, oldest at the top, newest at the bottom; order events in between</td><td>messages, 30 at a time, older ones on scroll up</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Write</b></td><td>Write, attach a photo, send</td><td>SignalR <code>SendMessage</code>; photos through the upload module (Modules E)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">
+            The inbox is one framed box under the header, as tall as the window (<code>100dvh</code> minus the header). From
+            <code>md</code>: the list (320px) and the thread side by side. On a phone: the list, or the thread, never both (section 11).
+          </p>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>messages-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="messages-page.css">/* The inbox fills the window under the header: the list and the thread scroll on their own,
+   the page doesn't. md and up: side by side. Phones: one or the other (.show-thread) */
+.inbox {
+  @apply grid h-[calc(100dvh-4rem)] overflow-hidden border-outline-variant bg-surface-container
+  md:mx-auto md:my-6 md:h-[calc(100dvh-7rem)] md:w-[calc(100%_-_2rem)] md:max-w-[78rem] md:grid-cols-[20rem_1fr] md:rounded-xl md:border;
+}
+
+.inbox-list {
+  @apply flex min-h-0 flex-col md:border-e md:border-outline-variant;
+
+  .show-thread &amp; {
+    @apply max-md:hidden;
+  }
+}
+
+.inbox-thread {
+  @apply flex min-h-0 min-w-0 flex-col;
+
+  .inbox:not(.show-thread) &amp; {
+    @apply max-md:hidden;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="list">
+          <h2 class="demo-title">04 · Conversations</h2>
+          <p class="demo-lead">
+            One row per person: avatar with the online dot, name, time of the last message, the message, and how many are unread.
+            The open conversation has the primary tint and <code>aria-current</code>.
+          </p>
+          <ul class="notes">
+            <li>Unread rows have a darker preview and a count badge; opening the conversation clears both.</li>
+            <li>Filters: All, Unread, Buying (I'm the buyer), Selling (I'm the seller). They wrap; they never scroll.</li>
+            <li>The time is short: "10:09" today, "Yesterday", the weekday this week, then the date.</li>
+            <li>"You: " in front of the preview when the last message is mine.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>conversation-list.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="conversation-list.css">.list-head {
+  @apply flex flex-col gap-3 border-b border-outline-variant p-4;
+}
+
+.list-title {
+  @apply text-xl font-bold tracking-tight;
+}
+
+.list-search {
+  --icon-size: 1.25rem;
+  @apply relative;
+
+  .icon {
+    @apply pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted;
+  }
+
+  .app-input {
+    @apply h-10 ps-10;
+  }
+}
+
+.list-filters {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.list-filter {
+  @apply h-8 cursor-pointer rounded-full border border-outline-variant px-3 text-xs font-medium hover:bg-on-surface/8;
+
+  &amp;[aria-pressed="true"] {
+    @apply border-transparent bg-primary/10 text-primary;
+  }
+}
+
+.conversations {
+  @apply flex-1 overflow-y-auto overscroll-contain p-2;
+}
+
+/* Avatar, name and time, then the last message and the unread count */
+.conversation {
+  @apply grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-0.5 rounded-lg p-2.5 text-start hover:bg-on-surface/5;
+
+  &amp;[aria-current="true"] {
+    @apply bg-primary/10;
+  }
+}
+
+.conversation-name {
+  @apply truncate text-sm font-medium;
+}
+
+.conversation-time {
+  @apply text-xs text-muted tabular-nums;
+}
+
+.conversation-preview {
+  @apply col-start-2 truncate text-sm text-muted;
+
+  .unread &amp; {
+    @apply font-medium text-on-surface;
+  }
+}
+
+.unread-badge {
+  @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-on-primary;
+}</code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>presence.css · shared</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="presence.css">/* An avatar with its online dot (the home page's sellers) */
+.chat-avatar {
+  @apply relative row-span-2 flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-on-primary;
+
+  &amp;.alt {
+    @apply bg-on-surface/15 text-on-surface;
+  }
+}
+
+.presence-dot {
+  @apply absolute -end-0.5 -bottom-0.5 size-3.5 rounded-full border-2 border-surface-container bg-success;
+}
+
+/* "typing…": three dots that only move if the user allows motion */
+.typing {
+  @apply inline-flex items-center gap-1;
+
+  span {
+    @apply size-1.5 rounded-full bg-current motion-safe:animate-bounce;
+  }
+
+  span:nth-child(2) {
+    @apply [animation-delay:150ms];
+  }
+
+  span:nth-child(3) {
+    @apply [animation-delay:300ms];
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="thread">
+          <h2 class="demo-title">05 · Thread and what it's about</h2>
+          <p class="demo-lead">
+            The head says who and whether they're online ("Online", or "Last seen 2 hours ago"). Under it, the product the
+            conversation is about, with its price and a View link. When an order exists, order events (paid, shipped, delivered) show in the thread as small grey lines.
+          </p>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>thread.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="thread.css">.thread-head {
+  @apply flex items-center gap-3 border-b border-outline-variant px-3 py-2.5 md:px-4;
+}
+
+.thread-back {
+  @apply md:hidden;
+}
+
+.thread-who {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.thread-name {
+  @apply w-fit truncate font-medium hover:underline;
+}
+
+.thread-status {
+  @apply text-xs text-success;
+
+  &amp;.offline {
+    @apply text-muted;
+  }
+}
+
+/* What the conversation is about: the product, with its price and a link */
+.context-bar {
+  @apply flex items-center gap-3 border-b border-outline-variant bg-on-surface/3 px-4 py-2;
+}
+
+.context-photo {
+  @apply flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-on-surface/5;
+}
+
+.context-text {
+  @apply flex min-w-0 flex-1 flex-col text-sm;
+
+  b {
+    @apply truncate font-medium;
+  }
+
+  span {
+    @apply text-xs text-muted tabular-nums;
+  }
+}
+
+/* The messages scroll; the newest is at the bottom */
+.messages {
+  @apply flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-3 py-4 md:px-6;
+}
+
+.day-divider {
+  @apply my-3 flex items-center gap-3 text-xs text-muted;
+
+  &amp;::before,
+  &amp;::after {
+    @apply h-px flex-1 bg-outline-variant content-[''];
+  }
+
+  &amp;.new {
+    @apply text-primary;
+
+    &amp;::before,
+    &amp;::after {
+      @apply bg-primary/40;
+    }
+  }
+}
+
+/* Something that happened, not something someone said: the order shipped */
+.event {
+  --icon-size: 1rem;
+  @apply my-2 flex items-center gap-1.5 self-center rounded-full bg-on-surface/5 px-3 py-1 text-xs text-muted;
+
+  a {
+    @apply font-medium text-primary hover:underline;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="bubbles">
+          <h2 class="demo-title">06 · Messages</h2>
+          <p class="demo-lead">
+            Messages from one person in a row are a group: one gap above it, the time and status only under its last message,
+            and a less round corner on the sender's side.
+          </p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Sending · sent · read</span>
+              <div class="flex flex-col gap-3">
+                <div class="bubble-row mine"><p class="bubble opacity-70" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-meta"><span data-ar="جارٍ الإرسال…">Sending…</span></span></div>
+                <div class="bubble-row mine"><p class="bubble" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-meta">10:12 <svg class="icon" role="img" aria-label="Sent"><use href="#i-done" /></svg></span></div>
+                <div class="bubble-row mine"><p class="bubble" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-meta">10:12 <svg class="icon read" role="img" aria-label="Read"><use href="#i-done-all" /></svg></span></div>
+              </div>
+              <figcaption class="demo-caption">One check: sent. Two checks in primary: read. Each icon has a name for screen readers.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Not sent</span>
+              <div class="bubble-row mine"><p class="bubble opacity-70" data-ar="أراك غدًا">See you tomorrow</p><span class="bubble-failed"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="لم تُرسل.">Not sent.</span> <button type="button" data-ar="أعد المحاولة">Try again</button></span></div>
+              <figcaption class="demo-caption">The text stays, so nothing is typed twice.</figcaption>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>bubble.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="bubble.css">/* Theirs at the start, on the container color with a border. Mine at the end, in primary.
+   The corner nearest the sender is less round, so a group reads as one voice */
+.bubble-row {
+  @apply flex flex-col items-start gap-1;
+
+  &amp;.mine {
+    @apply items-end;
+  }
+
+  &amp; + &amp; {
+    @apply mt-0.5;
+  }
+
+  &amp;.group-start {
+    @apply mt-3;
+  }
+}
+
+.bubble {
+  @apply max-w-[min(32rem,85%)] rounded-2xl rounded-es-md border border-outline-variant bg-surface px-3.5 py-2 text-sm leading-relaxed break-words whitespace-pre-line;
+
+  .mine &amp; {
+    @apply rounded-es-2xl rounded-ee-md border-transparent bg-primary text-on-primary;
+  }
+}
+
+/* A photo in a message */
+.bubble-photo {
+  @apply flex aspect-[4/3] w-56 items-center justify-center overflow-hidden rounded-2xl bg-on-surface/5;
+}
+
+/* Time and sent / read under the last message of a group */
+.bubble-meta {
+  --icon-size: 1rem;
+  @apply flex items-center gap-1 px-1 text-xs text-muted tabular-nums;
+
+  .read {
+    @apply text-primary;
+  }
+}
+
+.bubble-failed {
+  --icon-size: 1rem;
+  @apply flex items-center gap-1 px-1 text-xs text-error;
+
+  button {
+    @apply cursor-pointer font-medium underline;
+  }
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="composer-section">
+          <h2 class="demo-title">07 · Writing</h2>
+          <p class="demo-lead">
+            Attach, the text, Send. Send is a round filled button, grey and disabled while the text is empty. The text grows up to
+            5 lines, then scrolls.
+          </p>
+          <ul class="notes">
+            <li>Enter sends; Shift+Enter starts a new line. On a phone the keyboard's own Send key sends.</li>
+            <li>1000 characters at most. The count appears only from 900.</li>
+            <li>A photo is uploaded first (progress on the photo, the product form's upload), then sent.</li>
+            <li>The text is kept per conversation while you switch between them.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>composer.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="composer.css">/* Attach, the text, Send. The text grows up to 5 lines; Enter sends, Shift+Enter is a new line */
+.composer {
+  --icon-size: 1.25rem;
+  @apply flex items-end gap-2 border-t border-outline-variant p-3;
+}
+
+.composer-input {
+  @apply max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-outline bg-transparent px-4 py-2.5 text-sm leading-6 [field-sizing:content]
+  placeholder:text-muted focus:border-on-surface focus:ring-1 focus:ring-on-surface focus:outline-hidden;
+}
+
+/* Send: filled when there is something to send */
+.send-btn {
+  @apply flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-on-primary hover:bg-primary/90
+  disabled:cursor-not-allowed disabled:bg-on-surface/10 disabled:text-muted;
+}
+
+.composer-note {
+  @apply px-4 pb-2 text-center text-xs text-muted;
+}</code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="live">
+          <h2 class="demo-title">08 · Live</h2>
+          <p class="demo-lead">Everything arrives through SignalR (Modules C), without reloading.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Typing and new messages</span>
+              <p class="day-divider new" data-ar="جديد">New</p>
+              <p class="flex items-center gap-2 text-xs text-muted"><span class="typing" aria-hidden="true"><span></span><span></span><span></span></span><span data-ar="كريم يكتب…">Karim is typing…</span></p>
+              <figcaption class="demo-caption">"New" marks the first unread message when the thread opens. The dots move only if the user allows motion.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Connection lost</span>
+              <div class="alert alert-info" role="status"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg><span data-ar="انقطع الاتصال. نعيد الاتصال… رسائلك محفوظة وستُرسل لاحقًا.">Connection lost. Reconnecting… Your messages are kept and will be sent.</span></div>
+              <figcaption class="demo-caption">Modules C: "Reconnection and disconnect handling". It sits above the composer and goes away by itself.</figcaption>
+            </figure>
+          </div>
+          <ul class="notes">
+            <li>A new message in another conversation moves it to the top of the list and adds to its count, and to the header's count. No sound, no pop-up while the user is in Messages.</li>
+            <li>Outside Messages, a new message is a notification in the bell (Modules C), not a toast.</li>
+            <li>The thread scrolls to a new message only if the user is already at the bottom; otherwise a "1 new message ↓" button appears.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="safety">
+          <h2 class="demo-title">09 · Block and report</h2>
+          <p class="demo-lead">The ⋮ menu in the thread's head: View profile, Report, Block. Block is in the error color and asks first.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">The menu</span>
+              <div class="menu-panel">
+                <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="عرض الملف الشخصي">View profile</span></button>
+                <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-flag" /></svg><span data-ar="إبلاغ">Report</span></button>
+                <button class="danger" type="button"><svg class="icon" aria-hidden="true"><use href="#i-block" /></svg><span data-ar="حظر كريم">Block Karim</span></button>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">After blocking</span>
+              <p class="composer-note border-t border-outline-variant pt-3" data-ar="حظرت كريم. لا يمكنكما مراسلة بعضكما.">You blocked Karim. You can't message each other.</p>
+              <button class="btn btn-text mx-auto" type="button" data-ar="إلغاء الحظر">Unblock</button>
+              <figcaption class="demo-caption">The composer is replaced by this line. Past messages stay readable.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="empty">
+          <h2 class="demo-title">10 · Empty</h2>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">No conversations yet</span>
+              <div class="empty-box">
+                <svg class="icon" aria-hidden="true"><use href="#i-forum" /></svg>
+                <p class="font-bold" data-ar="لا توجد رسائل بعد">No messages yet</p>
+                <p class="text-sm text-muted" data-ar="اضغط «راسل البائع» في صفحة منتج لطرح سؤال.">Press “Message seller” on a product to ask a question.</p>
+                <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-storefront" /></svg><span data-ar="اذهب إلى المتجر">Go to the shop</span></a>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Desktop, nothing open</span>
+              <div class="empty-box">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+                <p class="text-sm text-muted" data-ar="اختر محادثة لقراءتها.">Pick a conversation to read it.</p>
+              </div>
+              <figcaption class="demo-caption">On /messages with no conversation in the URL, the thread side shows this.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">11 · Phone</h2>
+          <p class="demo-lead">
+            390px wide: the list fills the screen; a tap on a conversation opens the thread over it, with a back arrow.
+            Switch with the buttons above the phone, or tap a conversation in it.
+          </p>
+          <div class="phone-row" data-tabs>
+            <div class="flex flex-col items-center gap-3">
+              <div class="demo-tabs justify-center" role="tablist" aria-label="Screen on the phone">
+                <button type="button" role="tab" aria-selected="true" data-tab="list">Conversations</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="thread">Thread</button>
+              </div>
+              <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>md 768</th></tr></thead>
+                <tbody>
+                  <tr><td>Inbox</td><td>full width, no frame</td><td>a framed box, 24px from the edges</td></tr>
+                  <tr><td>List and thread</td><td>one at a time; the URL has the conversation, so Back works</td><td>side by side</td></tr>
+                  <tr><td>Thread head</td><td>back arrow, then the person</td><td>no back arrow</td></tr>
+                  <tr><td>Bubbles</td><td>85% of the width at most</td><td>512px at most</td></tr>
+                  <tr><td>Composer</td><td>sticks above the keyboard</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">12 · Arabic</h2>
+          <ol class="rules">
+            <li><b>Mine moves to the left, theirs to the right</b>: "start" and "end", not left and right. The sharp corner follows.</li>
+            <li><b>Each message keeps its own direction</b>: <code>dir="auto"</code> on every bubble, so an English message on an Arabic page reads left to right.</li>
+            <li><b>Send and back arrows flip</b> (<code>flip-rtl</code>).</li>
+            <li><b>The list moves to the right</b>, the thread to the left, by the grid itself.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">13 · Changes to today's files</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>features/messages/</code></td><td>new: <code>messages</code> on <code>/messages</code> and <code>/messages/:userId</code>; auth guard; the layout hides the footer on this route</td></tr>
+                <tr><td><code>core/services/chat.service.ts</code></td><td>new: conversations and messages as signals, fed by the SignalR hub (Modules B: "SignalR hub"; C: "SignalR client service")</td></tr>
+                <tr><td><code>layout/header</code></td><td>a Messages icon button (<code>chat</code>) with the unread count, between the cart and the avatar</td></tr>
+                <tr><td>Product page, Orders</td><td>"Message seller", "Message Karim", "Message Sara" open <code>/messages/:userId?product=42</code> or <code>?order=1042</code></td></tr>
+                <tr><td>backend</td><td><code>Conversation</code> (two users, product or order) and <code>Message</code> (text, photo, sentAt, readAt); hub methods <code>SendMessage</code>, <code>Typing</code>, <code>MarkRead</code>; block list</td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>send</code>, <code>attach_file</code>, <code>more_vert</code>, <code>done</code>, <code>done_all</code>, <code>block</code>, <code>flag</code>, <code>forum</code>, <code>wifi_off</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>messages.title</code></td><td>Messages</td><td>Messages</td><td>الرسائل</td></tr>
+                <tr><td><code>messages.filters.*</code></td><td>All · Unread · Buying · Selling</td><td>Tout · Non lus · Achats · Ventes</td><td>الكل · غير مقروءة · مشترياتي · مبيعاتي</td></tr>
+                <tr><td><code>messages.write</code></td><td>Write a message</td><td>Écrire un message</td><td>اكتب رسالة</td></tr>
+                <tr><td><code>messages.online</code></td><td>Online</td><td>En ligne</td><td>متصل الآن</td></tr>
+                <tr><td><code>messages.lastSeen</code></td><td>Last seen {{time}}</td><td>Vu {{time}}</td><td>آخر ظهور {{time}}</td></tr>
+                <tr><td><code>messages.typing</code></td><td>{{name}} is typing…</td><td>{{name}} écrit…</td><td>{{name}} يكتب…</td></tr>
+                <tr><td><code>messages.you</code></td><td>You: {{text}}</td><td>Vous : {{text}}</td><td>أنت: {{text}}</td></tr>
+                <tr><td><code>messages.notSent</code></td><td>Not sent.</td><td>Non envoyé.</td><td>لم تُرسل.</td></tr>
+                <tr><td><code>messages.reconnecting</code></td><td>Connection lost. Reconnecting… Your messages are kept and will be sent.</td><td>Connexion perdue. Reconnexion… Vos messages seront envoyés.</td><td>انقطع الاتصال. نعيد الاتصال… رسائلك محفوظة وستُرسل لاحقًا.</td></tr>
+                <tr><td><code>messages.block</code></td><td>Block {{name}}</td><td>Bloquer {{name}}</td><td>حظر {{name}}</td></tr>
+                <tr><td><code>messages.blocked</code></td><td>You blocked {{name}}. You can't message each other.</td><td>Vous avez bloqué {{name}}. Vous ne pouvez plus vous écrire.</td><td>حظرت {{name}}. لا يمكنكما مراسلة بعضكما.</td></tr>
+                <tr><td><code>messages.empty</code></td><td>No messages yet</td><td>Aucun message</td><td>لا توجد رسائل بعد</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 14 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">14 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>CSS</th></tr></thead>
+              <tbody>
+                <tr><td>Page</td><td><code>messages-page.css</code></td></tr>
+                <tr><td>List</td><td><code>conversation-list.css</code></td></tr>
+                <tr><td>Avatar</td><td><code>presence.css</code></td></tr>
+                <tr><td>Thread</td><td><code>thread.css</code></td></tr>
+                <tr><td>Message</td><td><code>bubble.css</code></td></tr>
+                <tr><td>Composer</td><td><code>composer.css</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark (or #dark) to start in dark mode, ?ar in Arabic, ?parts with the parts shown,
+      // ?tab=<name> on another tab.
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const themeButton = document.getElementById("theme-button");
+      const langButton = document.getElementById("lang-button");
+      const partsButton = document.getElementById("parts-button");
+      const mock = document.getElementById("mock");
+
+      // On disk the Foundations page is playground.html; in the artifact it is index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
+      }
+
+      // Phone: a copy of the page, in a 390px frame.
+      const phoneScreen = document.getElementById("phone-screen");
+      if (phoneScreen) {
+        const phone = mock.cloneNode(true);
+        phone.removeAttribute("id");
+        phone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        phone.querySelectorAll("[for], [aria-describedby], [aria-labelledby]").forEach((el) => {
+          el.removeAttribute("for");
+          el.removeAttribute("aria-describedby");
+          el.removeAttribute("aria-labelledby");
+        });
+        phone.querySelectorAll("[data-part]").forEach((el) => el.removeAttribute("data-part"));
+        phone.querySelectorAll("[name]").forEach((el) => el.setAttribute("name", `${el.getAttribute("name")}-phone`));
+        phoneScreen.append(phone);
+      }
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+      }
+
+      // Arabic: only the designs flip ([data-ui]), not this page's own text.
+      function setArabic(arabic) {
+        document.querySelectorAll("[data-ui]").forEach((el) => {
+          el.dir = arabic ? "rtl" : "ltr";
+          el.lang = arabic ? "ar" : "en";
+        });
+        document.querySelectorAll("[data-ar]").forEach((el) => {
+          el.dataset.en ??= el.textContent;
+          el.textContent = arabic ? el.dataset.ar : el.dataset.en;
+        });
+        document.querySelectorAll("[data-ar-placeholder]").forEach((el) => {
+          el.dataset.enPlaceholder ??= el.placeholder;
+          el.placeholder = arabic ? el.dataset.arPlaceholder : el.dataset.enPlaceholder;
+        });
+        langButton.textContent = arabic ? "English" : "العربية";
+        langButton.lang = arabic ? "en" : "ar";
+      }
+
+      function setParts(show) {
+        mock.classList.toggle("show-parts", show);
+        partsButton.setAttribute("aria-pressed", String(show));
+        partsButton.textContent = show ? "Hide parts" : "Show parts";
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      langButton.addEventListener("click", () => setArabic(mock.dir !== "rtl"));
+      partsButton.addEventListener("click", () => setParts(!mock.classList.contains("show-parts")));
+
+      // Tabs: one panel at a time. A tablist and its panels share one [data-tabs] root, so the page and
+      // the phone copy each switch on their own. A tab's data-url goes in the browser bar.
+      // A panel can belong to several tabs: data-panel="a b".
+      function selectTab(tab) {
+        const tabsRoot = tab.closest("[data-tabs]");
+        tabsRoot.querySelectorAll(":scope [role='tab']").forEach((other) => {
+          if (other.closest("[data-tabs]") !== tabsRoot) return;
+          const on = other.dataset.tab === tab.dataset.tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+        });
+        tabsRoot.querySelectorAll("[role='tabpanel']").forEach((panel) => {
+          if (panel.closest("[data-tabs]") !== tabsRoot) return;
+          panel.hidden = !panel.dataset.panel.split(" ").includes(tab.dataset.tab);
+        });
+        if (tab.dataset.url) {
+          tabsRoot.querySelectorAll(".browser-bar span").forEach((bar) => (bar.textContent = `souqcraft.local/${tab.dataset.url}`));
+        }
+        window.onTabSelect?.(tab, tabsRoot);
+      }
+
+      // The designs are pictures of the app: their links and forms go nowhere.
+      // Their own theme and language buttons work like the ones at the top. [data-go="x"] opens tab x.
+      document.addEventListener("click", (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (tab) selectTab(tab);
+
+        const target = event.target.closest("[data-ui] a, [data-ui] button");
+        if (!target) return;
+        if (target.matches("a")) event.preventDefault();
+        if (target.matches("[data-toggle-theme]")) setTheme(!root.classList.contains("dark"));
+        if (target.matches("[data-toggle-lang]")) setArabic(mock.dir !== "rtl");
+        if (target.matches("[data-go]")) {
+          const go = target.closest("[data-tabs]")?.querySelector(`[role='tab'][data-tab="${target.dataset.go}"]`);
+          if (go) selectTab(go);
+        }
+        window.onDesignClick?.(target, event);
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.closest("[data-ui]")) event.preventDefault();
+      });
+
+      // Arrow keys move between tabs. In Arabic the right arrow goes back.
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest?.("[role='tab']");
+        if (!tab || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        const tabs = [...tab.parentElement.querySelectorAll("[role='tab']")];
+        const forward = (event.key === "ArrowRight") !== tab.matches(":dir(rtl)");
+        const next = tabs[(tabs.indexOf(tab) + (forward ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+
+      // Code blocks: the button copies its code
+      document.querySelectorAll("[data-copy]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const code = button.closest(".code-block").querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select the text to copy it";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        }),
+      );
+
+      // Phone: the list or the thread. A tap on a conversation opens it; the back arrow closes it.
+      function showThread(inbox, show) {
+        inbox.classList.toggle("show-thread", show);
+        const tabsRoot = inbox.closest("[data-tabs]");
+        tabsRoot?.querySelectorAll("[role='tab']").forEach((tab) => {
+          const on = tab.dataset.tab === (show ? "thread" : "list");
+          tab.setAttribute("aria-selected", String(on));
+          tab.tabIndex = on ? 0 : -1;
+        });
+      }
+      window.onTabSelect = (tab, tabsRoot) => {
+        const inbox = tabsRoot.querySelector("[data-inbox]");
+        if (inbox) inbox.classList.toggle("show-thread", tab.dataset.tab === "thread");
+      };
+
+      window.onDesignClick = (target) => {
+        const inbox = target.closest("[data-inbox]");
+        if (target.matches("[data-conversation]")) {
+          target.parentElement.querySelectorAll("[data-conversation]").forEach((row) => row.setAttribute("aria-current", String(row === target)));
+          target.classList.remove("unread");
+          target.querySelector(".unread-badge")?.remove();
+          showThread(inbox, true);
+        }
+        if (target.matches("[data-close-thread]")) showThread(inbox, false);
+        if (target.matches(".list-filter")) {
+          target.parentElement.querySelectorAll(".list-filter").forEach((chip) => chip.setAttribute("aria-pressed", String(chip === target)));
+        }
+        if (target.matches("[data-menu-button]")) {
+          const menu = target.parentElement.querySelector("[data-menu]");
+          menu.hidden = !menu.hidden;
+          target.setAttribute("aria-expanded", String(!menu.hidden));
+        } else if (target.closest("[data-menu]")) {
+          const menu = target.closest("[data-menu]");
+          menu.hidden = true;
+          menu.parentElement.querySelector("[data-menu-button]").setAttribute("aria-expanded", "false");
+        }
+      };
+
+      // Writing: Send is on only with text; Enter sends, Shift+Enter is a new line.
+      document.addEventListener("input", (event) => {
+        if (!event.target.matches(".composer-input")) return;
+        event.target.closest("[data-composer]").querySelector(".send-btn").disabled = !event.target.value.trim();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!event.target.matches?.(".composer-input") || event.key !== "Enter" || event.shiftKey) return;
+        event.preventDefault();
+        event.target.form.requestSubmit();
+      });
+      document.addEventListener("submit", (event) => {
+        const form = event.target.closest("[data-composer]");
+        if (!form) return;
+        const input = form.querySelector(".composer-input");
+        const text = input.value.trim();
+        if (!text) return;
+        const list = form.closest(".inbox-thread").querySelector("[data-messages]");
+        list.querySelector("[data-typing]")?.remove();
+        const row = document.createElement("div");
+        row.className = "bubble-row mine group-start";
+        const bubble = document.createElement("p");
+        bubble.className = "bubble";
+        bubble.dir = "auto";
+        bubble.textContent = text;
+        const meta = document.createElement("span");
+        meta.className = "bubble-meta";
+        const now = new Date();
+        meta.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        row.append(bubble, meta);
+        list.append(row);
+        list.scrollTop = list.scrollHeight;
+        input.value = "";
+        form.querySelector(".send-btn").disabled = true;
+      });
+      document.querySelectorAll("[data-messages]").forEach((list) => (list.scrollTop = list.scrollHeight));
+
+      setTheme(params.has("dark") || location.hash === "#dark");
+      setArabic(params.has("ar"));
+      setParts(params.has("parts"));
+      if (params.has("tab")) document.querySelectorAll(`[role='tab'][data-tab='${params.get("tab")}']`).forEach(selectTab);
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,2005 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design playground</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="playground.css" rel="stylesheet" />
+    <link href="profile.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="text-lg">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+            <a href="playground.html" aria-current="page">Foundations</a>
+            <a href="home.html">Home page</a>
+            <a href="shop.html">Shop page</a>
+            <a href="profile.html">Profile and settings</a>
+            <a href="auth.html">Log in and Register</a>
+            <a href="errors.html">Error pages</a>
+            <a href="product.html">Product page</a>
+            <a href="product-form.html">New and edit product</a>
+            <a href="orders.html">Orders</a>
+            <a href="checkout.html">Cart and checkout</a>
+            <a href="messages.html">Messages</a>
+            <a href="seller-profile.html">Seller profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About page</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="following.html">Following</a>
+          </nav>
+          <button id="theme-button" class="btn btn-filled h-9" type="button">Dark mode</button>
+          <span class="text-xs text-muted">Brand color (section 01):</span>
+          <button class="btn h-9 px-3" type="button" data-brand="orange">orange</button>
+          <button class="btn h-9 px-3" type="button" data-brand="blue">blue</button>
+          <button class="btn h-9 px-3" type="button" data-brand="purple">purple</button>
+        </div>
+        <nav class="toc">
+          <a href="#tokens">01 tokens</a>
+          <a href="#roles">02 roles</a>
+          <a href="#surfaces">03 surfaces</a>
+          <a href="#on-colors">04 on-colors</a>
+          <a href="#text-hierarchy">05 text</a>
+          <a href="#outlines">06 outlines</a>
+          <a href="#primary">07 primary</a>
+          <a href="#status">08 status</a>
+          <a href="#tints">09 tints (/N)</a>
+          <a href="#contrast">10 contrast</a>
+          <a href="#dark-mode">11 dark mode</a>
+          <a href="#typography">12 typography</a>
+          <a href="#spacing">13 spacing</a>
+          <a href="#radius-shadow">14 radius &amp; shadow</a>
+          <a href="#icons">15 icons</a>
+          <a href="#states">16 states</a>
+          <a href="#new-color">17 new color</a>
+          <a href="#new-component">18 new component</a>
+          <a href="#toast-colors">19 toast colors</a>
+          <a href="#switch">20 switch</a>
+          <a href="#avatar">21 avatar</a>
+          <a href="#tabs">22 tabs</a>
+          <a href="#selection-list">23 selection list</a>
+          <a href="#confirmation-dialog">24 confirmation dialog</a>
+          <a href="#api-keys">25 API keys</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <!-- ================= 01 ================= -->
+      <section id="tokens" class="demo-section">
+        <h2 class="demo-title">01 · Design tokens</h2>
+        <p class="demo-lead">
+          Before: each file chose its own border. After: one token. Switch to dark mode and
+          compare. Then click "blue" or "purple" at the top: every orange thing on this page
+          changes, because they all read one variable.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Before: three files, three borders</span>
+            <div class="rounded-lg border border-gray-700/40 p-3">login.css</div>
+            <div class="rounded-lg border border-gray-700/40 p-3 dark:border-zinc-500/40">user-menu.css</div>
+            <div class="rounded-lg border border-gray-300 p-3">shop.css</div>
+            <figcaption class="demo-caption">
+              border-gray-700/40 · border-gray-700/40 dark:border-zinc-500/40 · border-gray-300
+            </figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-good">After: one token</span>
+            <div class="rounded-lg border border-outline-variant p-3">login.css</div>
+            <div class="rounded-lg border border-outline-variant p-3">user-menu.css</div>
+            <div class="rounded-lg border border-outline-variant p-3">shop.css</div>
+            <figcaption class="demo-caption">border-outline-variant (×3)</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">One token, many places</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="flex size-10 items-center justify-center rounded-full bg-primary text-on-primary">A</span>
+              <button class="btn btn-filled" type="button">Log in</button>
+              <a class="text-primary underline" href="#tokens">A link</a>
+              <input type="checkbox" class="size-4.5 accent-primary" checked aria-label="checked" />
+            </div>
+            <figcaption class="demo-caption">
+              bg-primary · text-primary · accent-primary: all read --color-primary
+            </figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../01-design-tokens.md">Read 01-design-tokens.md</a>
+      </section>
+      <!-- ================= 02 ================= -->
+      <section id="roles" class="demo-section">
+        <h2 class="demo-title">02 · Color roles</h2>
+        <p class="demo-lead">The 10 roles, grouped by job. The squares show the current theme.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Backgrounds</span>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md border border-outline-variant bg-surface"></span><span><b>surface</b> · page<br /><code class="text-xs text-muted">#fef8fc / #151316</code></span></div>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md border border-outline-variant bg-surface-container"></span><span><b>surface-container</b> · panels<br /><code class="text-xs text-muted">#ffffff / #211f22</code></span></div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Content</span>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md bg-on-surface"></span><span><b>on-surface</b> · main text<br /><code class="text-xs text-muted">#1d1b1e / #e6e1e6</code></span></div>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md bg-muted"></span><span><b>muted</b> · secondary text<br /><code class="text-xs text-muted">#71717a / #a1a1aa</code></span></div>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md border border-outline-variant bg-on-primary"></span><span><b>on-primary</b> · text on orange<br /><code class="text-xs text-muted">#ffffff / #000000</code></span></div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Lines</span>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md bg-outline"></span><span><b>outline</b> · input borders<br /><code class="text-xs text-muted">#7b757f / #958e99</code></span></div>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md bg-outline-variant"></span><span><b>outline-variant</b> · dividers, cards<br /><code class="text-xs text-muted">#cbc4cf / #49454e</code></span></div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Brand</span>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md bg-primary"></span><span><b>primary</b> · main action, links<br /><code class="text-xs text-muted">#bd5329 / #f2894f</code></span></div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Status</span>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md bg-error"></span><span><b>error</b> · went wrong<br /><code class="text-xs text-muted">#ba1a1a / #ffb4ab</code></span></div>
+            <div class="flex items-center gap-3"><span class="size-10 rounded-md bg-success"></span><span><b>success</b> · it worked<br /><code class="text-xs text-muted">#15803d / #4ade80</code></span></div>
+          </figure>
+        </div>
+        <a class="demo-read" href="../03-color-roles.md">Read 03-color-roles.md</a>
+      </section>
+      <!-- ================= 03 ================= -->
+      <section id="surfaces" class="demo-section">
+        <h2 class="demo-title">03 · Surfaces</h2>
+        <p class="demo-lead">
+          The page, a box on the page, a card, and a floating menu. In light mode the shadow
+          and border show the layer. In dark mode, look at the menu: it is lighter than the page.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example demo-wide">
+            <div class="relative grid gap-4 rounded-lg bg-surface p-4 md:grid-cols-3">
+              <div class="flex flex-col gap-1 rounded-lg border border-outline-variant p-4">
+                <b>Box on the page</b>
+                <span class="text-muted">No background, only a soft border.</span>
+                <code class="text-xs text-muted">border-outline-variant</code>
+              </div>
+              <div class="flex flex-col gap-1 rounded-lg border border-outline-variant bg-surface-container p-4">
+                <b>Card</b>
+                <span class="text-muted">A separate object in a grid.</span>
+                <code class="text-xs text-muted">bg-surface-container border-outline-variant</code>
+              </div>
+              <div class="flex flex-col gap-1 rounded-lg border border-outline-variant bg-surface-container p-2 shadow-lg md:translate-y-6">
+                <span class="rounded-lg p-2 hover:bg-on-surface/8">Floating menu</span>
+                <span class="rounded-lg p-2 hover:bg-on-surface/8">Settings</span>
+                <span class="rounded-lg p-2 text-error hover:bg-on-surface/8">Logout</span>
+                <code class="px-2 text-xs text-muted">bg-surface-container border-outline-variant shadow-lg</code>
+              </div>
+            </div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Before: filter dialog bg-white</span>
+            <div class="flex flex-col gap-1 rounded-2xl bg-white p-4 shadow-lg">
+              <b>Filters</b>
+              <span>Brands, types…</span>
+            </div>
+            <figcaption class="demo-caption">Dark mode: light text on white, 1.3:1</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-good">After: bg-surface-container</span>
+            <div class="flex flex-col gap-1 rounded-2xl border border-outline-variant bg-surface-container p-4 shadow-lg">
+              <b>Filters</b>
+              <span>Brands, types…</span>
+            </div>
+            <figcaption class="demo-caption">Follows the theme</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../04-surfaces.md">Read 04-surfaces.md</a>
+      </section>
+      <!-- ================= 04 ================= -->
+      <section id="on-colors" class="demo-section">
+        <h2 class="demo-title">04 · "On" colors</h2>
+        <p class="demo-lead">Each background has a text color that goes with it. Toggle dark mode and watch on-primary flip.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-good">The pairs</span>
+            <div class="rounded-md border border-outline-variant bg-surface p-3">on-surface on surface</div>
+            <div class="rounded-md border border-outline-variant bg-surface-container p-3">on-surface on surface-container</div>
+            <div class="rounded-md bg-primary p-3 text-on-primary">on-primary on primary</div>
+            <figcaption class="demo-caption">(inherited) · (inherited) · bg-primary text-on-primary</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">A look name instead of the pair</span>
+            <div class="rounded-md bg-primary p-3 text-white">text-white on primary</div>
+            <p>
+              <span class="dark:hidden">Light: 4.7, fine…</span>
+              <span class="hidden dark:inline">Dark: 2.5 ✗. "white" was only right in one theme.</span>
+            </p>
+            <figcaption class="demo-caption">bg-primary text-white</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">A tint needs no text color</span>
+            <div class="rounded-md border-s-4 border-error bg-error/20 p-3">Normal text on bg-error/20</div>
+            <div class="rounded-md bg-primary/10 p-3">Normal text on bg-primary/10</div>
+            <figcaption class="demo-caption">tints are pale, the inherited text reads</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../05-on-colors.md">Read 05-on-colors.md</a>
+      </section>
+      <!-- ================= 05 ================= -->
+      <section id="text-hierarchy" class="demo-section">
+        <h2 class="demo-title">05 · Text hierarchy</h2>
+        <p class="demo-lead">Main text, secondary text, and the difference between text-muted and opacity.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">User menu</span>
+            <div class="flex flex-col gap-2 rounded-lg border border-outline-variant bg-surface-container p-2">
+              <div class="flex items-center gap-4 p-2">
+                <span class="flex size-10 items-center justify-center rounded-full bg-primary text-on-primary">S</span>
+                <div class="flex flex-col">
+                  <span class="font-medium capitalize">sara ahmed</span>
+                  <span class="text-xs font-light">sara@example.com</span>
+                </div>
+              </div>
+              <span class="flex items-center gap-2 rounded-lg p-2 text-xs hover:bg-on-surface/8"><span class="text-muted">●</span> My orders</span>
+              <span class="flex items-center gap-2 rounded-lg p-2 text-xs hover:bg-on-surface/8"><span class="text-muted">●</span> Settings</span>
+            </div>
+            <figcaption class="demo-caption">name: font-medium · email: text-xs font-light · icons: text-muted</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Empty state</span>
+            <div class="flex flex-col items-center gap-4 rounded-lg border border-outline-variant p-6">
+              <h3 class="text-2xl font-semibold">No products</h3>
+              <p class="text-muted">Try another filter.</p>
+            </div>
+            <figcaption class="demo-caption">h3: text-2xl font-semibold · p: text-muted</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">text-muted vs opacity</span>
+            <p class="text-muted">text-muted: only the color changes</p>
+            <p class="border-b border-primary pb-1 opacity-70">opacity-70: the orange line fades too</p>
+            <div class="opacity-90">
+              <p class="opacity-70">opacity-70 inside opacity-90 = 63%</p>
+            </div>
+            <figcaption class="demo-caption">opacity changes everything inside the element</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../06-text-hierarchy.md">Read 06-text-hierarchy.md</a>
+      </section>
+      <!-- ================= 06 ================= -->
+      <section id="outlines" class="demo-section">
+        <h2 class="demo-title">06 · Outlines</h2>
+        <p class="demo-lead">Strong borders for controls, soft borders for decoration.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-good">Input: outline</span>
+            <input class="h-11 w-full rounded-md border border-outline bg-transparent px-4 focus:border-on-surface focus:ring-1 focus:ring-on-surface focus:outline-hidden" placeholder="Email" />
+            <span class="demo-label demo-bad">Input: outline-variant</span>
+            <input class="h-11 w-full rounded-md border border-outline-variant bg-transparent px-4" placeholder="Email" />
+            <figcaption class="demo-caption">the second one is hard to find (1.6:1)</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-good">Cards: soft borders</span>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="h-16 rounded-lg border border-outline-variant"></div>
+              <div class="h-16 rounded-lg border border-outline-variant"></div>
+              <div class="h-16 rounded-lg border border-outline-variant"></div>
+            </div>
+            <span class="demo-label demo-bad">Cards: strong borders</span>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="h-16 rounded-lg border border-outline"></div>
+              <div class="h-16 rounded-lg border border-outline"></div>
+              <div class="h-16 rounded-lg border border-outline"></div>
+            </div>
+            <figcaption class="demo-caption">strong everywhere = busy</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Dividers</span>
+            <p>border-outline-variant</p>
+            <hr class="border-outline-variant" />
+            <p>border-current opacity-40</p>
+            <hr class="border-current opacity-40" />
+            <figcaption class="demo-caption">both work. outline-variant matches the card borders</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../07-outlines.md">Read 07-outlines.md</a>
+      </section>
+      <!-- ================= 07 ================= -->
+      <section id="primary" class="demo-section">
+        <h2 class="demo-title">07 · Primary</h2>
+        <p class="demo-lead">Use the accent a little, and it shows the user where to go.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-good">One filled button</span>
+            <div class="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-surface-container p-4 shadow-lg">
+              <b class="text-lg">Filters</b>
+              <span class="text-muted">3 brands selected</span>
+              <div class="flex justify-end gap-2">
+                <button class="btn" type="button">Reset</button>
+                <button class="btn btn-filled" type="button">Apply</button>
+              </div>
+            </div>
+            <figcaption class="demo-caption">the eye goes straight to "Apply"</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Orange everywhere</span>
+            <div class="flex flex-col gap-4 rounded-2xl border border-primary bg-surface-container p-4 shadow-lg">
+              <b class="text-lg text-primary">Filters</b>
+              <span class="text-primary">3 brands selected</span>
+              <div class="flex justify-end gap-2">
+                <button class="btn btn-filled" type="button">Reset</button>
+                <button class="btn btn-filled" type="button">Apply</button>
+              </div>
+            </div>
+            <figcaption class="demo-caption">nothing stands out</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Tints and small accents</span>
+            <span class="w-fit rounded border border-primary/40 bg-primary/20 px-2 py-0.5 text-xs font-bold tracking-wide text-primary uppercase">Demo</span>
+            <div class="rounded-e border-s-2 border-primary bg-primary/10 p-3 text-xs">This is a demo notice.</div>
+            <a class="w-fit border-b-[0.1rem] border-primary font-medium text-primary" href="#primary">Back home</a>
+            <figcaption class="demo-caption">badge: bg-primary/20 · notice: bg-primary/10 · link: text-primary</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../08-primary.md">Read 08-primary.md</a>
+      </section>
+      <!-- ================= 08 ================= -->
+      <section id="status" class="demo-section">
+        <h2 class="demo-title">08 · Status colors</h2>
+        <p class="demo-lead">Red and green carry a meaning. Always add words, never color alone.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Color alone</span>
+            <input class="h-11 w-full rounded-md border border-error bg-transparent px-4" value="sara@" aria-label="email" />
+            <span class="demo-label demo-good">Color + words</span>
+            <div class="flex flex-col gap-1">
+              <input class="h-11 w-full rounded-md border border-error bg-error/20 px-4" value="sara@" aria-label="email" />
+              <span class="text-xs text-error">Enter a valid email address.</span>
+            </div>
+            <figcaption class="demo-caption">border-error bg-error/20 + .ErrorMsg (text-xs text-error)</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Banners</span>
+            <div class="rounded-e-md border-s-4 border-error bg-error/40 p-4">Wrong email or password.</div>
+            <div class="rounded-e-md border-s-4 border-success bg-success/40 p-4">Account created. You can log in.</div>
+            <figcaption class="demo-caption">bg-error/40 · bg-success/40 (tint for the area) + border-s-4 (full color for the bar, on the start side), normal text</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Destructive item</span>
+            <div class="flex flex-col rounded-lg border border-outline-variant bg-surface-container p-2">
+              <span class="rounded-lg p-2 hover:bg-on-surface/8">My orders</span>
+              <hr class="my-1 border-outline-variant" />
+              <span class="rounded-lg p-2 text-error hover:bg-on-surface/8">Logout</span>
+            </div>
+            <figcaption class="demo-caption">.logout: text-error</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../09-status-colors.md">Read 09-status-colors.md</a>
+      </section>
+      <!-- ================= 09 ================= -->
+      <section id="tints" class="demo-section">
+        <h2 class="demo-title">09 · Tints: the /N numbers</h2>
+        <p class="demo-lead">
+          <code>bg-error/40</code> is the error color at 40%. The other 60% is see-through: you see
+          what is behind it. Toggle dark mode: every tint changes with the theme, because it mixes
+          the variable.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example demo-wide min-w-0">
+            <span class="demo-label">The scale, on the page background</span>
+            <div class="overflow-x-auto">
+              <div class="grid min-w-xl grid-cols-[6rem_repeat(8,minmax(0,1fr))] items-center gap-2 text-xs">
+                <span></span>
+                <span class="text-center text-muted">/5</span>
+                <span class="text-center text-muted">/8</span>
+                <span class="text-center text-muted">/10</span>
+                <span class="text-center text-muted">/12</span>
+                <span class="text-center text-muted">/20</span>
+                <span class="text-center text-muted">/40</span>
+                <span class="text-center text-muted">/90</span>
+                <span class="text-center text-muted">full</span>
+
+                <code>on-surface</code>
+                <span class="h-10 rounded-md bg-on-surface/5"></span>
+                <span class="h-10 rounded-md bg-on-surface/8"></span>
+                <span class="h-10 rounded-md bg-on-surface/10"></span>
+                <span class="h-10 rounded-md bg-on-surface/12"></span>
+                <span class="h-10 rounded-md bg-on-surface/20"></span>
+                <span class="h-10 rounded-md bg-on-surface/40"></span>
+                <span class="h-10 rounded-md bg-on-surface/90"></span>
+                <span class="h-10 rounded-md bg-on-surface"></span>
+
+                <code>primary</code>
+                <span class="h-10 rounded-md bg-primary/5"></span>
+                <span class="h-10 rounded-md bg-primary/8"></span>
+                <span class="h-10 rounded-md bg-primary/10"></span>
+                <span class="h-10 rounded-md bg-primary/12"></span>
+                <span class="h-10 rounded-md bg-primary/20"></span>
+                <span class="h-10 rounded-md bg-primary/40"></span>
+                <span class="h-10 rounded-md bg-primary/90"></span>
+                <span class="h-10 rounded-md bg-primary"></span>
+
+                <code>error</code>
+                <span class="h-10 rounded-md bg-error/5"></span>
+                <span class="h-10 rounded-md bg-error/8"></span>
+                <span class="h-10 rounded-md bg-error/10"></span>
+                <span class="h-10 rounded-md bg-error/12"></span>
+                <span class="h-10 rounded-md bg-error/20"></span>
+                <span class="h-10 rounded-md bg-error/40"></span>
+                <span class="h-10 rounded-md bg-error/90"></span>
+                <span class="h-10 rounded-md bg-error"></span>
+
+                <code>success</code>
+                <span class="h-10 rounded-md bg-success/5"></span>
+                <span class="h-10 rounded-md bg-success/8"></span>
+                <span class="h-10 rounded-md bg-success/10"></span>
+                <span class="h-10 rounded-md bg-success/12"></span>
+                <span class="h-10 rounded-md bg-success/20"></span>
+                <span class="h-10 rounded-md bg-success/40"></span>
+                <span class="h-10 rounded-md bg-success/90"></span>
+                <span class="h-10 rounded-md bg-success"></span>
+              </div>
+            </div>
+            <figcaption class="demo-caption">
+              row + column = the class: row "error", column "/40" → bg-error/40. Works the same for
+              border- and text-: border-primary/40
+            </figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">States: on-surface /8, /12</span>
+            <div class="flex flex-col rounded-lg border border-outline-variant bg-surface-container py-2">
+              <span class="px-4 py-2 hover:bg-on-surface/8">Hover me</span>
+              <span class="px-4 py-2 hover:bg-on-surface/8 active:bg-on-surface/12">Hover me, then press</span>
+              <span class="bg-on-surface/8 px-4 py-2">Hover, always on (/8)</span>
+              <span class="bg-on-surface/12 px-4 py-2">Pressed, always on (/12)</span>
+            </div>
+            <figcaption class="demo-caption">hover:bg-on-surface/8 · active:bg-on-surface/12</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Highlights: primary /10, /20, /40, /90</span>
+            <span class="rounded-md bg-primary/10 px-4 py-2 text-primary">Selected row</span>
+            <div class="rounded-e border-s-2 border-primary bg-primary/10 p-3 text-xs">A notice</div>
+            <span class="w-fit rounded border border-primary/40 bg-primary/20 px-2 py-0.5 text-xs font-bold tracking-wide text-primary uppercase">Badge</span>
+            <button class="btn btn-filled w-fit" type="button">Hover me</button>
+            <figcaption class="demo-caption">
+              row: bg-primary/10 text-primary · notice: bg-primary/10 · badge: bg-primary/20 border-primary/40 · button: hover:bg-primary/90
+            </figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Feedback: error, success /20, /40</span>
+            <input class="h-11 w-full rounded-md border border-error bg-error/20 px-4" value="sara@" aria-label="email" />
+            <div class="rounded-e-md border-s-4 border-error bg-error/40 p-4">Wrong email or password.</div>
+            <div class="rounded-e-md border-s-4 border-success bg-success/40 p-4">Account created.</div>
+            <figcaption class="demo-caption">
+              input: border-error bg-error/20 · banners: bg-error/40, bg-success/40 + border-s-4
+            </figcaption>
+          </figure>
+        </div>
+        <p class="demo-lead">
+          A tint is see-through. Under a dialog that is what you want: the backdrop darkens the
+          page. On something that floats over the page, like a toast, the page shows through it.
+        </p>
+        <div class="demo-grid lg:grid-cols-2">
+          <figure class="demo-example">
+            <span class="demo-label">Backdrop: black /20</span>
+            <div class="relative overflow-hidden rounded-lg border border-outline-variant p-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Air Max</b><span class="text-xs">$120</span></div>
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Runner</b><span class="text-xs">$90</span></div>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center bg-black/20">
+                <div class="rounded-2xl border border-outline-variant bg-surface-container px-4 py-3 shadow-lg">Dialog</div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">bg-black/20: black in both themes. It only darkens what is under it</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">A tint that floats</span>
+            <div class="relative overflow-hidden rounded-lg border border-outline-variant p-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Air Max</b><span class="text-xs">$120</span></div>
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Runner</b><span class="text-xs">$90</span></div>
+              </div>
+              <div class="absolute inset-x-3 bottom-4 flex items-center gap-2 rounded-md border-s-4 border-error bg-error/20 p-3 text-black">
+                <span aria-hidden="true">✕</span><span>Payment failed</span>
+              </div>
+            </div>
+            <figcaption class="demo-caption">
+              bg-error/20 text-black ·
+              <span class="dark:hidden">the page shows through the toast</span><span class="hidden dark:inline">black on a dark tint: 1.8:1 ✗</span>
+            </figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-good">Solid, same in both themes</span>
+            <div class="relative overflow-hidden rounded-lg border border-outline-variant p-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Air Max</b><span class="text-xs">$120</span></div>
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Runner</b><span class="text-xs">$90</span></div>
+              </div>
+              <div class="absolute inset-x-3 bottom-4 flex items-center gap-2 rounded-md border-s-4 border-red-600 bg-red-400 p-3 text-black">
+                <span aria-hidden="true">✕</span><span>Payment failed</span>
+              </div>
+            </div>
+            <figcaption class="demo-caption">bg-red-400 border-red-600 text-black · 7.3:1 in both themes</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-good">A tint on a solid layer</span>
+            <div class="relative overflow-hidden rounded-lg border border-outline-variant p-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Air Max</b><span class="text-xs">$120</span></div>
+                <div class="flex flex-col gap-1"><div class="h-14 rounded-md bg-primary"></div><b class="text-xs">Runner</b><span class="text-xs">$90</span></div>
+              </div>
+              <div class="absolute inset-x-3 bottom-4 rounded-md bg-surface-container shadow-lg">
+                <div class="flex items-center gap-2 rounded-md border-s-4 border-error bg-error/20 p-3">
+                  <span aria-hidden="true">✕</span><span>Payment failed</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">
+              bg-surface-container under bg-error/20, inherited text ·
+              <span class="dark:hidden">12.1:1</span><span class="hidden dark:inline">7.9:1</span> ✓
+            </figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../17-tints.md">Read 17-tints.md</a>
+      </section>
+      <!-- ================= 10 ================= -->
+      <section id="contrast" class="demo-section">
+        <h2 class="demo-title">10 · Contrast</h2>
+        <p class="demo-lead">
+          Each line is a theme color on the page background, with its measured ratio for the
+          current theme. 4.5 is the minimum for normal text, 3 for large text and borders.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Our roles</span>
+            <ul class="flex flex-col gap-2">
+              <li class="flex justify-between gap-4">
+                <span>on-surface: main text</span>
+                <span><span class="dark:hidden">16.3</span><span class="hidden dark:inline">14.3</span> ✓</span>
+              </li>
+              <li class="flex justify-between gap-4 text-muted">
+                <span>muted: secondary text</span>
+                <span><span class="dark:hidden">4.6</span><span class="hidden dark:inline">7.2</span> ✓</span>
+              </li>
+              <li class="flex justify-between gap-4 text-primary">
+                <span>primary: links, titles</span>
+                <span><span class="dark:hidden">4.5</span><span class="hidden dark:inline">7.5</span> ✓</span>
+              </li>
+              <li class="flex justify-between gap-4 text-error">
+                <span>error: error messages</span>
+                <span><span class="dark:hidden">6.2</span><span class="hidden dark:inline">10.9</span> ✓</span>
+              </li>
+              <li class="flex justify-between gap-4 text-success">
+                <span>success: it worked</span>
+                <span><span class="dark:hidden">4.8</span><span class="hidden dark:inline">10.6</span> ✓</span>
+              </li>
+            </ul>
+            <figcaption class="demo-caption">text-on-surface · text-muted · text-primary · text-error · text-success</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">The old orange, same in both themes</span>
+            <p class="text-[#F2894F]">Privacy policy (old title color)</p>
+            <p>
+              <span class="dark:hidden">Light page: 2.4 ✗ (even big text needs 3)</span>
+              <span class="hidden dark:inline">Dark page: 7.5 ✓ (fine here, too pale in light mode)</span>
+            </p>
+            <figcaption class="demo-caption">text-[#F2894F] → why primary has two values</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Text on the dark-mode orange</span>
+            <div class="flex gap-3">
+              <span class="rounded-md bg-[#f2894f] px-4 py-2 text-white">white 2.5 ✗</span>
+              <span class="rounded-md bg-[#f2894f] px-4 py-2 text-black">black 8.5 ✓</span>
+            </div>
+            <figcaption class="demo-caption">→ why on-primary is black in dark mode</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../02-contrast.md">Read 02-contrast.md</a>
+      </section>
+      <!-- ================= 11 ================= -->
+      <section id="dark-mode" class="demo-section">
+        <h2 class="demo-title">11 · Dark mode</h2>
+        <p class="demo-lead">
+          The same small UI with our light values, our dark values, and a "just invert it" dark
+          mode (pure black, white text, the light-mode colors).
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Our light values</span>
+            <div class="light flex flex-col gap-3 rounded-lg bg-surface p-4 text-on-surface scheme-light">
+              <div class="flex flex-col gap-2 rounded-lg border border-outline-variant bg-surface-container p-3 shadow-lg">
+                <b>Order #1042</b>
+                <span class="text-muted">Shipped to Paris</span>
+                <span class="text-primary">Track the parcel</span>
+                <span class="text-error">Payment failed</span>
+                <button class="btn btn-filled" type="button">Pay again</button>
+              </div>
+            </div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-good">Our dark values</span>
+            <div class="dark flex flex-col gap-3 rounded-lg bg-surface p-4 text-on-surface scheme-dark">
+              <div class="flex flex-col gap-2 rounded-lg border border-outline-variant bg-surface-container p-3 shadow-lg">
+                <b>Order #1042</b>
+                <span class="text-muted">Shipped to Paris</span>
+                <span class="text-primary">Track the parcel</span>
+                <span class="text-error">Payment failed</span>
+                <button class="btn btn-filled" type="button">Pay again</button>
+              </div>
+            </div>
+            <figcaption class="demo-caption">lighter panel, pale colors, black text on orange</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">"Just invert it"</span>
+            <div class="flex flex-col gap-3 rounded-lg bg-black p-4 text-white">
+              <div class="flex flex-col gap-2 rounded-lg border border-white/10 bg-black p-3 shadow-lg">
+                <b>Order #1042</b>
+                <span class="text-white/60">Shipped to Paris</span>
+                <span class="text-[#bd5329]">Track the parcel</span>
+                <span class="text-[#ba1a1a]">Payment failed</span>
+                <span class="inline-flex h-11 items-center justify-center rounded-md bg-[#bd5329] text-sm font-medium text-white">Pay again</span>
+              </div>
+            </div>
+            <figcaption class="demo-caption">no visible layer, glaring text, dark red 2.9:1</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../10-dark-mode.md">Read 10-dark-mode.md</a>
+      </section>
+      <!-- ================= 12 ================= -->
+      <section id="typography" class="demo-section">
+        <h2 class="demo-title">12 · Typography</h2>
+        <p class="demo-lead">Tailwind's size scale, and the text styles your app uses.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Size scale</span>
+            <p class="text-xs">text-xs · 12px</p>
+            <p class="text-sm">text-sm · 14px (body)</p>
+            <p class="text-base">text-base · 16px</p>
+            <p class="text-lg">text-lg · 18px</p>
+            <p class="text-xl">text-xl · 20px</p>
+            <p class="text-2xl">text-2xl · 24px</p>
+            <p class="text-3xl">text-3xl · 30px</p>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Weights (300 to 800)</span>
+            <p class="text-lg font-light">font-light 300</p>
+            <p class="text-lg font-normal">font-normal 400</p>
+            <p class="text-lg font-medium">font-medium 500</p>
+            <p class="text-lg font-semibold">font-semibold 600</p>
+            <p class="text-lg font-bold">font-bold 700</p>
+            <p class="text-lg font-extrabold">font-extrabold 800</p>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Your app's text styles</span>
+            <p class="text-3xl font-extrabold tracking-tight text-primary">Privacy policy</p>
+            <p class="text-2xl font-bold">Log in</p>
+            <p class="text-xl font-bold">1. Data we collect</p>
+            <p class="font-semibold">Nike Air Max (card title)</p>
+            <p>Normal text, inherited text-sm.</p>
+            <p class="text-xs text-error">Caption / error, text-xs</p>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Line length</span>
+            <p class="max-w-4xl text-base leading-relaxed">
+              <b>max-w-4xl:</b> This paragraph can grow to 896px. When a line is very long, the
+              eye has trouble finding the start of the next line, and reading long legal text gets
+              tiring. Compare it with the next paragraph.
+            </p>
+            <p class="max-w-prose text-base leading-relaxed">
+              <b>max-w-prose (65ch):</b> This paragraph stops at about 65 characters per line. It
+              is the width books and newspapers use, and it is much easier to read.
+            </p>
+            <figcaption class="demo-caption">text-base leading-relaxed max-w-prose</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../12-typography.md">Read 12-typography.md</a>
+      </section>
+      <!-- ================= 13 ================= -->
+      <section id="spacing" class="demo-section">
+        <h2 class="demo-title">13 · Spacing</h2>
+        <p class="demo-lead">1 step = 4px. Space inside a group is smaller than space between groups.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">The scale</span>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">1</code><span class="h-3 w-1 bg-primary"></span><span class="text-xs text-muted">4px</span></div>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">2</code><span class="h-3 w-2 bg-primary"></span><span class="text-xs text-muted">8px</span></div>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">3</code><span class="h-3 w-3 bg-primary"></span><span class="text-xs text-muted">12px</span></div>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">4</code><span class="h-3 w-4 bg-primary"></span><span class="text-xs text-muted">16px</span></div>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">6</code><span class="h-3 w-6 bg-primary"></span><span class="text-xs text-muted">24px</span></div>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">8</code><span class="h-3 w-8 bg-primary"></span><span class="text-xs text-muted">32px</span></div>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">10</code><span class="h-3 w-10 bg-primary"></span><span class="text-xs text-muted">40px</span></div>
+            <div class="flex items-center gap-3"><code class="w-8 text-xs">12</code><span class="h-3 w-12 bg-primary"></span><span class="text-xs text-muted">48px</span></div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-good">Groups: gap-8 between, gap-3 inside</span>
+            <div class="flex flex-col gap-8 rounded-lg border border-outline-variant p-4">
+              <div class="flex flex-col gap-3">
+                <div class="h-8 rounded-md border border-outline"></div>
+                <div class="h-8 rounded-md border border-outline"></div>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="h-8 rounded-md border border-outline"></div>
+                <div class="h-8 rounded-md bg-primary"></div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">you see two groups without any line</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Same space everywhere</span>
+            <div class="flex flex-col gap-4 rounded-lg border border-outline-variant p-4">
+              <div class="h-8 rounded-md border border-outline"></div>
+              <div class="h-8 rounded-md border border-outline"></div>
+              <div class="h-8 rounded-md border border-outline"></div>
+              <div class="h-8 rounded-md bg-primary"></div>
+            </div>
+            <figcaption class="demo-caption">gap-4 everywhere: where does a group end?</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../13-spacing.md">Read 13-spacing.md</a>
+      </section>
+      <!-- ================= 14 ================= -->
+      <section id="radius-shadow" class="demo-section">
+        <h2 class="demo-title">14 · Radius and shadow</h2>
+        <p class="demo-lead">Toggle dark mode: the shadows almost disappear. That's why floating panels also get a border and a lighter background.</p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Radius</span>
+            <div class="grid grid-cols-3 gap-3 text-center text-xs">
+              <div class="flex flex-col gap-1"><span class="h-12 rounded-sm border border-outline"></span>rounded-sm 4</div>
+              <div class="flex flex-col gap-1"><span class="h-12 rounded-md border border-outline"></span>rounded-md 6</div>
+              <div class="flex flex-col gap-1"><span class="h-12 rounded-lg border border-outline"></span>rounded-lg 8</div>
+              <div class="flex flex-col gap-1"><span class="h-12 rounded-xl border border-outline"></span>rounded-xl 12</div>
+              <div class="flex flex-col gap-1"><span class="h-12 rounded-2xl border border-outline"></span>rounded-2xl 16</div>
+              <div class="flex flex-col gap-1"><span class="h-12 rounded-full border border-outline"></span>rounded-full</div>
+            </div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Shadow</span>
+            <div class="grid grid-cols-2 gap-4 p-2 text-center text-xs">
+              <span class="rounded-lg bg-surface-container p-4 shadow-sm">shadow-sm</span>
+              <span class="rounded-lg bg-surface-container p-4 shadow-md">shadow-md</span>
+              <span class="rounded-lg bg-surface-container p-4 shadow-lg">shadow-lg</span>
+              <span class="rounded-lg bg-surface-container p-4 shadow-xl">shadow-xl</span>
+            </div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Shapes by job</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="btn" type="button">Button: rounded-md</button>
+              <span class="flex size-10 items-center justify-center rounded-full bg-primary text-on-primary">S</span>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface-container p-3 shadow-lg">Menu: rounded-lg shadow-lg</div>
+            <div class="rounded-2xl border border-outline-variant bg-surface-container p-4 shadow-lg">Dialog: rounded-2xl shadow-lg</div>
+          </figure>
+        </div>
+        <a class="demo-read" href="../14-radius-and-shadow.md">Read 14-radius-and-shadow.md</a>
+      </section>
+      <!-- ================= 15 ================= -->
+      <section id="icons" class="demo-section">
+        <h2 class="demo-title">15 · Icons</h2>
+        <p class="demo-lead">
+          One family: Google's Material Icons, <b>filled</b>, on a 24×24 grid. One meaning per icon, and
+          one icon per meaning. One color: the SVG gives the shape (<code>mask-image</code>), the text
+          color gives the paint (<code>bg-current</code>), so an icon follows its parent and the theme.
+          Toggle dark mode and the brand color to see it.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">The vocabulary: every icon and what it means</span>
+            <div class="overflow-x-auto">
+              <table class="icon-table">
+                <thead><tr><th scope="col">Icon</th><th scope="col">Means</th><th scope="col">Where</th><th scope="col">Arabic</th></tr></thead>
+                <tbody>
+                <tr class="icon-group"><th colspan="4" scope="colgroup">Go to a page</th></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/home.svg)"></span></span><code>home</code></td><td>Home</td><td class="text-muted">header link, phone menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/storefront.svg)"></span></span><code>storefront</code></td><td>Shop</td><td class="text-muted">header link, phone menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/info.svg)"></span></span><code>info</code></td><td>About</td><td class="text-muted">header link, phone menu</td><td>add to <code>public/icons</code></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/shopping_cart.svg)"></span></span><code>shopping_cart</code></td><td>Cart</td><td class="text-muted">header icon button</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/menu.svg)"></span></span><code>menu</code></td><td>Open the phone menu</td><td class="text-muted">header, phones only</td><td></td></tr>
+                <tr class="icon-group"><th colspan="4" scope="colgroup">Account</th></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/login.svg)"></span></span><code>login</code></td><td>Log in</td><td class="text-muted">header, phone menu</td><td><b class="text-primary">flip</b></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/person_add.svg)"></span></span><code>person_add</code></td><td>Register</td><td class="text-muted">header, phone menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/person.svg)"></span></span><code>person</code></td><td>Profile</td><td class="text-muted">user menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/group.svg)"></span></span><code>group</code></td><td>Following and followers</td><td class="text-muted">user menu, phone menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/settings.svg)"></span></span><code>settings</code></td><td>Settings</td><td class="text-muted">user menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/privacy_tip.svg)"></span></span><code>privacy_tip</code></td><td>Privacy</td><td class="text-muted">user menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/logout.svg)"></span></span><code>logout</code></td><td>Log out</td><td class="text-muted">user menu</td><td><b class="text-primary">flip</b></td></tr>
+                <tr class="icon-group"><th colspan="4" scope="colgroup">Do something</th></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/search.svg)"></span></span><code>search</code></td><td>Search</td><td class="text-muted">hero, shop</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/add_shopping_cart.svg)"></span></span><code>add_shopping_cart</code></td><td>Add to cart</td><td class="text-muted">product card</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/add.svg)"></span></span><code>add</code></td><td>Follow a seller</td><td class="text-muted">seller page</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/check.svg)"></span></span><code>check</code></td><td>Following (you follow this seller)</td><td class="text-muted">seller page</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/chat.svg)"></span></span><code>chat</code></td><td>Message a seller</td><td class="text-muted">seller card, why us</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/filter_list.svg)"></span></span><code>filter_list</code></td><td>Filter</td><td class="text-muted">shop</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/swap_vert.svg)"></span></span><code>swap_vert</code></td><td>Sort</td><td class="text-muted">shop</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/close.svg)"></span></span><code>close</code></td><td>Close</td><td class="text-muted">dialogs, phone menu</td><td></td></tr>
+                <tr class="icon-group"><th colspan="4" scope="colgroup">Move</th></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/arrow_forward.svg)"></span></span><code>arrow_forward</code></td><td>See more, go on</td><td class="text-muted">“See all” links</td><td><b class="text-primary">flip</b></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/chevron_left.svg)"></span><span class="icon" style="mask-image: url(icons/chevron_right.svg)"></span></span><code>chevron_left</code> · <code>chevron_right</code></td><td>Previous / next page</td><td class="text-muted">paginator</td><td><b class="text-primary">flip</b></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/arrow_drop_down.svg)"></span><span class="icon" style="mask-image: url(icons/arrow_drop_up.svg)"></span></span><code>arrow_drop_down</code> · <code>arrow_drop_up</code></td><td>Open / close a list</td><td class="text-muted">avatar menu, select</td><td></td></tr>
+                <tr class="icon-group"><th colspan="4" scope="colgroup">Settings of the page</th></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/light_mode.svg)"></span><span class="icon" style="mask-image: url(icons/dark_mode.svg)"></span></span><code>light_mode</code> · <code>dark_mode</code></td><td>Light / dark theme</td><td class="text-muted">header, phone menu</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/language.svg)"></span></span><code>language</code></td><td>Language</td><td class="text-muted">header, phone menu</td><td></td></tr>
+                <tr class="icon-group"><th colspan="4" scope="colgroup">Profile and settings</th></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/key.svg)"></span></span><code>key</code></td><td>API key</td><td class="text-muted">API keys list, empty state</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/delete.svg)"></span></span><code>delete</code></td><td>Delete an API key</td><td class="text-muted">key row, always confirmed</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/content_copy.svg)"></span></span><code>content_copy</code></td><td>Copy the key</td><td class="text-muted">create dialog, copy box</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/photo_camera.svg)"></span></span><code>photo_camera</code></td><td>Change the photo</td><td class="text-muted">corner of the avatar</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/visibility.svg)"></span><span class="icon" style="mask-image: url(icons/visibility_off.svg)"></span></span><code>visibility</code> · <code>visibility_off</code></td><td>Show password · Hide password</td><td class="text-muted">password fields</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/security.svg)"></span></span><code>security</code></td><td>Two-factor authentication</td><td class="text-muted">security section</td><td></td></tr>
+                <tr class="icon-group"><th colspan="4" scope="colgroup">Status (always with words)</th></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/check_circle.svg)"></span></span><code>check_circle</code></td><td>Done, in stock</td><td class="text-muted">toasts, product</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/error.svg)"></span></span><code>error</code></td><td>Error</td><td class="text-muted">forms, toasts</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/cancel.svg)"></span></span><code>cancel</code></td><td>Cancelled</td><td class="text-muted">orders</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/verified.svg)"></span></span><code>verified</code></td><td>Verified seller</td><td class="text-muted">why us, seller card</td><td></td></tr>
+                <tr><td><span class="icon-cell"><span class="icon" style="mask-image: url(icons/lock.svg)"></span></span><code>lock</code></td><td>Secure payment</td><td class="text-muted">why us, checkout</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption class="demo-caption">client/public/icons/&lt;name&gt;.svg · &lt;span class="icon" style="mask-image: url(icons/storefront.svg)"&gt; · before you add an icon, look for its meaning here</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Icon + word: pages and account</span>
+            <div class="flex flex-wrap gap-1 text-sm font-medium">
+              <span class="nav-demo bg-primary/10 text-primary"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/home.svg)"></span>Home</span>
+              <span class="nav-demo"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/storefront.svg)"></span>Shop</span>
+              <span class="nav-demo"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/info.svg)"></span>About</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="btn border-transparent"><span class="icon [--icon-size:1.25rem] rtl:-scale-x-100" style="mask-image: url(icons/login.svg)"></span>Log in</span>
+              <span class="btn"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person_add.svg)"></span>Register</span>
+              <span class="btn btn-filled"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/search.svg)"></span>Search</span>
+            </div>
+            <figcaption class="demo-caption">header links, phone menu, account buttons, main actions · icon 20 · gap-2 · the icon comes first</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Icon only: shapes everyone knows</span>
+            <div class="flex items-center gap-1">
+              <span class="icon-btn"><span class="icon" style="mask-image: url(icons/shopping_cart.svg)"></span></span>
+              <span class="icon-btn"><span class="icon" style="mask-image: url(icons/light_mode.svg)"></span></span>
+              <span class="icon-btn"><span class="icon" style="mask-image: url(icons/language.svg)"></span></span>
+              <span class="icon-btn"><span class="icon" style="mask-image: url(icons/menu.svg)"></span></span>
+              <span class="icon-btn"><span class="icon" style="mask-image: url(icons/close.svg)"></span></span>
+            </div>
+            <p class="text-sm text-muted">Only in the header and on dialogs, where space is small and the shape is clear. Each one gets an <code>aria-label</code>: a screen reader can't see the shape.</p>
+            <figcaption class="demo-caption">size-10 icon button · icon 24 · aria-label="Cart"</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">No icon</span>
+            <ul class="flex flex-col gap-1.5 text-sm">
+              <li>Footer and legal links: a long list of icons is noise</li>
+              <li>Links inside a sentence</li>
+              <li>Titles and headings</li>
+              <li>Chips and filters with short words</li>
+              <li>A button next to one that has no icon (Cancel / Confirm): give both or none</li>
+            </ul>
+            <figcaption class="demo-caption">an icon helps you find a thing fast. Where you read, it slows you down</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Sizes</span>
+            <div class="flex flex-col gap-3 text-sm">
+              <div class="icon-size-row"><span class="icon [--icon-size:1rem]" style="mask-image: url(icons/shopping_cart.svg)"></span><b>16</b><span class="text-muted">next to small text: status, chips</span></div>
+              <div class="icon-size-row"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/shopping_cart.svg)"></span><b>20</b><span class="text-muted">with a word: buttons, header links</span></div>
+              <div class="icon-size-row"><span class="icon" style="mask-image: url(icons/shopping_cart.svg)"></span><b>24</b><span class="text-muted">default: icon buttons, phone menu</span></div>
+              <div class="icon-size-row"><span class="icon [--icon-size:2rem]" style="mask-image: url(icons/shopping_cart.svg)"></span><b>32</b><span class="text-muted">list items, cards</span></div>
+              <div class="icon-size-row"><span class="icon [--icon-size:3rem]" style="mask-image: url(icons/shopping_cart.svg)"></span><b>48</b><span class="text-muted">empty states only</span></div>
+            </div>
+            <figcaption class="demo-caption">--icon-size: 1rem · 1.25rem · 1.5rem (default) · 2rem · 3rem. No other sizes</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Colors</span>
+            <div class="flex flex-col gap-3 text-sm">
+              <div class="flex items-center gap-3"><span class="icon" style="mask-image: url(icons/person.svg)"></span><span>on-surface: same as the text</span></div>
+              <div class="flex items-center gap-3 text-muted"><span class="icon" style="mask-image: url(icons/filter_list.svg)"></span><span>muted: secondary, next to labels</span></div>
+              <div class="flex items-center gap-3 text-primary"><span class="icon" style="mask-image: url(icons/storefront.svg)"></span><span>primary: the current page, selected</span></div>
+              <div class="flex items-center gap-3 text-error"><span class="icon" style="mask-image: url(icons/error.svg)"></span><span>error: with words, never alone</span></div>
+              <div class="flex items-center gap-3 text-success"><span class="icon" style="mask-image: url(icons/check_circle.svg)"></span><span>success: with words, never alone</span></div>
+              <span class="btn btn-filled w-fit"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/add_shopping_cart.svg)"></span>on-primary, in a filled button</span>
+            </div>
+            <figcaption class="demo-caption">set the color on the parent (text-primary). The icon takes it</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Icon + text</span>
+            <div class="flex flex-wrap gap-3">
+              <span class="btn"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/add_shopping_cart.svg)"></span>Add to cart</span>
+              <span class="btn btn-filled"><span class="icon [--icon-size:1.25rem] rtl:-scale-x-100" style="mask-image: url(icons/logout.svg)"></span>Log out</span>
+            </div>
+            <a class="inline-flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline" href="#icons">See all<span class="icon [--icon-size:1.25rem] rtl:-scale-x-100" style="mask-image: url(icons/arrow_forward.svg)"></span></a>
+            <span class="inline-flex items-center gap-1.5 text-sm text-success"><span class="icon [--icon-size:1rem]" style="mask-image: url(icons/check_circle.svg)"></span>In stock</span>
+            <span class="inline-flex items-center gap-1.5 text-sm text-error"><span class="icon [--icon-size:1rem]" style="mask-image: url(icons/error.svg)"></span>Wrong email or password</span>
+            <figcaption class="demo-caption">items-center · icon first · after the word only for "go on" arrows and list arrows · gap-2 (20) · gap-1.5 (16)</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Icon buttons</span>
+            <div class="flex items-center gap-2">
+              <button class="icon-btn" type="button" aria-label="Menu"><span class="icon" style="mask-image: url(icons/menu.svg)"></span></button>
+              <button class="icon-btn bg-on-surface/8" type="button" aria-label="Cart, hover"><span class="icon" style="mask-image: url(icons/shopping_cart.svg)"></span></button>
+              <button class="icon-btn bg-primary/10 text-primary" type="button" aria-label="Settings, selected"><span class="icon" style="mask-image: url(icons/settings.svg)"></span></button>
+              <button class="icon-btn" type="button" aria-label="Close" disabled><span class="icon" style="mask-image: url(icons/close.svg)"></span></button>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center text-xs text-muted w-46">
+              <span>normal</span><span>hover</span><span>selected</span><span>disabled</span>
+            </div>
+            <figcaption class="demo-caption">size-10 rounded-full hover:bg-on-surface/8 · icon 24 · aria-label on the button, aria-hidden on the icon</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">Arabic: flip what points</span>
+            <div class="flex flex-col gap-2 text-sm">
+              <div class="flex items-center gap-3"><span class="icon" style="mask-image: url(icons/chevron_left.svg)"></span><span class="icon" style="mask-image: url(icons/chevron_right.svg)"></span><span class="icon" style="mask-image: url(icons/arrow_forward.svg)"></span><span class="icon" style="mask-image: url(icons/login.svg)"></span><span class="icon" style="mask-image: url(icons/logout.svg)"></span><span class="ms-auto text-muted">English</span></div>
+              <div class="flex items-center gap-3" dir="rtl"><span class="icon rtl:-scale-x-100" style="mask-image: url(icons/chevron_left.svg)"></span><span class="icon rtl:-scale-x-100" style="mask-image: url(icons/chevron_right.svg)"></span><span class="icon rtl:-scale-x-100" style="mask-image: url(icons/arrow_forward.svg)"></span><span class="icon rtl:-scale-x-100" style="mask-image: url(icons/login.svg)"></span><span class="icon rtl:-scale-x-100" style="mask-image: url(icons/logout.svg)"></span><span class="ms-auto text-muted">العربية</span></div>
+            </div>
+            <figcaption class="demo-caption">rtl:-scale-x-100 on the 5 icons marked "flip" in the table. Not on cart, search, mail: they have no direction</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">One icon, two meanings</span>
+            <div class="flex flex-col gap-2 text-sm">
+              <span class="inline-flex items-center gap-2"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person.svg)"></span>Profile</span>
+              <span class="inline-flex items-center gap-2"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person.svg)"></span>Register</span>
+              <span class="inline-flex items-center gap-2"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person_add.svg)"></span>Follow</span>
+            </div>
+            <figcaption class="demo-caption">the same shape for different things: people stop trusting the shape</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-good">One meaning, one icon</span>
+            <div class="flex flex-col gap-2 text-sm">
+              <span class="inline-flex items-center gap-2"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person.svg)"></span>Profile</span>
+              <span class="inline-flex items-center gap-2"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person_add.svg)"></span>Register</span>
+              <span class="inline-flex items-center gap-2"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/add.svg)"></span>Follow</span>
+            </div>
+            <figcaption class="demo-caption">a new meaning gets a new icon, and a new row in the table</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Color alone, mixed sizes</span>
+            <div class="flex items-center gap-4">
+              <span class="text-success"><span class="icon [--icon-size:1rem]" style="mask-image: url(icons/check_circle.svg)"></span></span>
+              <span class="text-error"><span class="icon [--icon-size:2rem]" style="mask-image: url(icons/cancel.svg)"></span></span>
+              <span class="text-primary"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person.svg)"></span></span>
+            </div>
+            <figcaption class="demo-caption">what does red mean here? Color-blind users see two grey circles</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-good">Words + one size</span>
+            <div class="flex flex-col gap-2 text-sm">
+              <span class="inline-flex items-center gap-1.5 text-success"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/check_circle.svg)"></span>Paid</span>
+              <span class="inline-flex items-center gap-1.5 text-error"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/cancel.svg)"></span>Cancelled</span>
+              <span class="inline-flex items-center gap-1.5 text-muted"><span class="icon [--icon-size:1.25rem]" style="mask-image: url(icons/person.svg)"></span>Sara</span>
+            </div>
+            <figcaption class="demo-caption">the word carries the meaning, the icon helps you find it fast</figcaption>
+          </figure>
+
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Add a new icon</span>
+            <ol class="flex list-decimal flex-col gap-1.5 ps-5 text-sm">
+              <li>Look in the table. If the meaning is there, use that icon.</li>
+              <li>Find the shape on <b>fonts.google.com/icons</b>. Pick <b>Material Icons</b> and the <b>Filled</b> style, not Outlined or Rounded, not Material Symbols. Copy its name (<code>storefront</code>).</li>
+              <li>Download the SVG into the project, from the same package as the others:</li>
+            </ol>
+            <pre class="icon-cmd">cd client/public/icons
+curl -fLO https://unpkg.com/@material-design-icons/svg@0.14.15/filled/storefront.svg</pre>
+            <ol class="flex list-decimal flex-col gap-1.5 ps-5 text-sm" start="4">
+              <li>Use it: <code>&lt;span class="icon" style="mask-image: url(icons/storefront.svg)"&gt;&lt;/span&gt;</code>. No color or size on the icon: they come from the parent.</li>
+              <li>Add a row to the table: the meaning, where it is used, and "flip" if it points left or right.</li>
+            </ol>
+            <figcaption class="demo-caption">SVG files, not the Google icon font: nothing loads from Google, it works offline, and only the icons we use are shipped</figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- ================= 16 ================= -->
+      <section id="states" class="demo-section">
+        <h2 class="demo-title">16 · States</h2>
+        <p class="demo-lead">
+          Move the mouse over things, then click in the page and press Tab to move the focus.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Hover and pressed</span>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn active:bg-on-surface/12" type="button">Outlined</button>
+              <button class="btn btn-filled" type="button">Filled</button>
+            </div>
+            <figcaption class="demo-caption">hover:bg-on-surface/8 active:bg-on-surface/12 · filled: hover:bg-primary/90</figcaption>
+            <span class="demo-label">Disabled</span>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn" type="button" disabled>Outlined</button>
+              <button class="btn btn-filled" type="button" disabled>Filled</button>
+            </div>
+            <figcaption class="demo-caption">disabled:opacity-50 disabled:cursor-not-allowed</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label demo-good">Focus: themed ring</span>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button">One</button>
+              <button class="btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button">Two</button>
+            </div>
+            <figcaption class="demo-caption">focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary</figcaption>
+            <span class="demo-label demo-bad">Focus removed</span>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn outline-none" type="button">Three</button>
+              <button class="btn outline-none" type="button">Four</button>
+            </div>
+            <figcaption class="demo-caption">outline-none: with Tab you can't see where you are</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Focus by border, selected, checked</span>
+            <input class="h-11 w-full rounded-md border border-outline bg-transparent px-4 focus:border-on-surface focus:ring-1 focus:ring-on-surface focus:outline-hidden" placeholder="Click me: the border gets 2px darker" />
+            <div class="flex flex-col rounded-lg border border-outline-variant bg-surface-container py-2">
+              <span class="px-4 py-2 hover:bg-on-surface/8">Price: low to high</span>
+              <span class="bg-primary/10 px-4 py-2 text-primary">Price: high to low (selected)</span>
+              <span class="px-4 py-2 hover:bg-on-surface/8">Name</span>
+            </div>
+            <label class="flex items-center gap-2"><input type="checkbox" class="size-4.5 accent-primary" checked /> Nike</label>
+            <figcaption class="demo-caption">input focus: 2px on-surface (border + ring-1), not primary: primary is too close to the error red · bg-primary/10 text-primary · accent-primary</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../11-states.md">Read 11-states.md</a>
+      </section>
+      <!-- ================= 17 ================= -->
+      <section id="new-color" class="demo-section">
+        <h2 class="demo-title">17 · Adding a new color: warning</h2>
+        <p class="demo-lead">
+          This page adds <code>--color-warning</code> and <code>--color-on-warning</code> (light and
+          dark) in its own CSS. They are not in styles.css.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">As text</span>
+            <p class="text-warning">Only 2 left in stock</p>
+            <figcaption class="demo-caption">text-warning · <span class="dark:hidden">4.95 on the page</span><span class="hidden dark:inline">11.1 on the page</span></figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">As a banner</span>
+            <div class="rounded-e-md border-s-4 border-warning bg-warning/20 p-4">Shipping is slower this week.</div>
+            <figcaption class="demo-caption">bg-warning/20 border-s-4 border-warning</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Solid, with its "on" color</span>
+            <span class="w-fit rounded-full bg-warning px-3 py-1 text-xs font-bold text-on-warning">Low stock</span>
+            <figcaption class="demo-caption">bg-warning text-on-warning (white in light, black in dark)</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../16-adding-a-new-color.md">Read 16-adding-a-new-color.md</a>
+      </section>
+      <!-- ================= 18 ================= -->
+      <section id="new-component" class="demo-section">
+        <h2 class="demo-title">18 · Styling a new component: the product card</h2>
+        <p class="demo-lead">Before: like mat-card "raised" with a filled button on every card. After: the 5-question checklist.</p>
+        <div class="demo-grid">
+          <figure class="demo-example lg:col-span-1 md:col-span-2">
+            <span class="demo-label demo-bad">Before-like: shadow + orange × 3</span>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="flex flex-col gap-2 rounded-xl bg-surface-container p-2 shadow-md"><div class="image-placeholder">image</div><b class="line-clamp-1 text-xs">Air Max</b><span class="text-xs">$120</span><span class="btn btn-filled h-8 px-2 text-xs">Add</span></div>
+              <div class="flex flex-col gap-2 rounded-xl bg-surface-container p-2 shadow-md"><div class="image-placeholder">image</div><b class="line-clamp-1 text-xs">Runner</b><span class="text-xs">$90</span><span class="btn btn-filled h-8 px-2 text-xs">Add</span></div>
+              <div class="flex flex-col gap-2 rounded-xl bg-surface-container p-2 shadow-md"><div class="image-placeholder">image</div><b class="line-clamp-1 text-xs">Classic</b><span class="text-xs">$75</span><span class="btn btn-filled h-8 px-2 text-xs">Add</span></div>
+            </div>
+          </figure>
+          <figure class="demo-example md:col-span-2">
+            <span class="demo-label demo-good">After: the checklist</span>
+            <div class="grid grid-cols-3 gap-3">
+              <article class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-3"><div class="image-placeholder">image</div><div class="flex flex-col gap-1"><h3 class="line-clamp-1 font-semibold">Air Max</h3><p>$120</p></div><span class="btn h-9 w-full px-2 text-xs">Add to cart</span></article>
+              <article class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-3"><div class="image-placeholder">image</div><div class="flex flex-col gap-1"><h3 class="line-clamp-1 font-semibold">Runner</h3><p>$90</p></div><span class="btn h-9 w-full px-2 text-xs">Add to cart</span></article>
+              <article class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container p-3"><div class="image-placeholder">image</div><div class="flex flex-col gap-1"><h3 class="line-clamp-1 font-semibold">Classic</h3><p>$75</p></div><span class="btn h-9 w-full px-2 text-xs">Add to cart</span></article>
+            </div>
+            <figcaption class="demo-caption">.product-card: flex flex-col gap-3 rounded-lg p-3 border border-outline-variant bg-surface-container</figcaption>
+          </figure>
+        </div>
+        <a class="demo-read" href="../15-styling-a-new-component.md">Read 15-styling-a-new-component.md</a>
+      </section>
+      <!-- ================= 19 ================= -->
+      <style>
+        /* Proposed tokens for the toast. Not in styles.css yet. */
+        :root {
+          --color-info: #1d4ed8;
+          --color-on-info: #ffffff;
+          --color-success-container: #dcfce7;
+          --color-on-success-container: #14532d;
+          --color-info-container: #dbeafe;
+          --color-on-info-container: #1e3a8a;
+          --color-warning-container: #fef3c7;
+          --color-on-warning-container: #78350f;
+          --color-error-container: #ffdad6;
+          --color-on-error-container: #410002;
+        }
+        .dark {
+          --color-info: #60a5fa;
+          --color-on-info: #000000;
+          --color-success-container: #14532d;
+          --color-on-success-container: #dcfce7;
+          --color-info-container: #1e3a8a;
+          --color-on-info-container: #dbeafe;
+          --color-warning-container: #78350f;
+          --color-on-warning-container: #fef3c7;
+          --color-error-container: #93000a;
+          --color-on-error-container: #ffdad6;
+        }
+        .tc-swatch { display: inline-block; width: 2.5rem; height: 2.5rem; border-radius: 0.375rem; border: 1px solid var(--color-outline-variant); flex: none; }
+        .tc-toast { display: flex; align-items: center; gap: 0.75rem; width: 20rem; max-width: 100%; padding: 1rem; border-radius: 0.375rem; border-inline-start: 4px solid; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+        .tc-toast .tc-msg { flex: 1; }
+        .tc-success { background: var(--color-success-container); color: var(--color-on-success-container); border-color: var(--color-success); }
+        .tc-info { background: var(--color-info-container); color: var(--color-on-info-container); border-color: var(--color-info); }
+        .tc-warning { background: var(--color-warning-container); color: var(--color-on-warning-container); border-color: var(--color-warning); }
+        .tc-error { background: var(--color-error-container); color: var(--color-on-error-container); border-color: var(--color-error); }
+        .tc-table { border-collapse: collapse; font-size: 0.75rem; width: 100%; }
+        .tc-table th, .tc-table td { text-align: start; padding: 0.375rem 0.5rem; border-bottom: 1px solid var(--color-outline-variant); }
+      </style>
+      <section id="toast-colors" class="demo-section">
+        <h2 class="demo-title">19 · Toast colors</h2>
+        <p class="demo-lead">
+          A toast floats over the page, so a see-through tint (<code>bg-error/40</code>, section 08) shows the
+          content behind it. The toast needs <b>solid</b> soft colors: one <code>*-container</code> background and one
+          <code>on-*-container</code> text color per status. The bar keeps the full status color. Two new roles too:
+          <code>info</code> (blue) and <code>warning</code> (from section 17). Proposal: not in styles.css yet.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-good">The four toasts</span>
+            <div class="tc-toast tc-success"><span class="icon" style="mask-image: url(icons/check_circle.svg)"></span><span class="tc-msg">Account created.</span><span class="icon" style="mask-image: url(icons/close.svg)"></span></div>
+            <div class="tc-toast tc-info"><span class="icon" style="mask-image: url(icons/privacy_tip.svg)"></span><span class="tc-msg">Your order is on its way.</span><span class="icon" style="mask-image: url(icons/close.svg)"></span></div>
+            <div class="tc-toast tc-warning"><span class="icon" style="mask-image: url(icons/error.svg)"></span><span class="tc-msg">Only 2 left in stock.</span><span class="icon" style="mask-image: url(icons/close.svg)"></span></div>
+            <div class="tc-toast tc-error"><span class="icon" style="mask-image: url(icons/cancel.svg)"></span><span class="tc-msg">Wrong email or password.</span><span class="icon" style="mask-image: url(icons/close.svg)"></span></div>
+            <figcaption class="demo-caption">bg-success-container text-on-success-container border-s-4 border-success (same for info, warning, error). Icon, text and close button take the text color.</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">The new tokens (light / dark)</span>
+            <div class="flex items-center gap-3"><span class="tc-swatch" style="background: var(--color-info)"></span><span><b>info</b> · bar, neutral news<br /><code class="text-xs text-muted">#1d4ed8 / #60a5fa</code></span></div>
+            <div class="flex items-center gap-3"><span class="tc-swatch" style="background: var(--color-success-container)"></span><span><b>success-container</b><br /><code class="text-xs text-muted">#dcfce7 / #14532d</code> · text <code class="text-xs text-muted">#14532d / #dcfce7</code></span></div>
+            <div class="flex items-center gap-3"><span class="tc-swatch" style="background: var(--color-info-container)"></span><span><b>info-container</b><br /><code class="text-xs text-muted">#dbeafe / #1e3a8a</code> · text <code class="text-xs text-muted">#1e3a8a / #dbeafe</code></span></div>
+            <div class="flex items-center gap-3"><span class="tc-swatch" style="background: var(--color-warning-container)"></span><span><b>warning-container</b><br /><code class="text-xs text-muted">#fef3c7 / #78350f</code> · text <code class="text-xs text-muted">#78350f / #fef3c7</code></span></div>
+            <div class="flex items-center gap-3"><span class="tc-swatch" style="background: var(--color-error-container)"></span><span><b>error-container</b><br /><code class="text-xs text-muted">#ffdad6 / #93000a</code> · text <code class="text-xs text-muted">#410002 / #ffdad6</code></span></div>
+            <figcaption class="demo-caption">In dark mode the pair flips: dark background, light text (like on-primary)</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Contrast check</span>
+            <table class="tc-table">
+              <thead><tr><th>Toast</th><th>Text on bg (light / dark)</th><th>Bar on bg</th></tr></thead>
+              <tbody>
+                <tr><td>success</td><td>8.3 / 8.3 ✓</td><td>4.6 / 5.2 ✓</td></tr>
+                <tr><td>info</td><td>8.5 / 8.5 ✓</td><td>5.5 / 4.1 ✓</td></tr>
+                <tr><td>warning</td><td>8.1 / 8.1 ✓</td><td>4.7 / 5.4 ✓</td></tr>
+                <tr><td>error</td><td>13.3 / 7.2 ✓</td><td>5.0 / 5.5 ✓</td></tr>
+              </tbody>
+            </table>
+            <figcaption class="demo-caption">Text needs 4.5:1, the bar (not text) needs 3:1. In light mode the toast is close to the page color, so the shadow and the bar separate it.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- ================= 20 ================= -->
+      <section id="switch" class="demo-section">
+        <h2 class="demo-title">20 · Switch and preference rows</h2>
+        <p class="demo-lead">
+          A switch turns one setting on or off, and the change applies at once. For a choice between options, use
+          radio buttons (06). The switch is the native checkbox with <code>role="switch"</code>, styled by the shared
+          class <code>.switch</code> on <code>&lt;input type="checkbox" role="switch"&gt;</code>. Its thumb moves from the start edge, so Arabic flips it.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">States</span>
+            <label class="flex items-center gap-3 text-sm"><input type="checkbox" class="switch" role="switch" /> Off</label>
+            <label class="flex items-center gap-3 text-sm"><input type="checkbox" class="switch" role="switch" checked /> On</label>
+            <label class="flex items-center gap-3 text-sm"><input type="checkbox" class="switch" role="switch" disabled /> Off, disabled</label>
+            <label class="flex items-center gap-3 text-sm"><input type="checkbox" class="switch" role="switch" checked disabled /> On, disabled</label>
+            <label class="flex items-center gap-3 text-sm"><input type="checkbox" class="switch outline-2 outline-offset-2 outline-primary" role="switch" checked /> Focus, from the keyboard</label>
+            <figcaption class="demo-caption">h-6 w-11, 2px border, 16px thumb. On: bg-primary with a bg-on-primary thumb. Disabled: opacity 50%.</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">A preference row</span>
+            <div class="preference-list">
+              <label class="preference-row">
+                <span class="preference-text">
+                  <span class="preference-title">Order updates</span>
+                  <span class="form-hint">Shipping and delivery messages</span>
+                </span>
+                <input type="checkbox" class="switch" role="switch" checked />
+              </label>
+              <div class="preference-row">
+                <span class="preference-title" id="demo-theme">Theme</span>
+                <div class="choice-group" role="radiogroup" aria-labelledby="demo-theme">
+                  <label class="choice"><input type="radio" name="demo-theme" checked />Light</label>
+                  <label class="choice"><input type="radio" name="demo-theme" />Dark</label>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">.preference-row: min-h-14, px-4 py-3, the label is the whole row. Rows are separated by divide-y.</figcaption>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Code: switch.css (shared/directives) and preferences.css</span>
+            <pre class="icon-cmd"><code data-region="switch.css">/* Shared class: a native checkbox with role="switch". The thumb is placed from the
+   start edge, so Arabic flips it with no extra CSS. */
+.switch {
+  @apply relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-outline bg-transparent transition-colors
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+  disabled:cursor-not-allowed disabled:opacity-50;
+
+  &amp;::before {
+    @apply absolute start-0.5 top-1/2 size-4 -translate-y-1/2 rounded-full bg-outline transition-all content-[''];
+  }
+
+  &amp;:checked {
+    @apply border-primary bg-primary;
+  }
+
+  &amp;:checked::before {
+    @apply start-[calc(100%_-_1.125rem)] bg-on-primary;
+  }
+}</code></pre>
+            <pre class="icon-cmd"><code data-region="preferences.css">.preference-list {
+  @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant;
+}
+
+.preference-row {
+  @apply flex min-h-14 items-center justify-between gap-4 px-4 py-3;
+}
+
+.preference-text {
+  @apply flex min-w-0 flex-col gap-0.5;
+}
+
+.preference-title {
+  @apply text-sm font-medium;
+}
+
+.choice-group {
+  @apply flex flex-wrap justify-end gap-x-5 gap-y-2;
+}
+
+.choice {
+  @apply flex cursor-pointer items-center gap-2 text-sm;
+
+  input {
+    @apply size-4 accent-primary;
+  }
+}</code></pre>
+          </figure>
+        </div>
+      </section>
+      <!-- ================= 21 ================= -->
+      <section id="avatar" class="demo-section">
+        <h2 class="demo-title">21 · Avatar and photo</h2>
+        <p class="demo-lead">
+          The user's photo, or their initials when there is none. On the account page the camera button on its
+          corner changes the photo. In the header, the avatar opens the account page.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Sizes</span>
+            <div class="flex items-end gap-6">
+              <div class="avatar-wrap">
+                <span class="avatar lg" aria-hidden="true">SB</span>
+                <button class="avatar-edit" type="button" aria-label="Change photo"><span class="icon" style="mask-image: url(icons/photo_camera.svg)"></span></button>
+              </div>
+              <span class="avatar md" aria-hidden="true">SB</span>
+              <span class="avatar" aria-hidden="true">SB</span>
+            </div>
+            <figcaption class="demo-caption">Three sizes only. 80px on the account page (.lg). 64px on seller cards (.md). 40px in the header, lists, chats and orders (the default). The camera button is 36px, on the end corner (-end-1 -bottom-1).</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Rules</span>
+            <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+              <li>Initials: first letter of the first and last name, on <code class="font-mono text-xs">bg-primary</code>.</li>
+              <li>A photo fills the circle: <code class="font-mono text-xs">object-cover</code>. JPG, PNG or WebP, up to 2 MB.</li>
+              <li>The camera button is an icon button with a name, never only an icon.</li>
+            </ul>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Code: avatar.css</span>
+            <pre class="icon-cmd"><code data-region="avatar.css">.avatar-row {
+  @apply flex flex-wrap items-center gap-5;
+}
+
+.avatar-wrap {
+  @apply relative shrink-0;
+}
+
+/* One avatar, three sizes, like the shared avatar in the app:
+   40 (header, lists), 64 (cards), 80 (account page) */
+.avatar {
+  @apply flex size-10 shrink-0 select-none items-center justify-center rounded-full bg-primary font-medium text-on-primary;
+
+  &amp;.md {
+    @apply size-16 text-xl;
+  }
+
+  &amp;.lg {
+    @apply size-20 text-4xl;
+  }
+}
+
+/* Icon button on the photo's corner. The ring is the page color, so it cuts into the photo */
+.avatar-edit {
+  --icon-size: 1.25rem;
+  @apply absolute -end-1 -bottom-1 flex size-9 cursor-pointer items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface hover:bg-on-surface/8;
+}</code></pre>
+          </figure>
+        </div>
+      </section>
+      <!-- ================= 22 ================= -->
+      <section id="tabs" class="demo-section">
+        <h2 class="demo-title">22 · Tabs: one panel at a time</h2>
+        <p class="demo-lead">
+          Tabs switch between parts of a page, so only one panel shows and nothing scrolls past it to reach the next.
+          On a phone each tab is its icon above its word, so four tabs fit the width with no scroll. On desktop they are a
+          column, sticky under the header, with the icon before the word. The active tab has the primary tint and <code>aria-selected="true"</code>.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">Phone: icon above the word</span>
+            <div class="settings-nav" role="tablist" aria-label="Phone example">
+              <button class="settings-link active" type="button" role="tab" aria-selected="true"><span class="icon" style="mask-image: url(icons/person.svg)"></span>Profile</button>
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="icon" style="mask-image: url(icons/settings.svg)"></span>Preferences</button>
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="icon" style="mask-image: url(icons/lock.svg)"></span>Security</button>
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="icon" style="mask-image: url(icons/key.svg)"></span>API keys</button>
+            </div>
+            <figcaption class="demo-caption">Four equal columns (grid-cols-4, gap-1). Icon 20, text-xs, py-2. Each tab is about 86px, so the four fit the 358px of a 390px phone with no scroll.</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Desktop: icon, then the word</span>
+            <div class="flex w-56 flex-col gap-1" role="tablist" aria-label="Desktop example">
+              <button class="settings-link active h-10 flex-row justify-start gap-3 px-3 py-0 text-sm" type="button" role="tab" aria-selected="true"><span class="icon" style="mask-image: url(icons/person.svg)"></span>Profile</button>
+              <button class="settings-link h-10 flex-row justify-start gap-3 px-3 py-0 text-sm" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="icon" style="mask-image: url(icons/settings.svg)"></span>Preferences</button>
+              <button class="settings-link h-10 flex-row justify-start gap-3 px-3 py-0 text-sm" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="icon" style="mask-image: url(icons/lock.svg)"></span>Security</button>
+            </div>
+            <figcaption class="demo-caption">The lg: classes written out (h-10, flex-row, gap-3, px-3, text-sm), because this card is not a page frame. On desktop the page applies them itself.</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Focus, from the keyboard</span>
+            <div class="flex gap-1" role="tablist" aria-label="Focus example">
+              <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1"><span class="icon" style="mask-image: url(icons/person.svg)"></span>Profile</button>
+              <button class="settings-link outline-2 outline-offset-2 outline-primary" type="button" role="tab" aria-selected="true"><span class="icon" style="mask-image: url(icons/settings.svg)"></span>Preferences</button>
+            </div>
+            <figcaption class="demo-caption">The 2px focus ring is outside the tab, so the ring is not cut by the column.</figcaption>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Rules</span>
+            <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+              <li>Tabs are buttons with <code class="font-mono text-xs">role="tab"</code>, the list is <code class="font-mono text-xs">role="tablist"</code>, and each panel is <code class="font-mono text-xs">role="tabpanel"</code>. The inactive panels are <code class="font-mono text-xs">hidden</code>.</li>
+              <li>Left and right arrows move between tabs. In Arabic the directions swap, so the right arrow goes back.</li>
+              <li>On phones the tabs are equal columns with the icon above the word. Never put a tab row in a scroll area: four tabs fit.</li>
+              <li>The page does not scroll to a panel: the tab switches the panel where it is.</li>
+            </ul>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Code: settings-tabs.css</span>
+            <pre class="icon-cmd"><code data-region="settings-tabs.css">/* Tabs: one panel at a time. Phones: four equal columns, so nothing scrolls. Desktop: a column that stays in view */
+.settings-nav {
+  @apply grid grid-cols-4 gap-1 lg:sticky lg:top-24 lg:flex lg:flex-col lg:self-start;
+}
+
+/* Icon 20 (Foundations 15). Phone: the icon above the word. Desktop: the icon, then the word, 40px tall.
+   The active tab has the primary tint */
+.settings-link {
+  --icon-size: 1.25rem;
+  @apply flex min-w-0 flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-xs font-medium hover:bg-on-surface/8 lg:h-10 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-0 lg:text-sm;
+
+  &amp;.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+/* Phones: hidden, the panel says the count. Desktop: a badge at the end of the tab */
+.settings-count {
+  @apply hidden ms-auto rounded-full bg-on-surface/8 px-2 text-xs lg:inline-block;
+}</code></pre>
+          </figure>
+        </div>
+      </section>
+      <!-- ================= 23 ================= -->
+      <section id="selection-list" class="demo-section">
+        <h2 class="demo-title">23 · Selection list</h2>
+        <p class="demo-lead">
+          The shared selection list (a list of <code>.option</code> rows) is the one way to pick values from a short list: choose one
+          (Sort, Per page, Language, in a menu) or choose many (<code>multiple</code>: Brands and Types in the filters).
+          One row design for all of them: the mark at the start, the words after it.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Before: today (guide 17)</span>
+            <div class="flex w-fit min-w-48 flex-col rounded-lg border border-outline-variant bg-surface-container py-2 shadow-lg">
+              <div class="flex min-h-12 items-center px-4 text-sm font-medium">Name</div>
+              <div class="flex min-h-12 items-center bg-primary/10 px-4 text-sm font-medium text-primary">Price: low to high</div>
+              <div class="flex min-h-12 items-center px-4 text-sm font-medium">Price: high to low</div>
+            </div>
+            <div class="flex w-56 flex-col">
+              <label class="flex min-h-12 items-center justify-between gap-4 px-4 text-sm font-medium">Apple <input class="size-4.5 shrink-0 accent-primary" type="checkbox" checked /></label>
+              <label class="flex min-h-12 items-center justify-between gap-4 px-4 text-sm font-medium">Samsung <input class="size-4.5 shrink-0 accent-primary" type="checkbox" /></label>
+            </div>
+            <figcaption class="demo-caption">Choose one: the chosen row is shown by color only (WCAG 1.4.1). Choose many: the box is at the end, far from the word, and not where the shop design puts it (filter-option, box first). py-2 on the panel + py-2 on the list = a double gap at the top.</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-good">After: Sort (choose one)</span>
+            <button class="btn w-fit" type="button" aria-expanded="true">Sort: Price, low to high<span class="icon" style="mask-image: url(icons/arrow_drop_down.svg)"></span></button>
+            <div class="flex w-fit min-w-48 flex-col rounded-lg border border-outline-variant bg-surface-container p-1 shadow-lg">
+              <div class="flex flex-col" role="radiogroup" aria-label="Sort">
+                <label class="option"><input type="radio" name="s25-sort" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Name: A to Z</span></label>
+                <label class="option"><input type="radio" name="s25-sort" checked /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Price: low to high</span></label>
+                <label class="option"><input type="radio" name="s25-sort" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Price: high to low</span></label>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Click a row or use the arrow keys: the check and the tint move together. The check is the second cue, so the choice is not shown by color only. The trigger says the current value.</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-good">After: Per page and Language</span>
+            <div class="flex flex-wrap items-start gap-4">
+              <div class="flex flex-col gap-1">
+                <button class="btn w-fit" type="button" aria-expanded="true">Per page: 24<span class="icon" style="mask-image: url(icons/arrow_drop_down.svg)"></span></button>
+                <div class="flex w-fit min-w-28 flex-col rounded-lg border border-outline-variant bg-surface-container p-1 shadow-lg">
+                  <div class="flex flex-col" role="radiogroup" aria-label="Per page">
+                    <label class="option"><input type="radio" name="s25-size" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">12</span></label>
+                    <label class="option"><input type="radio" name="s25-size" checked /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">24</span></label>
+                    <label class="option"><input type="radio" name="s25-size" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">48</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <button class="icon-btn" type="button" aria-label="Language" aria-expanded="true"><span class="icon" style="mask-image: url(icons/language.svg)"></span></button>
+                <div class="flex w-fit min-w-40 flex-col rounded-lg border border-outline-variant bg-surface-container p-1 shadow-lg">
+                  <div class="flex flex-col" role="radiogroup" aria-label="Language">
+                    <label class="option" lang="ar"><input type="radio" name="s25-lang" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">العربية</span></label>
+                    <label class="option"><input type="radio" name="s25-lang" checked /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">English</span></label>
+                    <label class="option" lang="fr"><input type="radio" name="s25-lang" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Français</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Same rows, nothing new. Each language is written in itself, with lang="ar" / lang="fr" so a screen reader reads it right. The icon trigger (header, sidenav) keeps its aria-label.</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label demo-good">After: Brands (choose many)</span>
+            <div class="flex w-56 flex-col" role="group" aria-label="Brands">
+              <label class="option"><input class="size-4.5 shrink-0 accent-primary" type="checkbox" checked /><span class="option-label">Apple</span></label>
+              <label class="option"><input class="size-4.5 shrink-0 accent-primary" type="checkbox" /><span class="option-label">Samsung</span></label>
+              <label class="option"><input class="size-4.5 shrink-0 accent-primary" type="checkbox" checked /><span class="option-label">Sony</span></label>
+              <label class="option"><input class="size-4.5 shrink-0 accent-primary" type="checkbox" disabled /><span class="option-label">Nokia</span></label>
+            </div>
+            <figcaption class="demo-caption">multiple: the checkbox stays (people expect a box when they can pick many) and moves to the start, like the shop design. Checked rows get no tint: many tinted rows are noise, the box already says it. Last row: disabled.</figcaption>
+          </figure>
+
+          <figure class="demo-example">
+            <span class="demo-label">The states of one row</span>
+            <div class="flex w-56 flex-col gap-1">
+              <div class="option"><span class="icon option-check invisible" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Rest</span></div>
+              <div class="option bg-on-surface/8"><span class="icon option-check invisible" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Hover: on-surface/8</span></div>
+              <div class="option bg-primary/10 text-primary"><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Chosen: check + primary/10</span></div>
+              <div class="option outline-2 -outline-offset-2 outline-primary"><span class="icon option-check invisible" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Keyboard focus</span></div>
+              <div class="option cursor-not-allowed opacity-50"><span class="icon option-check invisible" style="mask-image: url(icons/check.svg)"></span><span class="option-label">Disabled: opacity-50</span></div>
+            </div>
+            <figcaption class="demo-caption">All from Foundations 16 and 09, no new color. A mouse click shows no ring; only the keyboard does (:focus-visible).</figcaption>
+          </figure>
+
+          <figure class="demo-example" dir="rtl" lang="ar">
+            <span class="demo-label" dir="ltr">Arabic</span>
+            <button class="btn w-fit" type="button" aria-expanded="true">الترتيب: السعر، من الأقل إلى الأعلى<span class="icon" style="mask-image: url(icons/arrow_drop_down.svg)"></span></button>
+            <div class="flex w-fit min-w-48 flex-col rounded-lg border border-outline-variant bg-surface-container p-1 shadow-lg">
+              <div class="flex flex-col" role="radiogroup" aria-label="الترتيب">
+                <label class="option"><input type="radio" name="s25-sort-ar" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">الاسم: من أ إلى ي</span></label>
+                <label class="option"><input type="radio" name="s25-sort-ar" checked /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">السعر: من الأقل إلى الأعلى</span></label>
+                <label class="option"><input type="radio" name="s25-sort-ar" /><span class="icon option-check" style="mask-image: url(icons/check.svg)"></span><span class="option-label">السعر: من الأعلى إلى الأقل</span></label>
+              </div>
+            </div>
+            <figcaption class="demo-caption" dir="ltr">No new CSS: flex, gap and px are logical, so the check goes to the right. The check does not flip (section 15).</figcaption>
+          </figure>
+
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Where it is used, and where not</span>
+            <div class="overflow-x-auto">
+              <table class="icon-table">
+                <thead><tr><th>Place</th><th>Mode</th><th>Container</th><th>Note</th></tr></thead>
+                <tbody>
+                  <tr><td>Shop, Sort</td><td>one</td><td>menu</td><td>Trigger: "Sort: Price, low to high"</td></tr>
+                  <tr><td>Shop, Per page</td><td>one</td><td>menu</td><td>Trigger: "Per page: 24". Hidden on phones (shop page)</td></tr>
+                  <tr><td>Header, Language</td><td>one</td><td>menu</td><td>Icon trigger with aria-label</td></tr>
+                  <tr><td>Sidenav, Language</td><td>one</td><td>menu, opens to the start</td><td>Same list as the header</td></tr>
+                  <tr><td>Filter dialog, Brands / Types</td><td>many</td><td>dialog section, under an <code>h4</code></td><td>Applied with the button, not on each click</td></tr>
+                  <tr><td>Shop sidebar filters (lg, shop design)</td><td>many</td><td>sidebar section</td><td>Same component; replaces <code>.filter-option</code></td></tr>
+                  <tr><td>Profile, Theme (Light / Dark / System)</td><td colspan="3"><strong>Not this list.</strong> Three short choices always visible in a settings row: visible radios (<code>.choice</code>, section 20).</td></tr>
+                  <tr><td>Checkout, Delivery</td><td colspan="3"><strong>Not this list.</strong> Each choice has a price and a time: radio cards (<code>.delivery-option</code>, checkout page).</td></tr>
+                  <tr><td>User menu (Profile, Log out)</td><td colspan="3"><strong>Not this list.</strong> Actions, no value: buttons in the menu (guide 16, "When to bring menu-item back").</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption class="demo-caption">Rule: a value picked from 2 to ~10 short words → this list. Many choices in a menu: don't (the menu closes on each click); use a dialog or the sidebar. More than ~10 brands: show 8 and a "Show more" button (.filter-more, shop page).</figcaption>
+          </figure>
+
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Keyboard and screen reader</span>
+            <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+              <li>The inputs stay in the page (radio hidden with <code class="font-mono text-xs">sr-only</code>, not <code class="font-mono text-xs">hidden</code>). Tab goes into the list once; the arrow keys move between radios; Space checks a checkbox.</li>
+              <li>The reader says "radio button, checked, 2 of 3" or "checkbox, checked": the list has <code class="font-mono text-xs">role="radiogroup"</code> or <code class="font-mono text-xs">role="group"</code> (the list sets it).</li>
+              <li>The menu panel holds a radio group, not menu items, so <code class="font-mono text-xs">role="menu"</code> and <code class="font-mono text-xs">aria-haspopup="menu"</code> promise keys (Home, End, type to jump) that are not there. Use the disclosure pattern: no role on the panel, <code class="font-mono text-xs">aria-expanded</code> on the trigger.</li>
+              <li>The arrow keys choose at once (native radios), so Sort reloads on each arrow. That is how a native select works too; Escape closes the menu.</li>
+              <li>The check icon is <code class="font-mono text-xs">aria-hidden</code> (every icon is): the input already says "checked".</li>
+            </ul>
+          </figure>
+
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">What changes and why</span>
+            <div class="overflow-x-auto">
+              <table class="icon-table">
+                <thead><tr><th>Part</th><th>Today</th><th>After</th><th>Why</th></tr></thead>
+                <tbody>
+                  <tr><td>Chosen (one)</td><td>tint + primary text</td><td>check icon + tint + primary text</td><td>Not by color only (WCAG 1.4.1). Menus with a check: Material 3, macOS, GitHub.</td></tr>
+                  <tr><td>Mark place</td><td>end (<code>justify-between</code>)</td><td>start, before the words</td><td>One column for checks and boxes; the shop filters already put the box first.</td></tr>
+                  <tr><td>Row</td><td><code>min-h-12 px-4</code>, square</td><td><code>min-h-12 px-3 rounded-md</code></td><td>48px for a finger on every screen; the same row as the shop filters.</td></tr>
+                  <tr><td>Long words</td><td><code>whitespace-nowrap</code></td><td>wrap (<code>flex-1 py-2</code>)</td><td>A long French or Arabic label no longer makes the menu wider than the phone.</td></tr>
+                  <tr><td>Disabled</td><td>only the input is faded</td><td>the whole row is faded, no hover</td><td>The row looked clickable.</td></tr>
+                  <tr><td>Text</td><td><code>.check-row</code> (form class)</td><td>removed; the row sets <code>text-base font-medium</code></td><td>Menu and list rows are 16px: easy to read and to tap.</td></tr>
+                  <tr><td>Menu panel</td><td><code>py-2</code> + list <code>py-2</code>, <code>role="menu"</code></td><td>panel <code>p-1</code>, list no padding, no role</td><td>Rows sit inside the panel with round corners; one gap, not two.</td></tr>
+                  <tr><td>Icon</td><td>none</td><td>new <code>check.svg</code> (Material "check")</td><td>Copy it to client/public/icons. Vocabulary: "the chosen value in a list" (section 15).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Code: the option row, the list and the menu panel</span>
+            <pre class="icon-cmd"><code>&lt;!-- Choose one: the radio is hidden, the check shows the choice --&gt;
+&lt;div class="item-list" role="radiogroup" aria-label="Sort"&gt;
+  &lt;label class="option"&gt;
+    &lt;input type="radio" name="sort" checked /&gt;
+    &lt;span class="icon option-check" aria-hidden="true" style="mask-image: url(icons/check.svg)"&gt;&lt;/span&gt;
+    &lt;span class="option-label"&gt;Price: low to high&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Choose many: the checkbox first, no check icon --&gt;
+&lt;div class="item-list" role="group" aria-label="Brands"&gt;
+  &lt;label class="option"&gt;
+    &lt;input class="app-checkbox" type="checkbox" checked /&gt;
+    &lt;span class="option-label"&gt;Apple&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+            <pre class="icon-cmd"><code data-region="list-option.css">/* One row for every list: the mark at the start (checkbox or check),
+   the words after it. Same row in a menu, a dialog and the sidebar */
+.option {
+  @apply relative flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3
+  text-base font-medium hover:bg-on-surface/8;
+
+  /* The input is hidden (radio) or small (checkbox):
+     the keyboard ring goes on the whole row (Foundations 16) */
+  &amp;:has(input:focus-visible) {
+    @apply outline-2 -outline-offset-2 outline-primary;
+  }
+
+  &amp;:has(input:disabled) {
+    @apply cursor-not-allowed opacity-50 hover:bg-transparent;
+  }
+
+  /* Choose one: no circle. The chosen row has a check AND the tint,
+     so it is not shown by color alone (WCAG 1.4.1) */
+  &amp;:has(input[type="radio"]) {
+    input {
+      @apply sr-only;
+    }
+
+    &amp;:has(input:checked) {
+      @apply bg-primary/10 text-primary;
+    }
+
+    /* The check keeps its place on every row, so the words line up */
+    &amp;:not(:has(input:checked)) .option-check {
+      @apply invisible;
+    }
+  }
+}
+
+/* Icon 20 (Foundations 15) */
+.option-check {
+  @apply [--icon-size:1.25rem];
+}
+
+/* Long words wrap instead of widening the menu */
+.option-label {
+  @apply min-w-0 flex-1 py-2;
+}</code></pre>
+            <pre class="icon-cmd"><code data-region="item-list.css">/* The list only stacks its rows. The padding comes from where it sits:
+   the menu panel (p-1) or the filter section */
+.item-list {
+  @apply flex flex-col;
+}</code></pre>
+            <pre class="icon-cmd"><code>/* menu.css: the rows sit inside the panel */
+.panel {
+  @apply absolute top-full inset-e-0 z-50 mt-1 flex min-w-40 flex-col p-1
+  rounded-lg border border-outline-variant bg-surface-container shadow-lg;
+}
+
+&lt;!-- The trigger says if the panel is open. No aria-haspopup="menu", no role="menu" on the panel --&gt;
+&lt;button class="btn" type="button" aria-expanded="true"&gt;Sort: Price, low to high&lt;/button&gt;
+&lt;div class="panel"&gt;
+  &lt;div class="item-list" role="radiogroup" aria-label="Sort"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <figcaption class="demo-caption">No new i18n keys. The .app-checkbox and .app-radio styles in styles.css stay.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- ================= 24 ================= -->
+      <section id="confirmation-dialog" class="demo-section">
+        <h2 class="demo-title">24 · Confirmation dialog</h2>
+        <p class="demo-lead">
+          The shared confirmation dialog asks one question before an action: log out, delete a key,
+          cancel an order. It now looks like every other dialog (rounded, with a shadow, section 14), the action button
+          is the strong one, and a danger request turns the action red. Keyboard users start on Cancel, so Enter never
+          does the action by mistake.
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label demo-bad">Before: today</span>
+            <div class="flex justify-center rounded-lg bg-black/20 p-4">
+              <div class="flex w-full max-w-[20rem] flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-6">
+                <div class="flex gap-4">
+                  <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><span class="icon" style="mask-image: url(icons/logout.svg)"></span></span>
+                  <div class="pt-2">
+                    <div class="text-xl font-bold">Log out?</div>
+                    <div class="opacity-70">Are you sure you want to log out?</div>
+                  </div>
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button class="btn" type="button">Cancel</button>
+                  <button class="btn btn-filled" type="button">Log out</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">The shared dialog in the app: icon tile beside the text, Cancel outlined, the action filled. Still open: no shadow, rounded-lg, the title is a div at text-xl, the message fades with opacity-70, no danger look, and fixed widths 20rem, 32rem, then 42rem (too wide for one question).</figcaption>
+          </figure>
+          <figure class="demo-example lg:col-span-2">
+            <span class="demo-label demo-good">After: normal (log out)</span>
+            <div class="flex justify-center rounded-lg bg-black/40 px-4 py-8">
+              <div class="confirmation-dialog-card max-w-full" role="alertdialog" aria-modal="false" aria-labelledby="cd-demo-title-1" aria-describedby="cd-demo-msg-1">
+                <div class="confirmation-dialog-body">
+                  <span class="confirmation-dialog-icon"><span class="icon" style="mask-image: url(icons/logout.svg)"></span></span>
+                  <div class="confirmation-dialog-text">
+                    <h3 id="cd-demo-title-1" class="confirmation-dialog-title">Log out?</h3>
+                    <p id="cd-demo-msg-1" class="confirmation-dialog-message">Are you sure you want to log out?</p>
+                  </div>
+                </div>
+                <div class="confirmation-dialog-actions">
+                  <button class="btn outline-2 outline-offset-2 outline-primary" type="button">Cancel</button>
+                  <button class="btn btn-filled" type="button">Log out</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">.confirmation-dialog-card: 28rem, p-6, rounded-xl, shadow-xl. The icon is beside the text; title and message are one group (gap-1). Cancel = outlined button (.btn) and has the focus ring. Log out = filled button (.btn-filled). No icons on the buttons: the words are clear (section 15), and check_circle means "done", not "do it".</figcaption>
+          </figure>
+          <figure class="demo-example lg:col-span-2">
+            <span class="demo-label demo-good">After: danger (delete)</span>
+            <div class="flex justify-center rounded-lg bg-black/40 px-4 py-8">
+              <div class="confirmation-dialog-card danger max-w-full" role="alertdialog" aria-modal="false" aria-labelledby="cd-demo-title-2" aria-describedby="cd-demo-msg-2">
+                <div class="confirmation-dialog-body">
+                  <span class="confirmation-dialog-icon"><span class="icon" style="mask-image: url(icons/delete.svg)"></span></span>
+                  <div class="confirmation-dialog-text">
+                    <h3 id="cd-demo-title-2" class="confirmation-dialog-title">Delete API key?</h3>
+                    <p id="cd-demo-msg-2" class="confirmation-dialog-message">Apps that use “Shop importer” stop working right away. This can't be undone.</p>
+                  </div>
+                </div>
+                <div class="confirmation-dialog-actions">
+                  <button class="btn" type="button">Cancel</button>
+                  <button class="btn btn-danger" type="button">Delete</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Danger type (the app does not show it yet). The tile is red and the action is the danger button (.btn-danger), outlined in red (section 25).</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Phone, 320px</span>
+            <div class="mx-auto w-[320px] max-w-full rounded-lg bg-black/40 px-4 py-8">
+              <div class="confirmation-dialog-card w-full">
+                <div class="confirmation-dialog-body">
+                  <span class="confirmation-dialog-icon"><span class="icon" style="mask-image: url(icons/logout.svg)"></span></span>
+                  <div class="confirmation-dialog-text">
+                    <h3 class="confirmation-dialog-title">Se déconnecter ?</h3>
+                    <p class="confirmation-dialog-message">Voulez-vous vraiment vous déconnecter ?</p>
+                  </div>
+                </div>
+                <div class="confirmation-dialog-actions">
+                  <button class="btn flex-1" type="button">Annuler</button>
+                  <button class="btn btn-filled flex-1" type="button">Se déconnecter</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">The width is min(28rem, 100vw - 2rem), so it never touches the screen edge. Under sm the two buttons share the row (max-sm:flex-1), written out here because this card is not a phone. The longest label (French) still fits.</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Arabic</span>
+            <div class="rounded-lg bg-black/40 px-4 py-8" dir="rtl" lang="ar">
+              <div class="confirmation-dialog-card w-full">
+                <div class="confirmation-dialog-body">
+                  <span class="confirmation-dialog-icon"><span class="icon -scale-x-100" style="mask-image: url(icons/logout.svg)"></span></span>
+                  <div class="confirmation-dialog-text">
+                    <h3 class="confirmation-dialog-title">تسجيل الخروج؟</h3>
+                    <p class="confirmation-dialog-message">هل أنت متأكد أنك تريد تسجيل الخروج؟</p>
+                  </div>
+                </div>
+                <div class="confirmation-dialog-actions">
+                  <button class="btn" type="button">إلغاء</button>
+                  <button class="btn btn-filled" type="button">تسجيل الخروج</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">No new CSS: justify-end and the button order flip with dir="rtl", so the action is still at the end (left). The logout arrow flips (section 15).</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Dark mode</span>
+            <p class="text-sm">Click "Dark mode" at the top and look at the dialogs above. The card is bg-surface-container and the text is on-surface and muted, so this component needs no dark: class.</p>
+            <figcaption class="demo-caption">Tokens only (section 11). The backdrop stays black/40 in both themes.</figcaption>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Keyboard and screen reader</span>
+            <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+              <li>The card is <code class="font-mono text-xs">role="alertdialog"</code> with <code class="font-mono text-xs">aria-modal="true"</code>. The title is an <code class="font-mono text-xs">h2</code> (aria-labelledby) and the message a <code class="font-mono text-xs">p</code> (aria-describedby), so the reader says both when it opens.</li>
+              <li>When it opens, the focus goes to Cancel: the safe answer. Enter on Cancel only closes.</li>
+              <li>Escape and a click on the backdrop mean "no" (the host already does both, and the service answers false).</li>
+              <li>Tab stays inside the dialog (two buttons). When it closes, the focus goes back to the button that opened it, for example "Log out" in the user menu.</li>
+              <li>Both buttons have <code class="font-mono text-xs">type="button"</code>.</li>
+            </ul>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">What changes and why</span>
+            <div class="overflow-x-auto">
+              <table class="icon-table">
+                <thead><tr><th>Part</th><th>Today</th><th>After</th><th>Why</th></tr></thead>
+                <tbody>
+                  <tr><td>Card</td><td><code>rounded-lg</code>, thin border, no shadow</td><td><code>rounded-xl shadow-xl</code>, thin border</td><td>Same shape as every dialog (14). The stripe looked like an alert, not a question.</td></tr>
+                  <tr><td>Width</td><td><code>w-xs</code>, <code>sm:w-lg</code>, <code>md:w-2xl</code></td><td><code>w-[min(28rem,calc(100vw-2rem))]</code></td><td>Short text reads better in a narrow card; never wider than the phone.</td></tr>
+                  <tr><td>Title</td><td><code>div</code>, text-xl</td><td><code>h2</code>, text-lg</td><td>A heading for screen readers; same size as .dialog-title (25).</td></tr>
+                  <tr><td>Message</td><td><code>opacity-70</code></td><td><code>text-sm text-muted</code></td><td>Opacity also fades links and icons; muted is the token for second text (05).</td></tr>
+                  <tr><td>Buttons</td><td>Cancel outlined, action always filled, <code>gap-2</code></td><td>Cancel outlined, action filled (or danger), no icons, <code>gap-2</code></td><td>One strong button shows the answer the page expects (07). check_circle means "done" (15).</td></tr>
+                  <tr><td>Danger</td><td>the danger type looks like the normal one</td><td><code>.danger</code> on the card + <code>.btn-danger</code></td><td>Delete must look different from Log out.</td></tr>
+                  <tr><td>Icon</td><td><code>iconName</code> is required: every dialog has a tile</td><td>The icon is optional</td><td>Tells what the question is about at a glance; no icon, no tile. It sits at the start of the text, not on its own row: alone it left an empty space beside it and lined up with nothing.</td></tr>
+                  <tr><td>Focus</td><td>stays on the page behind</td><td>Cancel on open, back to the opener on close</td><td>Keyboard users (16).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Code: confirmation-dialog HTML and CSS</span>
+            <pre class="icon-cmd"><code>&lt;!-- The danger type. The normal type has no .danger and uses .btn-filled --&gt;
+&lt;div class="confirmation-dialog-card danger" role="alertdialog" aria-modal="true"
+  aria-labelledby="confirmation-dialog-title" aria-describedby="confirmation-dialog-message"&gt;
+  &lt;div class="confirmation-dialog-body"&gt;
+    &lt;span class="confirmation-dialog-icon"&gt;
+      &lt;span class="icon" aria-hidden="true" style="mask-image: url(icons/delete.svg)"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;div class="confirmation-dialog-text"&gt;
+      &lt;h2 id="confirmation-dialog-title" class="confirmation-dialog-title"&gt;Delete API key?&lt;/h2&gt;
+      &lt;p id="confirmation-dialog-message" class="confirmation-dialog-message"&gt;Apps that use “Shop importer” stop working right away.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="confirmation-dialog-actions"&gt;
+    &lt;button class="btn" type="button"&gt;Cancel&lt;/button&gt;
+    &lt;button class="btn btn-danger" type="button"&gt;Delete&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <pre class="icon-cmd"><code data-region="confirmation-dialog.css">/* A dialog floats, so it is rounded-xl with shadow-xl (Foundations 14).
+   28rem wide, or the screen minus 1rem on each side on a small phone */
+.confirmation-dialog-card {
+  @apply flex w-[min(28rem,calc(100vw-2rem))] flex-col gap-4 rounded-xl border border-outline-variant
+  bg-surface-container p-6 shadow-xl;
+
+  /* Danger: the icon tile turns red */
+  &amp;.danger .confirmation-dialog-icon {
+    @apply bg-error/10 text-error;
+  }
+}
+
+/* The icon at the start, the text beside it. Not on its own row:
+   alone it leaves an empty space on its end side and lines up with nothing */
+.confirmation-dialog-body {
+  @apply flex items-start gap-4;
+}
+
+/* Icon 24 on a soft tile (like .api-key-icon). Only when the request gives an icon */
+.confirmation-dialog-icon {
+  @apply flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary;
+}
+
+/* Title and message are one group: closer to each other than to the buttons */
+.confirmation-dialog-text {
+  @apply flex min-w-0 flex-col gap-1 pt-1.5;
+}
+
+.confirmation-dialog-title {
+  @apply text-lg font-bold;
+}
+
+/* Muted text color, not opacity (Foundations 05) */
+.confirmation-dialog-message {
+  @apply text-sm text-muted;
+}
+
+/* Cancel first, the action at the end. In Arabic flex flips the order by itself.
+   Phones: the two buttons share the width */
+.confirmation-dialog-actions {
+  @apply mt-2 flex justify-end gap-2;
+
+  &gt; button {
+    @apply max-sm:flex-1;
+  }
+}</code></pre>
+            <figcaption class="demo-caption">When it opens, the focus goes to Cancel. When it closes, the focus goes back to the button that opened it.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- ================= 25 ================= -->
+      <section id="api-keys" class="demo-section">
+        <h2 class="demo-title">25 · API keys: list, create, delete</h2>
+        <p class="demo-lead">
+          A user can have as many API keys as they need. Each one has a name, a masked value and its dates. Creating
+          a key shows the full value once. Deleting always asks first. Delete is the only destructive button, and it is
+          outlined in red, because there is no on-error color yet (adding a color is in 17).
+        </p>
+        <div class="demo-grid">
+          <figure class="demo-example">
+            <span class="demo-label">The list</span>
+            <ul class="api-key-list">
+              <li class="api-key">
+                <span class="api-key-icon"><span class="icon" style="mask-image: url(icons/key.svg)"></span></span>
+                <span class="api-key-body">
+                  <span class="api-key-name">Shop importer</span>
+                  <span class="api-key-value">sq_live_••••••••••••7f3a</span>
+                  <span class="api-key-meta">Created 12 Sep 2026 · Last used 2 hours ago</span>
+                </span>
+                <button class="icon-btn" type="button" aria-label="Delete API key Shop importer"><span class="icon" style="mask-image: url(icons/delete.svg)"></span></button>
+              </li>
+              <li class="api-key">
+                <span class="api-key-icon"><span class="icon" style="mask-image: url(icons/key.svg)"></span></span>
+                <span class="api-key-body">
+                  <span class="api-key-name">Mobile app</span>
+                  <span class="api-key-value">sq_live_••••••••••••c09e</span>
+                  <span class="api-key-meta">Created 3 Oct 2026 · Never used</span>
+                </span>
+                <button class="icon-btn" type="button" aria-label="Delete API key Mobile app"><span class="icon" style="mask-image: url(icons/delete.svg)"></span></button>
+              </li>
+            </ul>
+            <figcaption class="demo-caption">.api-key: px-4 py-3, rows separated by divide-y. The key is masked: prefix and last characters only.</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Empty</span>
+            <div class="api-key-empty">
+              <span class="icon [--icon-size:2rem]" style="mask-image: url(icons/key.svg)"></span>
+              <p class="text-sm">No API keys yet. Create one to connect an app.</p>
+              <button class="btn btn-filled" type="button"><span class="icon" style="mask-image: url(icons/add.svg)"></span>Create API key</button>
+            </div>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">After creating: copy it once</span>
+            <div class="copy-box">
+              <span class="copy-box-value">sq_live_9d4c1e0a7b52f8e3a6d1c94b07f2e8a3</span>
+              <button class="icon-btn" type="button" aria-label="Copy the key"><span class="icon" style="mask-image: url(icons/content_copy.svg)"></span></button>
+            </div>
+            <p class="flex items-start gap-2 text-sm">
+              <span class="icon text-error" style="mask-image: url(icons/error.svg)"></span>
+              You won't see this key again. Copy it now and keep it somewhere safe.
+            </p>
+            <figcaption class="demo-caption">.copy-box: a bordered box, the value truncates, the icon button sits on the end edge.</figcaption>
+          </figure>
+          <figure class="demo-example">
+            <span class="demo-label">Delete: the confirmation</span>
+            <p class="text-sm">The shared confirmation dialog, danger type. Its design is <a class="underline" href="#confirmation-dialog">Foundations 24</a>; this page only gives its words.</p>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Icon:</b> <span>delete</span></li>
+                <li><b>Title:</b> <span>Delete API key?</span></li>
+                <li><b>Message:</b> <span>Apps that use “Shop importer” stop working right away. This can't be undone.</span></li>
+                <li><b>Buttons:</b> <span>Cancel (outlined, gets the focus), Delete (danger, outlined in red)</span></li>
+              </ul>
+          </figure>
+          <figure class="demo-example demo-wide">
+            <span class="demo-label">Code: api-keys.css, copy-box.css, dialog.css, button.css</span>
+            <pre class="icon-cmd"><code data-region="api-keys.css">.api-key-list {
+  @apply flex flex-col divide-y divide-outline-variant rounded-lg border border-outline-variant;
+}
+
+.api-key {
+  @apply flex items-center gap-4 px-4 py-3;
+}
+
+/* Icon 20 on a soft tile in the primary color */
+.api-key-icon {
+  --icon-size: 1.25rem;
+  @apply flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary;
+}
+
+.api-key-body {
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.api-key-name {
+  @apply truncate text-sm font-medium;
+}
+
+/* The key is masked: its prefix and its last characters only */
+.api-key-value {
+  @apply truncate font-mono text-xs text-muted;
+}
+
+.api-key-meta {
+  @apply text-xs text-muted;
+}
+
+.api-key-empty {
+  @apply flex flex-col items-center gap-3 rounded-lg border border-dashed border-outline-variant px-4 py-10 text-center text-muted;
+}</code></pre>
+            <pre class="icon-cmd"><code data-region="copy-box.css">/* The full key, shown once right after it is created */
+.copy-box {
+  @apply flex items-center gap-2 rounded-md border border-outline-variant bg-on-surface/5 ps-3 pe-1;
+}
+
+.copy-box-value {
+  @apply min-w-0 flex-1 truncate py-2 font-mono text-sm;
+}</code></pre>
+            <pre class="icon-cmd"><code data-region="dialog.css">/* The app's dialog card (styles.css): a border, no shadow. 320px on phones, 512px from sm, 672px from md */
+.dialog-card {
+  @apply flex w-xs flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container p-6 sm:w-lg md:w-2xl;
+}
+
+.dialog-title {
+  @apply text-lg font-bold;
+}
+
+.dialog-actions {
+  @apply flex justify-end gap-2;
+}</code></pre>
+            <pre class="icon-cmd"><code data-region="button.css">/* Destructive (Foundations 25): outlined in the error color. There is no on-error token yet,
+   so no filled red button */
+.btn-danger {
+  @apply border-error text-error hover:bg-error/8;
+}</code></pre>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Theme: like ThemeToggleService, it adds or removes "dark" on <html>.
+      // Open the page with ?dark to start in dark mode.
+      const root = document.documentElement;
+      const themeButton = document.getElementById("theme-button");
+
+      // Brand switcher (section 01): one value per theme, like a real token.
+      const brands = {
+        orange: null, // the values from the theme
+        blue: { light: "#1d4ed8", dark: "#93c5fd" },
+        purple: { light: "#7c3aed", dark: "#c4b5fd" },
+      };
+      let brand = "orange";
+
+      function applyBrand() {
+        const pair = brands[brand];
+        if (!pair) {
+          root.style.removeProperty("--color-primary");
+          return;
+        }
+        root.style.setProperty("--color-primary", root.classList.contains("dark") ? pair.dark : pair.light);
+      }
+
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        themeButton.textContent = dark ? "Light mode" : "Dark mode";
+        applyBrand();
+      }
+
+      themeButton.addEventListener("click", () => setTheme(!root.classList.contains("dark")));
+      document.querySelectorAll("[data-brand]").forEach((button) =>
+        button.addEventListener("click", () => {
+          brand = button.dataset.brand;
+          applyBrand();
+        }),
+      );
+
+      setTheme(new URLSearchParams(location.search).has("dark"));
+    </script>
+    <script src="docs.js"></script>
+  </body>
+</html>

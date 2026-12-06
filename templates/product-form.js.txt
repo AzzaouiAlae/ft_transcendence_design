@@ -1,0 +1,18 @@
+
+      // Preview: the card follows the name and price fields. Counts follow the text.
+      document.addEventListener("input", (event) => {
+        const field = event.target;
+        if (field.matches("[data-count]")) {
+          const count = field.closest(".form-field").querySelector(".form-label-extra");
+          if (count) count.textContent = `${field.value.length} / ${field.maxLength}`;
+        }
+        if (!field.matches("[data-preview]")) return;
+        const out = field.closest("[data-preview-root]").querySelector(`[data-preview-out="${field.dataset.preview}"]`);
+        const value = field.value.trim();
+        if (field.dataset.preview === "price") {
+          const n = parseFloat(value.replace(",", "."));
+          out.textContent = Number.isFinite(n) ? `$${n.toFixed(2)}` : out.dataset.empty;
+        } else {
+          out.textContent = value || out.dataset.empty;
+        }
+      });

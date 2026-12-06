@@ -1,0 +1,232 @@
+/* Source of product-form.css. Don't edit product-form.css: run `node build.mjs` (see README.md). */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "./product-form.html";
+
+/* Demo only, like home.src.css: sm: md: lg: xl: read the closest "page" frame, so the
+   phone frame shows the phone layout. In the app these read the window. */
+@custom-variant sm {
+  @container page (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container page (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container page (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container page (width >= 80rem) {
+    @slot;
+  }
+}
+
+@layer components {
+  /* #region product-form-page.css */
+  .form-page-head {
+    @apply flex flex-col gap-1;
+  }
+
+  .form-page-title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  .form-page-lead {
+    @apply text-sm text-muted;
+  }
+
+  /* Desktop: the form, and the preview beside it that stays in view */
+  .product-form-layout {
+    @apply mt-6 grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12;
+  }
+
+  .product-form {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  /* One card per group of fields: photos, about, category, price and stock */
+  .form-card {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-4 sm:p-6;
+  }
+
+  .form-card-title {
+    @apply text-base font-bold;
+  }
+
+  /* The buttons stay at the bottom of the window while the form scrolls */
+  .form-bar {
+    @apply sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-end gap-3 border-t border-outline-variant bg-surface px-4 py-3 sm:mx-0 sm:rounded-lg sm:border;
+  }
+
+  .form-bar-note {
+    @apply me-auto text-xs text-muted;
+  }
+  /* #endregion */
+
+  /* #region form-fields.css */
+  /* Shared with Log in, Register and Profile: move to styles.css */
+  .form-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .form-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply flex items-baseline justify-between gap-2 text-sm font-medium;
+  }
+
+  /* "Optional" or a count, at the end of the label row */
+  .form-label-extra {
+    @apply text-xs font-normal text-muted tabular-nums;
+  }
+
+  .form-hint {
+    --icon-size: 1rem;
+    @apply flex items-start gap-1 text-xs text-muted;
+  }
+
+  .field-error {
+    --icon-size: 1rem;
+    @apply flex items-start gap-1 text-xs text-error;
+  }
+
+  .app-input[aria-invalid="true"] {
+    @apply border-error focus:border-error;
+  }
+
+  /* A long text: same border as an input, grows with the text up to 12 lines */
+  .app-textarea {
+    @apply min-h-32 w-full resize-y rounded-md border border-outline bg-transparent px-4 py-3 leading-relaxed placeholder:text-muted focus:border-on-surface focus:ring-1 focus:ring-on-surface focus:outline-hidden [field-sizing:content] max-h-80;
+  }
+
+  /* $ before the number: the sign is part of the field, not of the label */
+  .input-prefix {
+    @apply relative;
+
+    > span {
+      @apply pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted;
+    }
+
+    .app-input {
+      @apply ps-8 tabular-nums;
+    }
+  }
+  /* #endregion */
+
+  /* #region upload.css */
+  /* Drop photos here, or click to choose. The whole box is the button */
+  .dropzone {
+    --icon-size: 2rem;
+    @apply flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-outline-variant px-4 py-8 text-center text-sm hover:border-primary hover:bg-primary/5;
+
+    &.dragging {
+      @apply border-primary bg-primary/10;
+    }
+
+    > .icon {
+      @apply text-primary;
+    }
+  }
+
+  .photo-list {
+    @apply grid grid-cols-3 gap-3 sm:grid-cols-5;
+  }
+
+  .photo {
+    @apply relative flex aspect-square items-center justify-center overflow-hidden rounded-md border border-outline-variant bg-on-surface/5;
+  }
+
+  /* The first photo is the one on the card in the shop */
+  .photo-badge {
+    @apply absolute start-1.5 top-1.5 rounded-sm bg-surface-container px-1.5 py-0.5 text-xs font-medium shadow-sm;
+  }
+
+  /* The one icon-button size (40px), on the photo's corner */
+  .photo-remove {
+    --icon-size: 1.25rem;
+    @apply absolute end-1 top-1 flex size-10 cursor-pointer items-center justify-center rounded-full bg-surface-container text-on-surface shadow-sm hover:bg-surface;
+  }
+
+  /* While it uploads: a bar at the bottom of the photo */
+  .photo-progress {
+    @apply absolute inset-x-2 bottom-2 h-1.5 overflow-hidden rounded-full bg-on-surface/15;
+
+    > span {
+      @apply block h-full rounded-full bg-primary;
+    }
+  }
+
+  .photo.failed {
+    @apply border-error;
+  }
+  /* #endregion */
+
+  /* #region preview.css */
+  /* Desktop: the product card as buyers will see it, beside the form */
+  .preview {
+    @apply hidden flex-col gap-3 lg:sticky lg:top-24 lg:flex lg:self-start;
+  }
+
+  .preview-label {
+    @apply text-xs font-bold tracking-wide text-muted uppercase;
+  }
+  /* #endregion */
+
+  /* #region danger-zone.css */
+  /* Edit only: deleting is far from Save, in its own box, and asks first (Foundations 25) */
+  .danger-zone {
+    @apply flex flex-wrap items-center justify-between gap-4 rounded-lg border border-error/40 p-4 sm:p-6;
+  }
+
+  .danger-text {
+    @apply flex max-w-prose flex-col gap-1;
+  }
+
+  .danger-title {
+    @apply font-bold text-error;
+  }
+
+  .btn-danger {
+    @apply border-error text-error hover:bg-error/8;
+  }
+  /* #endregion */
+}
+
+/* Demo only */
+@layer components {
+  .demo-tabs {
+    @apply flex w-fit flex-wrap gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  .photo .art {
+    @apply w-3/5;
+  }
+
+  .dialog-panel {
+    @apply flex w-full max-w-md flex-col gap-5 rounded-xl border border-outline-variant bg-surface-container p-6 shadow-xl;
+  }
+
+  .dialog-title {
+    @apply text-lg font-bold;
+  }
+
+  .dialog-actions {
+    @apply flex justify-end gap-2;
+  }
+}

@@ -1,0 +1,173 @@
+/* Source of docs.css. Don't edit docs.css: run `node build.mjs docs` (see README.md). */
+
+/* The design system's own frame, on every page (never in the app): the pages on the
+   left, this page's sections on the right. Each side opens and closes with its button
+   (docs.js), on every screen. Every page loads this file last. The HTML is the old
+   top bar: .top-bar and .top-bar-inner step aside (display: contents), .top-bar-row
+   becomes the left side and .toc the right side. */
+
+@import "tailwindcss" source(none);
+@import "./theme.css";
+
+@layer components {
+  /* #region docs.css */
+  /* The width of each side. The page moves in by it while the side is open (lg and up) */
+  :root {
+    --docs-start: 15rem;
+    --docs-end: 14rem;
+  }
+
+  .top-bar,
+  .top-bar-inner {
+    @apply contents;
+  }
+
+  /* Both sides: the window's height, their own scroll, under the buttons (pt-16) */
+  .top-bar-row,
+  .toc {
+    @apply fixed inset-y-0 z-40 flex flex-col overflow-y-auto overscroll-contain border-outline-variant bg-surface-container
+    pt-16 pb-6 shadow-md;
+
+    /* On a short window the side scrolls; its rows keep their height */
+    > * {
+      @apply shrink-0;
+    }
+  }
+
+  /* Left: the title, the pages, then the buttons */
+  .top-bar-row {
+    @apply start-0 w-(--docs-start) gap-3 border-e px-3;
+  }
+
+  /* Closed: gone (display: none, not moved out: a box out of the window makes the page scroll sideways) */
+  html:not([data-docs-start="open"]) .top-bar-row {
+    @apply hidden;
+  }
+
+  .top-bar-title {
+    @apply px-3 text-base font-bold;
+  }
+
+  /* The pages, one per line */
+  .page-tabs {
+    @apply flex flex-col gap-0.5 text-sm font-medium;
+
+    a {
+      @apply flex min-h-10 items-center rounded-md px-3 hover:bg-on-surface/8;
+    }
+
+    [aria-current="page"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  /* Dark mode, العربية, Show parts: full width, under the pages */
+  .top-bar-row .btn {
+    @apply h-9 w-full justify-start px-3;
+  }
+
+  /* Right: "On this page", then the sections */
+  .toc {
+    @apply end-0 w-(--docs-end) gap-0.5 border-s px-3 text-sm;
+
+    &::before {
+      @apply mb-2 px-3 text-xs font-bold tracking-wide text-muted uppercase content-['On_this_page'];
+    }
+
+    a {
+      @apply flex min-h-9 items-center rounded-md px-3 text-on-surface hover:bg-on-surface/8;
+    }
+
+    /* The section on screen (docs.js) */
+    [aria-current="true"] {
+      @apply bg-primary/10 font-medium text-primary;
+    }
+  }
+
+  html:not([data-docs-end="open"]) .toc {
+    @apply hidden;
+  }
+
+  /* The two buttons: round, 40px (Foundations, icon button), fixed in the top corners,
+     above the sides, so the same button opens and closes */
+  .docs-toggle {
+    @apply fixed top-3 z-50 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-outline-variant
+    bg-surface-container text-on-surface shadow-sm hover:bg-on-surface/8 focus-visible:outline-2 focus-visible:outline-offset-2
+    focus-visible:outline-on-surface;
+
+    svg {
+      @apply size-5 fill-current;
+    }
+  }
+
+  .docs-toggle-start {
+    @apply start-3;
+  }
+
+  .docs-toggle-end {
+    @apply end-3;
+  }
+
+  /* Under lg an open side covers the page: a dark layer behind it closes it on a tap */
+  .docs-scrim {
+    @apply fixed inset-0 z-30 hidden bg-black/40 lg:hidden;
+  }
+
+  html[data-docs-start="open"] .docs-scrim,
+  html[data-docs-end="open"] .docs-scrim {
+    @apply block lg:hidden;
+  }
+
+  /* The buttons above a design that switch its state ([data-tabs], role="tab") */
+  .demo-tabs {
+    @apply flex w-fit flex-wrap gap-1 rounded-md border border-outline-variant p-0.5 text-sm font-medium;
+
+    button {
+      @apply cursor-pointer rounded px-3 py-1.5 hover:bg-on-surface/8;
+    }
+
+    [aria-selected="true"] {
+      @apply bg-primary/10 text-primary;
+    }
+  }
+
+  /* #endregion */
+}
+
+/* Outside any layer, on purpose. The artifact host puts its own unlayered
+   <style> before our files: body { margin: 0; padding: 0; font: 14px -apple-system…;
+   background: #fff; color: #000 }. An unlayered rule beats every @layer rule, so
+   without these the published pages lose Roboto, the line height, the page color
+   in dark mode, and the room for the sides. Same values as the body of theme.css */
+body {
+  @apply bg-surface font-sans text-sm text-on-surface;
+
+  /* The first title starts under the two buttons (pt-4 + the page's py-10 = 56px; the buttons end at 52px) */
+  @apply pt-4;
+}
+
+/* A link in the right side puts its section at the same place as the first title,
+   under the buttons. docs.js reads this value to mark the section on screen */
+html {
+  @apply scroll-pt-14;
+}
+
+/* lg and up: the page makes room for an open side. Under lg a side covers the page */
+@media (width >= 64rem) {
+  html[data-docs-start="open"] body {
+    @apply ps-(--docs-start);
+  }
+
+  html[data-docs-end="open"] body {
+    @apply pe-(--docs-end);
+  }
+
+  /* Both sides open: the buttons sit on the sides, not on the page, so no room for them */
+  html[data-docs-start="open"][data-docs-end="open"] {
+    @apply scroll-pt-10;
+
+    body {
+      @apply pt-0;
+    }
+  }
+}

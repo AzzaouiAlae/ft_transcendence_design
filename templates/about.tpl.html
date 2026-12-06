@@ -1,0 +1,1862 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft about page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="profile.css" rel="stylesheet" />
+    <link href="orders.css" rel="stylesheet" />
+    <link href="about.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+      <!-- Drawings that stand in for product photos (from home.html) -->
+{{ART}}
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#team">04 the team</a>
+          <a href="#features">05 who built what</a>
+          <a href="#phone">06 phone</a>
+          <a href="#arabic">07 Arabic</a>
+          <a href="#changes">08 changes</a>
+          <a href="#components">09 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">About page</h1>
+          <p class="demo-lead">
+            The header's About link (<code>/about</code>, icon <code>info</code>), for everyone, signed in or not. Who we are,
+            the team, the features and who built each one, and how to contact us. Today the route doesn't exist.
+          </p>
+          <ol class="rules">
+            <li><b>Contact us at the end.</b> The last section (<code>#contact</code>): one filled button to the project on GitHub. The footer's Contact link opens <code>/about#contact</code>.</li>
+            <li><b>Every person has the same place.</b> Five cards, one size, in the subject's role order (A to E).</li>
+            <li><b>One color per person.</b> Five new color tokens, on the avatars, the chips and the features. Always with the initials or the name, never the color alone.</li>
+            <li><b>Who built what, as features.</b> What a visitor can do, and who built it. No dates, no pull requests: the git history is only the proof behind the list.</li>
+            <li><b>Little new.</b> The avatar (Foundations 21), the home page's grid and link, the orders page's filter chips and status chip, the shared button. New: the person colors, the feature box, the card's content.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. The chips work: pick a person, the others' features step back. Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/about</span></div>
+
+            <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+              <div class="page-content">
+                <div class="about-page">
+                  <!-- 2 About -->
+                  <section class="about-intro" data-part="2 About">
+                    <h1 class="about-title" data-ar="حول SouqCraft">About SouqCraft</h1>
+                    <p class="about-lead" data-ar="SouqCraft هو مشروعنا ft_transcendence في مدرسة 42: سوق عام، يبيع فيه أي شخص أي شيء.">SouqCraft is our ft_transcendence project at 42 school: a general marketplace where anyone sells anything.</p>
+                    <p class="about-stack" dir="ltr">Angular, Tailwind CSS · ASP.NET Core · SQL Server, Redis · SignalR · Docker, nginx</p>
+                    <ul class="about-facts">
+                      <li><span data-ar="انطلقنا من بنية تطبيق SkiNet (واجهة ‎.NET وAngular) من دورة Udemy:">We started from the SkiNet app's architecture (.NET API and Angular) in the Udemy course</span> <a href="https://www.udemy.com/course/learn-to-build-an-e-commerce-app-with-net-core-and-angular" dir="ltr">Learn to build an e-commerce app with .NET Core and Angular</a><span data-ar="، ثم بنينا SouqCraft فوقها.">, then built SouqCraft on top of it.</span></li>
+                      <li><span data-ar="غيّر Alae Azzaoui التصميم باستعمال Claude:">The design was changed by Alae Azzaoui, using Claude:</span> <a href="https://claude.ai/artifact/Kac9fN2iv7X8mdiQqB7qhw" data-ar="نظام التصميم">Design system</a></li>
+                    </ul>
+                  </section>
+
+                  <!-- 3 Team -->
+                  <section class="section" aria-labelledby="team-title" data-part="3 Team">
+                    <h2 class="section-title" id="team-title" data-ar="الفريق">The team</h2>
+                    <ul class="seller-grid">
+                      <li>
+                        <article class="team-card">
+                          <div class="team-head">
+                            <span class="avatar md person-avatar person-a" aria-hidden="true">IJ</span>
+                            <div class="team-head-text">
+                              <h3 class="team-name">Imane Joubair</h3>
+                              <p class="team-role">A · <span data-ar="القائدة التقنية">Tech Lead</span></p>
+                            </div>
+                          </div>
+                          <p class="team-track" data-ar="أساس الخادم، قاعدة البيانات، الترحيلات، الذاكرة المؤقتة، الإشعارات، مخطط الطلبات، متابعة المتاجر، استيراد المنتجات وتصديرها">Backend core, database, migrations, cache, notifications, orders schema, shop follows, product import and export</p>
+                          <a class="see-all" href="https://github.com/ImaneJb1" dir="ltr">github.com/ImaneJb1</a>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="team-card">
+                          <div class="team-head">
+                            <span class="avatar md person-avatar person-b" aria-hidden="true">MB</span>
+                            <div class="team-head-text">
+                              <h3 class="team-name">Mohamed Boussetta</h3>
+                              <p class="team-role">B · <span data-ar="مطوّر">Developer</span></p>
+                            </div>
+                          </div>
+                          <p class="team-track" data-ar="ميزات الخادم: الهوية، الأدوار، واجهة السلة، مركز SignalR والأحداث المباشرة، البائعون، الطلبات، الدفع عبر Stripe، المبيعات، الاسترداد">Backend features: identity, roles, cart API, SignalR hub and live events, sellers, orders, Stripe payments, sales, refunds</p>
+                          <a class="see-all" href="https://github.com/medob6" dir="ltr">github.com/medob6</a>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="team-card">
+                          <div class="team-head">
+                            <span class="avatar md person-avatar person-c" aria-hidden="true">AA</span>
+                            <div class="team-head-text">
+                              <h3 class="team-name">Alae Azzaoui</h3>
+                              <p class="team-role">C · <span data-ar="مطوّر">Developer</span></p>
+                            </div>
+                          </div>
+                          <p class="team-track" data-ar="أساس الواجهة: المتجر، البحث، الرئيسية، التخطيط، المكونات المشتركة، السلة، صفحة المنتج، نموذج المنتج، صفحة البائع، الإشعارات، التحديثات المباشرة، المتابعة، نظام التصميم">Frontend core: shop, search, home, layout, shared components, cart, product page, product form, seller page, notifications, live updates, follows, design system</p>
+                          <a class="see-all" href="https://github.com/AzzaouiAlae" dir="ltr">github.com/AzzaouiAlae</a>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="team-card">
+                          <div class="team-head">
+                            <span class="avatar md person-avatar person-d" aria-hidden="true">YA</span>
+                            <div class="team-head-text">
+                              <h3 class="team-name">Youness Anflous</h3>
+                              <p class="team-role">D · <span data-ar="مالك المنتج">Product Owner</span></p>
+                            </div>
+                          </div>
+                          <p class="team-track" data-ar="ميزات الواجهة: الدخول والتسجيل، الإعدادات، التحقق بخطوتين، مفاتيح API، الدخول عبر Google، إتمام الشراء، الدفع عبر Stripe، صفحات الطلبات والمبيعات، الصفحات القانونية">Frontend features: log in and register, settings, two-step sign-in, API keys, Google sign-in, checkout, Stripe payment, orders and sales pages, legal pages</p>
+                          <a class="see-all" href="https://github.com/ma1loc" dir="ltr">github.com/ma1loc</a>
+                        </article>
+                      </li>
+                      <li>
+                        <article class="team-card">
+                          <div class="team-head">
+                            <span class="avatar md person-avatar person-e" aria-hidden="true">IM</span>
+                            <div class="team-head-text">
+                              <h3 class="team-name">Ilyas Meslakiam</h3>
+                              <p class="team-role">E · <span data-ar="مدير المشروع">Project Manager</span></p>
+                            </div>
+                          </div>
+                          <p class="team-track" data-ar="DevOps: ‏Docker، التكامل المستمر، HTTPS، الأسرار، تحديد المعدل، التعافي من الكوارث، رفع الصور">DevOps: Docker, CI, HTTPS, secrets, rate limiting, disaster recovery, image upload</p>
+                          <a class="see-all" href="https://github.com/meslakiam" dir="ltr">github.com/meslakiam</a>
+                        </article>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <!-- Who built what: the chips fade the features of the others -->
+                  <section class="section" aria-labelledby="work-title">
+                    <h2 class="section-title" id="work-title" data-ar="من بنى ماذا">Who built what</h2>
+                    <div class="work">
+                      <!-- 4 Filter: the orders page's chips, a color dot per person. One on at a time; the count is the person's features -->
+                      <div class="filter-chips" role="group" aria-label="Show the work of" data-part="4 Filter">
+                        <button class="filter-chip" type="button" aria-pressed="true" data-person="all">
+                          <span data-ar="الكل">All</span>
+                          <span>89</span>
+                        </button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-person="imane">
+                          <span class="person-dot person-a" aria-hidden="true"></span>
+                          <span>Imane</span>
+                          <span>13</span>
+                        </button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-person="mohamed">
+                          <span class="person-dot person-b" aria-hidden="true"></span>
+                          <span>Mohamed</span>
+                          <span>26</span>
+                        </button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-person="alae">
+                          <span class="person-dot person-c" aria-hidden="true"></span>
+                          <span>Alae</span>
+                          <span>28</span>
+                        </button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-person="youness">
+                          <span class="person-dot person-d" aria-hidden="true"></span>
+                          <span>Youness</span>
+                          <span>20</span>
+                        </button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-person="ilyas">
+                          <span class="person-dot person-e" aria-hidden="true"></span>
+                          <span>Ilyas</span>
+                          <span>11</span>
+                        </button>
+                      </div>
+
+                      <!-- 5 Features: one box per area, then App, Server, DevOps, one row per thing -->
+                      <section class="arch-tier" aria-labelledby="feature-shop" data-part="5 Features">
+                        <h3 class="arch-tier-title" id="feature-shop" data-ar="المتجر">Shop</h3>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="التطبيق">App</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الصفحة الرئيسية">Home page</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="قائمة المتجر والصفحات">Shop list and pages</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="البحث">Search</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الفلاتر">Filters</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الترتيب">Sort</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة المنتج ومعرض الصور">Product page and photo gallery</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة السلة">Cart page</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="سلة الزائر">Visitor cart</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة البائع: المنتجات">Seller page: products</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="متابعة متجر">Follow a shop</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="نقطة الاتصال">Online dot</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة المتابَعات والمتابِعين">Following and Followers page</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="الخادم">Server</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="imane mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة المنتجات: القائمة، الفلاتر، البحث">Products API: list, filters, search</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="ذاكرة Redis المؤقتة">Redis cache</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة السلة">Cart API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="منتجات السلة في طلب واحد">Cart products in one request</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة ملف البائع">Seller profile API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة المتابعة وإلغائها">Follow and unfollow API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة قوائم المتابِعين والمتابَعات">Followers and following lists API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </section>
+                      <section class="arch-tier" aria-labelledby="feature-selling">
+                        <h3 class="arch-tier-title" id="feature-selling" data-ar="البيع">Selling</h3>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="التطبيق">App</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="نموذج منتج جديد وتعديله، من 1 إلى 5 صور">New and edit product form, 1 to 5 photos</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="حذف منتج">Delete a product</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة البائع الخاصة وزر منتج جديد">Own seller page and New product</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part in-progress" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="تصدير المنتجات">Export products</span>
+                                <span class="status active">
+                                  <svg class="icon" aria-hidden="true">
+                                    <use href="#i-schedule" />
+                                  </svg>
+                                  <span data-ar="قيد العمل">In progress</span>
+                                </span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part in-progress" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="استيراد المنتجات">Import products</span>
+                                <span class="status active">
+                                  <svg class="icon" aria-hidden="true">
+                                    <use href="#i-schedule" />
+                                  </svg>
+                                  <span data-ar="قيد العمل">In progress</span>
+                                </span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="الخادم">Server</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="imane mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="إنشاء منتج وتعديله وحذفه">Product create, edit and delete</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="رفع صور المنتجات">Product photos upload</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="تصدير المنتجات بصيغة CSV أو JSON">Export products (CSV, JSON)</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="استيراد المنتجات">Import products</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </section>
+                      <section class="arch-tier" aria-labelledby="feature-orders">
+                        <h3 class="arch-tier-title" id="feature-orders" data-ar="الطلبات والدفع">Orders and payments</h3>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="التطبيق">App</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="إتمام الشراء: العنوان والتوصيل">Checkout: address and delivery</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الدفع بالبطاقة عبر Stripe">Stripe card payment</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الدفع مرة أخرى">Pay again</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="طلباتي (المشتري)">My orders (buyer)</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="تفاصيل الطلب (المشتري)">Order details (buyer)</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="المبيعات (البائع)">Sales (seller)</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="تفاصيل البيع (البائع): الشحن والتسليم">Sale details (seller): ship and deliver</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="الخادم">Server</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة الطلبات">Orders API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="طلب واحد مقسّم حسب البائع">One order split by seller</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة المبيعات: الشحن والتسليم">Sales API: ship and deliver</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة طرق التوصيل">Delivery methods API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="نوايا الدفع في Stripe">Stripe payment intents</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="Stripe webhook">Stripe webhook</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="فحص الدفع في الخلفية">Payment check in the background</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الاسترداد">Refunds</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </section>
+                      <section class="arch-tier" aria-labelledby="feature-account">
+                        <h3 class="arch-tier-title" id="feature-account" data-ar="الحساب">Account</h3>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="التطبيق">App</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الدخول والتسجيل">Log in and register</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الدخول عبر Google">Google login</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="التحقق بخطوتين (2FA)">Two-step sign-in (2FA)</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الملف: الاسم والصورة">Profile: name and photo</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة مفاتيح API">API keys page</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الإعدادات: الأمان والتفضيلات">Settings: security and preferences</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="الخادم">Server</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الحسابات (Identity)">Accounts (Identity)</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الأدوار">Roles</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="Google OAuth">Google OAuth</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة الملف والعنوان">Profile and address API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="رفع الصورة الرمزية">Avatar upload</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="مفاتيح API">API keys</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة API عامة بالمفاتيح">Public API with keys</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </section>
+                      <section class="arch-tier" aria-labelledby="feature-admin">
+                        <h3 class="arch-tier-title" id="feature-admin" data-ar="الإدارة">Admin</h3>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="التطبيق">App</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part in-progress" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="مستخدمو الإدارة: القائمة، الدور، الحذف">Admin users: list, role, delete</span>
+                                <span class="status active">
+                                  <svg class="icon" aria-hidden="true">
+                                    <use href="#i-schedule" />
+                                  </svg>
+                                  <span data-ar="قيد العمل">In progress</span>
+                                </span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part in-progress" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="طلبات الإدارة">Admin orders</span>
+                                <span class="status active">
+                                  <svg class="icon" aria-hidden="true">
+                                    <use href="#i-schedule" />
+                                  </svg>
+                                  <span data-ar="قيد العمل">In progress</span>
+                                </span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="الخادم">Server</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة مستخدمي الإدارة: القائمة والدور">Admin users API: list and role</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="حذف المستخدمين مع الإبقاء على البيانات">Soft delete of users</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="أول مشرف عند التشغيل">First admin at start</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة طلبات الإدارة والاسترداد">Admin orders and refunds API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </section>
+                      <section class="arch-tier" aria-labelledby="feature-live">
+                        <h3 class="arch-tier-title" id="feature-live" data-ar="مباشر">Live</h3>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="التطبيق">App</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="جرس الإشعارات">Notification bell</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة الإشعارات">Notifications page</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="إشعارات مباشرة">Live notifications</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="المخزون والسعر مباشرة">Live stock and price</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="حالة الطلب مباشرة">Live order status</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="الخادم">Server</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="واجهة الإشعارات">Notifications API</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="مركز SignalR">SignalR hub</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="imane">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-a"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="إرسال الإشعارات مباشرة">Live notification sending</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-a">
+                                  <span aria-hidden="true">IJ</span>
+                                  <span class="sr-only">Imane</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="أحداث المنتجات والمخزون مباشرة">Live product and stock events</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="أحداث الطلبات مباشرة">Live order events</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="mohamed">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-b"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="حالة الاتصال">Online status</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-b">
+                                  <span aria-hidden="true">MB</span>
+                                  <span class="sr-only">Mohamed</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </section>
+                      <section class="arch-tier" aria-labelledby="feature-platform">
+                        <h3 class="arch-tier-title" id="feature-platform" data-ar="المنصة">Platform</h3>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="التطبيق">App</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="alae youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الرأس والتذييل">Header and footer</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="تخطيط الهاتف والعربية">Phone and Arabic layout</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="ثلاث لغات">Three languages</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الأزرار والقوائم">Buttons, lists and menus</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="نوافذ الحوار والتنبيهات">Dialogs and toasts</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="alae">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-c"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحات الأخطاء وشريط التحميل">Error pages and loading bar</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-c">
+                                  <span aria-hidden="true">AA</span>
+                                  <span class="sr-only">Alae</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="youness">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-d"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="سياسة الخصوصية وشروط الخدمة">Privacy Policy and Terms of Service</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-d">
+                                  <span aria-hidden="true">YA</span>
+                                  <span class="sr-only">Youness</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="arch-layer">
+                          <h4 class="arch-layer-title" data-ar="DevOps">DevOps</h4>
+                          <ul class="arch-parts">
+                            <li class="arch-part" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="Docker Compose: أمر واحد">Docker Compose: one command</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="HTTPS عبر nginx">HTTPS with nginx</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="الأسرار والمفاتيح المشفّرة">Secrets and encrypted keys</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="فحوص CI">CI checks</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="النسخ الاحتياطية والاستعادة">Backups and restore</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="تحديد معدل الطلبات">Rate limiting</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="توثيق API عبر Swagger">Swagger API docs</span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part in-progress" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="مدير الأسرار (Infisical)">Secret manager (Infisical)</span>
+                                <span class="status active">
+                                  <svg class="icon" aria-hidden="true">
+                                    <use href="#i-schedule" />
+                                  </svg>
+                                  <span data-ar="قيد العمل">In progress</span>
+                                </span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                            <li class="arch-part in-progress" data-people="ilyas">
+                              <span class="arch-bars" aria-hidden="true">
+                                <span class="person-e"></span>
+                              </span>
+                              <span class="arch-part-name">
+                                <span data-ar="صفحة الحالة">Status page</span>
+                                <span class="status active">
+                                  <svg class="icon" aria-hidden="true">
+                                    <use href="#i-schedule" />
+                                  </svg>
+                                  <span data-ar="قيد العمل">In progress</span>
+                                </span>
+                              </span>
+                              <span class="arch-owners">
+                                <span class="owner-badge person-e">
+                                  <span aria-hidden="true">IM</span>
+                                  <span class="sr-only">Ilyas</span>
+                                </span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </section>
+                    </div>
+                  </section>
+
+                  <!-- 8 Contact us -->
+                  <section class="section" id="contact" aria-labelledby="contact-title" data-part="6 Contact us">
+                    <h2 class="section-title" id="contact-title" data-ar="تواصل معنا">Contact us</h2>
+                    <div class="about-github">
+                      <a class="btn btn-filled" href="https://github.com/meslakiam/ft_transcendence"><svg class="icon" aria-hidden="true"><use href="#i-forum" /></svg><span data-ar="افتح المشروع على GitHub">Open the project on GitHub</span></a>
+                      <p class="about-github-note" data-ar="سؤال، خطأ أو فكرة؟ افتح issue في المستودع.">A question, a bug or an idea? Open an issue there.</p>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+{{FOOTER:7}}
+            </div>
+          </div>
+          <p class="demo-caption">The header shows Sara, signed in; a visitor sees the same page. The header's About link is the current one.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts the numbers on the page. No API: the team and the features are lists in the client, the words are in the i18n files.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header. About is the current link</td><td></td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>About</b></td><td>The title, what SouqCraft is in one sentence, the stack in one line. Two facts: the project started from the SkiNet app of a Udemy course; the design was changed by Alae Azzaoui using Claude, with a link to the design system</td><td>i18n; the stack, the course title and the links are never translated</td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Team</b></td><td>Five cards: avatar, name, role letter and role, what they build, GitHub name</td><td>the team list: name, initials, role letter, role key, track key, GitHub name</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Filter</b></td><td>All, then one chip per person (color dot, first name, number of their features). One is on. It fades the others' features</td><td>counted from the features list</td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Features</b></td><td>Seven areas: Shop, Selling, Orders and payments, Account, Admin, Live, Platform. In each: App, then Server or DevOps. One row per thing: the owners' color bars, the name, the owners' initials</td><td>the features list: name key, area, layer, owners, in progress</td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Contact us</b></td><td>The last section (<code>#contact</code>): one filled button to the GitHub repository, and one line: open an issue there</td><td><code>github.com/meslakiam/ft_transcendence</code></td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>Footer</b></td><td>The shared footer</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">Names, GitHub names and the stack are never translated. The rest is in en, fr and ar.</p>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">One column, the page's usual width (1280px at most). About, the team, then who built what.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Size</th><th>From</th></tr></thead>
+              <tbody>
+                <tr><td>Space between the 3 groups</td><td>48px, 64px from lg</td><td>like the home page, Foundations 13</td></tr>
+                <tr><td>About</td><td>title <code>text-3xl</code>, <code>text-4xl</code> from sm, bold; lead <code>text-lg</code>; stack <code>text-sm text-muted</code>; 65 characters wide at most (<code>max-w-prose</code>)</td><td></td></tr>
+                <tr><td>GitHub button</td><td>the filled button, 44px, <code>forum</code> icon. Full width on phones</td><td>shared button</td></tr>
+                <tr><td>Two facts</td><td>a list, <code>text-sm</code>, 4px apart; the links underlined, <code>text-primary</code> (WCAG 1.4.1: never the color alone)</td><td></td></tr>
+                <tr><td>Section titles</td><td><code>text-2xl</code> bold, 24px above the content</td><td>home <code>.section</code>, <code>.section-title</code></td></tr>
+                <tr><td>Team grid</td><td>1 column, 2 from sm, 3 from lg; gap 16px, 24px from sm</td><td>home <code>.seller-grid</code></td></tr>
+                <tr><td>Team card</td><td>border, <code>bg-surface-container</code>, <code>rounded-lg</code>, 16px inside, no shadow</td><td>the order and seller cards' box</td></tr>
+                <tr><td>Avatars</td><td>64px in the cards, 24px on a feature; in the person's color</td><td><code>.avatar.md</code>, <code>.avatar</code>, Foundations 21</td></tr>
+                <tr><td>Filter chips</td><td>36px high, wrap; a 10px color dot before the name</td><td>orders <code>.filter-chips</code></td></tr>
+                <tr><td>Area</td><td>a bordered box with its title, 12px inside; 40px between the chips and the areas</td><td></td></tr>
+                <tr><td>Layer (App, Server, DevOps)</td><td>a small muted title, a line above the second one</td><td></td></tr>
+                <tr><td>Feature row</td><td>44px high at least, as many a row as fit, 12rem at least</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>about-page.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="about-page.css"></code></pre>
+            </figure>
+          </div>
+          <p class="demo-caption">The section titles and the grid are the home page's. The chips and the status chip are on the Orders page.</p>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="team">
+          <h2 class="demo-title">04 · The team</h2>
+          <p class="demo-lead">One card per person, all the same size and shape. The order is the role letter, A to E.</p>
+          <ul class="notes">
+            <li>The roles are the subject's (chapter II.1.1): Product Owner, Project Manager, Tech Lead, and developers. The README lists the same roles (chapter VI); the page and the README never disagree.</li>
+            <li>Avatar 64: the shared avatar (Foundations 21) with the initials, on the person's color (<code>.person-avatar</code>) instead of <code>bg-primary</code>. One name gives one letter.</li>
+            <li>The name is data: never translated. The role and the track are translated.</li>
+            <li>The role line is <code>text-primary</code>: it is the one fact a visitor looks for. The track is <code>text-muted</code>.</li>
+            <li>The GitHub name is the home page's <code>.see-all</code> link, the address as its words, <code>dir="ltr"</code>. It opens GitHub in the same tab.</li>
+            <li>The card is not a link and has no hover: it holds a link already, and a card link around it would nest two links.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>team-card.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="team-card.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="features">
+          <h2 class="demo-title">05 · Who built what</h2>
+          <p class="demo-lead">
+            Every thing we built, one row each, and who built it.
+            The git history is the proof behind the list; the page never shows it.
+          </p>
+          <ol class="rules">
+            <li><b>Seven areas</b>: Shop, Selling, Orders and payments, Account, Admin, Live, Platform. Each is a bordered box with its title.</li>
+            <li><b>App, then Server</b> inside each area (Platform: App, then DevOps). The pages and the API of one feature are two rows, so the frontend and the backend person both show.</li>
+            <li><b>One row, one thing</b> a person can point to and say "I built this". Never two features in one row: "My orders" and "Order details" are two rows.</li>
+            <li><b>The owners from git</b>: the color bars on the start edge, the name, the initials (24px, the person's color). Two owners: one bar part and one badge each, in role order.</li>
+            <li><b>Not finished yet</b>: a dashed border and the status chip "In progress" under the name.</li>
+            <li><b>The filter</b>: pick a person and the others' features step back to 40% (the disabled look, Foundations 16). Nothing moves, nothing is hidden.</li>
+          </ol>
+          <ul class="notes">
+            <li>The filter is the orders page's chips: "All" (on by default), then the five first names with their color dot, in role order. One is on (<code>aria-pressed</code>).</li>
+            <li>The count is the person's rows, in progress too. A row with two owners counts for each. "All" counts every row once (89).</li>
+            <li>The chips wrap on a phone; the row never scrolls sideways.</li>
+            <li>The choice is in the address (<code>/about?member=alae</code>), like the shop's filters, so a link shows one person's work.</li>
+            <li>The initials have the full name for screen readers (<code>sr-only</code>).</li>
+            <li>A new feature is one more row in its area and layer.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>person-colors.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="person-colors.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>person.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="person.css"></code></pre>
+            </figure>
+            <figure class="code-block">
+              <figcaption class="code-head"><b>feature-list.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="feature-list.css"></code></pre>
+            </figure>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Person</th><th>Token</th><th>Light</th><th>Dark</th></tr></thead>
+              <tbody>
+                <tr><td>A · Imane</td><td><code>--color-person-a</code></td><td>blue <code>#1d4ed8</code>, white text 6.7:1</td><td><code>#93c5fd</code>, black text 11.7:1</td></tr>
+                <tr><td>B · Mohamed</td><td><code>--color-person-b</code></td><td>teal <code>#0f766e</code>, 5.5:1</td><td><code>#5eead4</code>, 14.2:1</td></tr>
+                <tr><td>C · Alae</td><td><code>--color-person-c</code></td><td>violet <code>#6d28d9</code>, 7.1:1</td><td><code>#c4b5fd</code>, 11.4:1</td></tr>
+                <tr><td>D · Youness</td><td><code>--color-person-d</code></td><td>pink <code>#be185d</code>, 6.0:1</td><td><code>#f9a8d4</code>, 11.6:1</td></tr>
+                <tr><td>E · Ilyas</td><td><code>--color-person-e</code></td><td>green <code>#4d7c0f</code>, 5.0:1</td><td><code>#bef264</code>, 16.1:1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">The colors are this page's only (a new color, Foundations 17), never the primary orange: orange is for actions. Each is 4.7:1 or more on the page in light, 8.8:1 in dark (WCAG 1.4.11 asks 3:1 for a bar).</p>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">06 · Phone</h2>
+          <p class="demo-lead">The same page, 390px wide. The chips work here too.</p>
+          <div class="phone-row">
+            <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>sm 640</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Title</td><td>30px</td><td>36px</td><td></td></tr>
+                  <tr><td>GitHub button</td><td>full width</td><td>its own width</td><td></td></tr>
+                  <tr><td>Team</td><td>1 column</td><td>2 columns</td><td>3 columns</td></tr>
+                  <tr><td>Chips</td><td>wrap on 2 lines</td><td>one line</td><td></td></tr>
+                  <tr><td>Feature rows</td><td>1 a row</td><td>2 or 3 a row</td><td>4 a row</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">07 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The color bars are on the right edge</b>, the initials on the left: the box is a flex row, it flips with no extra CSS.</li>
+            <li><b>Names, GitHub names and the stack stay in Latin letters</b>; the stack and the addresses get <code>dir="ltr"</code>, so their order stays.</li>
+            <li><b>The chips start on the right</b>: "All" is the first one on the right.</li>
+            <li><b>The features read right to left</b>: the first box of a row is on the right.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">08 · Changes to today's files</h2>
+          <p class="demo-lead">Nothing exists yet. No backend change.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>app.routes.ts</code></td><td>new <code>about</code>, public (no guard)</td></tr>
+                <tr><td><code>header.html</code>, <code>sidenav-menu.html</code></td><td>the Contact link becomes About: <code>/about</code>, icon <code>info</code>, <code>nav.about</code> (About / À propos / حول)</td></tr>
+                <tr><td><code>footer.html</code></td><td>the Contact link opens <code>/about#contact</code></td></tr>
+                <tr><td><code>features/about</code></td><td>new page: about, the team cards, the filter chips, the features. The team and the features are a list in this folder</td></tr>
+                <tr><td>i18n <code>en.json</code>, <code>fr.json</code>, <code>ar.json</code></td><td>the keys below, a role and a track per person, one key per feature (<code>about.features.&lt;id&gt;</code>) and per group (<code>about.groups.&lt;id&gt;</code>)</td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>forum</code>, <code>schedule</code>, <code>info</code></td></tr>
+                <tr><td><code>features/about</code> CSS</td><td>the 5 person colors, light and dark, as page tokens (section 05)</td></tr>
+                <tr><td><code>README.md</code></td><td>the same five people and roles (subject, chapter VI)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>about.title</code></td><td>About SouqCraft</td><td>À propos de SouqCraft</td><td>حول SouqCraft</td></tr>
+                <tr><td><code>about.contact</code></td><td>Contact us</td><td>Nous contacter</td><td>تواصل معنا</td></tr>
+                <tr><td><code>about.lead</code></td><td>SouqCraft is our ft_transcendence project at 42 school: a general marketplace where anyone sells anything.</td><td>SouqCraft est notre projet ft_transcendence à l'école 42 : une place de marché générale où chacun vend de tout.</td><td>SouqCraft هو مشروعنا ft_transcendence في مدرسة 42: سوق عام، يبيع فيه أي شخص أي شيء.</td></tr>
+                <tr><td><code>about.course</code></td><td>We started from the SkiNet app's architecture (.NET API and Angular) in the Udemy course {{link}}, then built SouqCraft on top of it.</td><td>Nous sommes partis de l'architecture de l'application SkiNet (API .NET et Angular) du cours Udemy {{link}}, puis nous avons construit SouqCraft dessus.</td><td>انطلقنا من بنية تطبيق SkiNet (واجهة .NET وAngular) من دورة Udemy {{link}}، ثم بنينا SouqCraft فوقها.</td></tr>
+                <tr><td><code>about.design</code></td><td>The design was changed by Alae Azzaoui, using Claude: {{link}}</td><td>Le design a été modifié par Alae Azzaoui, avec Claude : {{link}}</td><td>غيّر Alae Azzaoui التصميم باستعمال Claude: {{link}}</td></tr>
+                <tr><td><code>about.designLink</code></td><td>Design system</td><td>Système de design</td><td>نظام التصميم</td></tr>
+                <tr><td><code>about.github</code></td><td>Open the project on GitHub</td><td>Ouvrir le projet sur GitHub</td><td>افتح المشروع على GitHub</td></tr>
+                <tr><td><code>about.githubNote</code></td><td>A question, a bug or an idea? Open an issue there.</td><td>Une question, un bug, une idée ? Ouvrez une issue.</td><td>سؤال، خطأ أو فكرة؟ افتح issue في المستودع.</td></tr>
+                <tr><td><code>about.team</code></td><td>The team</td><td>L'équipe</td><td>الفريق</td></tr>
+                <tr><td><code>about.filter</code></td><td>Show the work of</td><td>Voir le travail de</td><td>عرض عمل</td></tr>
+                <tr><td><code>about.all</code></td><td>All</td><td>Tous</td><td>الكل</td></tr>
+                <tr><td><code>about.whoBuiltWhat</code></td><td>Who built what</td><td>Qui a fait quoi</td><td>من بنى ماذا</td></tr>
+                <tr><td><code>about.groups.shopping</code>, <code>.selling</code>, <code>.account</code>, <code>.site</code></td><td>Shopping, Selling, Account, Site and security</td><td>Achats, Vente, Compte, Site et sécurité</td><td>التسوق، البيع، الحساب، الموقع والأمان</td></tr>
+                <tr><td><code>about.inProgress</code></td><td>In progress</td><td>En cours</td><td>قيد العمل</td></tr>
+                <tr><td><code>about.roles.techLead</code></td><td>Tech Lead</td><td>Responsable technique</td><td>القائدة التقنية</td></tr>
+                <tr><td><code>about.roles.developer</code></td><td>Developer</td><td>Développeur</td><td>مطوّر</td></tr>
+                <tr><td><code>about.roles.productOwner</code></td><td>Product Owner</td><td>Product Owner</td><td>مالك المنتج</td></tr>
+                <tr><td><code>about.roles.projectManager</code></td><td>Project Manager</td><td>Chef de projet</td><td>مدير المشروع</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">09 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Owner</th></tr></thead>
+              <tbody>
+                <tr><td>Header, footer</td><td>Home page, Profile and settings</td></tr>
+                <tr><td>Avatar (40, 64, initials)</td><td>Foundations 21</td></tr>
+                <tr><td>Section title, grid (<code>.seller-grid</code>), link (<code>.see-all</code>), button</td><td>Home page</td></tr>
+                <tr><td>Filter chips, status chip</td><td>Orders</td></tr>
+                <tr><td>Person colors, feature list, about, team card</td><td>this page (new)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}

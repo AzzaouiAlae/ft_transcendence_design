@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SouqCraft admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300..800&family=Roboto:wght@300..800&display=swap" rel="stylesheet" />
+    <link href="home.css" rel="stylesheet" />
+    <link href="profile.css" rel="stylesheet" />
+    <link href="shop.css" rel="stylesheet" />
+    <link href="orders.css" rel="stylesheet" />
+    <link href="admin.css" rel="stylesheet" />
+    <link href="docs.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Icons (Material Icons, filled, from icons/). The build fills this sprite; see build.mjs -->
+    <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
+      <!-- sprite:start -->
+      <!-- sprite:end -->
+    </svg>
+
+    <!-- ================= Top bar ================= -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-row">
+          <strong class="top-bar-title">SouqCraft design system</strong>
+          <nav class="page-tabs" aria-label="Design system pages">
+{{TOPTABS}}
+          </nav>
+          <button id="theme-button" class="btn btn-filled" type="button">Dark mode</button>
+          <button id="lang-button" class="btn" type="button">العربية</button>
+          <button id="parts-button" class="btn" type="button" aria-pressed="false">Show parts</button>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#page">01 the page</a>
+          <a href="#parts">02 parts</a>
+          <a href="#layout">03 layout</a>
+          <a href="#users">04 users</a>
+          <a href="#orders">05 orders</a>
+          <a href="#actions">06 actions and empty lists</a>
+          <a href="#admin-link">07 the Admin link</a>
+          <a href="#phone">08 phone</a>
+          <a href="#arabic">09 Arabic</a>
+          <a href="#changes">10 changes</a>
+          <a href="#components">11 components</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="@container/page">
+      <main class="spec">
+        <!-- ================= Intro ================= -->
+        <section class="demo-section" id="intro">
+          <h1 class="page-title">Admin</h1>
+          <p class="demo-lead">
+            A suggestion, for the team to decide. The admin's page on <code>/admin</code>, in the shape of skinet's admin page (tabs,
+            a table, row actions) with our parts. Roles are only Admin and User: any user can sell, so there is no Seller role.
+            Today nothing of it exists.
+          </p>
+          <ol class="rules">
+            <li><b>Two tabs: Users and Orders.</b> The settings tabs (Foundations 22), so the page works like the account page.</li>
+            <li><b>A row list, not a new table.</b> The Sales list of the Orders page: columns on desktop, a small card per row on phones.</li>
+            <li><b>Every change asks first.</b> Change a role, delete a user, refund an order: the confirmation dialog (Foundations 24).</li>
+            <li><b>An admin can't lock themselves out.</b> Their own row has no role menu and no Delete.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 01 ================= -->
+        <section class="demo-section" id="page">
+          <h2 class="demo-title">01 · The page</h2>
+          <p class="demo-lead">
+            Desktop width. The tabs in the page switch between Users and Orders. Try Dark mode, العربية and Show parts.
+          </p>
+
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>souqcraft.local/admin/users</span></div>
+
+            <div id="mock" class="main-container @container/page" data-ui>
+{{HEADER}}
+
+              <div class="page-content">
+                <!-- 2 Title -->
+                <h2 class="settings-page-title" data-part="2 Title" data-ar="الإدارة">Admin</h2>
+
+                <div class="settings-layout mt-6" data-tabs>
+                  <!-- 3 Tabs -->
+                  <div class="settings-nav" role="tablist" aria-label="Admin" data-part="3 Tabs">
+                    <button class="settings-link active" type="button" role="tab" aria-selected="true" data-tab="users" data-url="admin/users"><svg class="icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="المستخدمون">Users</span><span class="settings-count">128</span></button>
+                    <button class="settings-link" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="orders" data-url="admin/orders"><svg class="icon" aria-hidden="true"><use href="#i-receipt-long" /></svg><span data-ar="الطلبات">Orders</span></button>
+                  </div>
+
+                  <div class="settings-body">
+                    <!-- Users -->
+                    <section class="settings-section" role="tabpanel" data-panel="users">
+                      <div class="settings-head">
+                        <div>
+                          <h3 class="settings-title" data-ar="المستخدمون">Users</h3>
+                          <p class="settings-lead" data-ar="128 مستخدمًا">128 users</p>
+                        </div>
+                      </div>
+
+                      <!-- 4 Search -->
+                      <form class="shop-search" role="search" data-part="4 Search">
+                        <input class="app-input" type="search" name="user-search" placeholder="Search by name or email" aria-label="Search by name or email" data-ar-placeholder="ابحث بالاسم أو البريد الإلكتروني" dir="auto" />
+                        <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><span data-ar="بحث">Search</span></button>
+                      </form>
+
+                      <div class="flex flex-col gap-2">
+                        <!-- 5 Users -->
+                        <div class="sales-list admin-users" data-part="5 Users">
+                            <div class="sales-row sales-row-head" aria-hidden="true"><span data-ar="المستخدم">User</span><span data-ar="البريد الإلكتروني">Email</span><span data-ar="الدور">Role</span><span data-ar="تاريخ الانضمام">Joined</span><span></span></div>
+                            <div class="sales-row">
+                              <div class="user-cell"><span class="avatar" aria-hidden="true">SB</span><span class="user-cell-name">Sara Benali</span><span class="you-tag" data-ar="أنت">You</span></div>
+                              <span class="row-email">sara.benali@example.com</span>
+                              <span class="role-text" data-ar="مشرف">Admin</span>
+                              <span class="user-joined" data-ar="12 يناير 2026">12 Jan 2026</span>
+                              <span class="row-end"></span>
+                            </div>
+                            <div class="sales-row">
+                              <div class="user-cell"><span class="avatar" aria-hidden="true">AB</span><span class="user-cell-name">Aicha Benali</span></div>
+                              <span class="row-email">aicha.benali@example.com</span>
+                              <button class="btn w-fit" type="button" aria-expanded="false"><span data-ar="مستخدم">User</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                              <span class="user-joined" data-ar="3 مارس 2026">3 Mar 2026</span>
+                              <button class="icon-btn row-end" type="button" aria-label="Delete Aicha Benali" title="Delete user"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                            </div>
+                            <div class="sales-row">
+                              <div class="user-cell"><span class="avatar" aria-hidden="true">YA</span><span class="user-cell-name">Youssef Amrani</span></div>
+                              <span class="row-email">youssef.amrani@example.com</span>
+                              <button class="btn w-fit" type="button" aria-expanded="false"><span data-ar="مشرف">Admin</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                              <span class="user-joined" data-ar="9 أبريل 2026">9 Apr 2026</span>
+                              <button class="icon-btn row-end" type="button" aria-label="Delete Youssef Amrani" title="Delete user"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                            </div>
+                            <div class="sales-row">
+                              <div class="user-cell"><span class="avatar" aria-hidden="true">KI</span><span class="user-cell-name">Karim Idrissi</span></div>
+                              <span class="row-email">karim.idrissi@example.com</span>
+                              <button class="btn w-fit" type="button" aria-expanded="false"><span data-ar="مستخدم">User</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                              <span class="user-joined" data-ar="21 مايو 2026">21 May 2026</span>
+                              <button class="icon-btn row-end" type="button" aria-label="Delete Karim Idrissi" title="Delete user"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                            </div>
+                            <div class="sales-row">
+                              <div class="user-cell"><span class="avatar" aria-hidden="true">SI</span><span class="user-cell-name">Salma Idrissi</span></div>
+                              <span class="row-email">salma.idrissi@example.com</span>
+                              <button class="btn w-fit" type="button" aria-expanded="false"><span data-ar="مستخدم">User</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                              <span class="user-joined" data-ar="2 أغسطس 2026">2 Aug 2026</span>
+                              <button class="icon-btn row-end" type="button" aria-label="Delete Salma Idrissi" title="Delete user"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                            </div>
+                            <div class="sales-row">
+                              <div class="user-cell"><span class="avatar" aria-hidden="true">OT</span><span class="user-cell-name">Omar Tazi</span></div>
+                              <span class="row-email">omar.tazi@example.com</span>
+                              <button class="btn w-fit" type="button" aria-expanded="false"><span data-ar="مستخدم">User</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                              <span class="user-joined" data-ar="2 نوفمبر 2026">2 Nov 2026</span>
+                              <button class="icon-btn row-end" type="button" aria-label="Delete Omar Tazi" title="Delete user"><svg class="icon" aria-hidden="true"><use href="#i-delete" /></svg></button>
+                            </div>
+                        </div>
+
+                        <!-- 6 Pages: the shop's paginator -->
+                        <div class="pager" data-part="6 Pages">
+                          <p class="pager-range" data-ar="1 – 10 من 128">1 – 10 of 128</p>
+                          <nav class="pager-pages" aria-label="Pages">
+                            <button class="icon-btn" type="button" aria-label="Previous page" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-left" /></svg></button>
+                            <button class="pager-page" type="button" aria-label="Page 1 of 13" aria-current="page">1</button>
+                            <button class="pager-page" type="button" aria-label="Page 2 of 13">2</button>
+                            <button class="pager-page" type="button" aria-label="Page 3 of 13">3</button>
+                            <span class="pager-gap" aria-hidden="true">…</span>
+                            <button class="pager-page" type="button" aria-label="Page 13 of 13">13</button>
+                            <span class="pager-compact" data-ar="الصفحة 1 من 13">Page 1 of 13</span>
+                            <button class="icon-btn" type="button" aria-label="Next page"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
+                          </nav>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- Orders -->
+                    <section class="settings-section" role="tabpanel" data-panel="orders" hidden>
+                      <div class="settings-head">
+                        <div>
+                          <h3 class="settings-title" data-ar="الطلبات">Orders</h3>
+                          <p class="settings-lead" data-ar="1,204 طلبًا">1,204 orders</p>
+                        </div>
+                        <!-- 7 Status filter: the shared menu with the selection list -->
+                        <button class="btn" type="button" aria-expanded="false" data-part="7 Status"><svg class="icon" aria-hidden="true"><use href="#i-filter-list" /></svg><span data-ar="الحالة: الكل">Status: All</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-drop-down" /></svg></button>
+                      </div>
+
+                      <div class="flex flex-col gap-2">
+                        <!-- 8 Orders -->
+                        <div class="sales-list admin-orders" data-part="8 Orders">
+                            <div class="sales-row sales-row-head" aria-hidden="true"><span data-ar="الرقم">No.</span><span data-ar="بريد المشتري">Buyer email</span><span data-ar="التاريخ">Date</span><span data-ar="المجموع">Total</span><span data-ar="الحالة">Status</span><span></span></div>
+                            <div class="sales-row">
+                              <span class="font-bold tabular-nums">#1042</span>
+                              <span class="order-email">sara.benali@example.com</span>
+                              <span class="sales-cell-muted sales-wide-only" data-ar="30 أكتوبر 2026">30 Oct 2026</span>
+                              <span class="sales-total">$170.00</span>
+                              <span class="status active sales-status"><svg class="icon" aria-hidden="true"><use href="#i-inventory-2" /></svg><span data-ar="قيد التجهيز">Preparing</span></span>
+                              <div class="row-actions sales-action"><a class="icon-btn" href="#" aria-label="View order #1042" title="View"><svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg></a><button class="icon-btn refund-btn" type="button" aria-label="Refund order #1042" title="Refund"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-undo" /></svg></button></div>
+                            </div>
+                            <div class="sales-row">
+                              <span class="font-bold tabular-nums">#1041</span>
+                              <span class="order-email">youssef.alami@example.com</span>
+                              <span class="sales-cell-muted sales-wide-only" data-ar="29 أكتوبر 2026">29 Oct 2026</span>
+                              <span class="sales-total">$320.00</span>
+                              <span class="status waiting sales-status"><svg class="icon" aria-hidden="true"><use href="#i-schedule" /></svg><span data-ar="بانتظار الدفع">Waiting for payment</span></span>
+                              <div class="row-actions sales-action"><a class="icon-btn" href="#" aria-label="View order #1041" title="View"><svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg></a><button class="icon-btn refund-btn" type="button" aria-label="Refund order #1041" title="Refund" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-undo" /></svg></button></div>
+                            </div>
+                            <div class="sales-row">
+                              <span class="font-bold tabular-nums">#1040</span>
+                              <span class="order-email">nadia.chraibi@example.com</span>
+                              <span class="sales-cell-muted sales-wide-only" data-ar="29 أكتوبر 2026">29 Oct 2026</span>
+                              <span class="sales-total">$26.00</span>
+                              <span class="status done sales-status"><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span data-ar="تم التسليم">Delivered</span></span>
+                              <div class="row-actions sales-action"><a class="icon-btn" href="#" aria-label="View order #1040" title="View"><svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg></a><button class="icon-btn refund-btn" type="button" aria-label="Refund order #1040" title="Refund"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-undo" /></svg></button></div>
+                            </div>
+                            <div class="sales-row">
+                              <span class="font-bold tabular-nums">#1038</span>
+                              <span class="order-email">karim.idrissi@example.com</span>
+                              <span class="sales-cell-muted sales-wide-only" data-ar="27 أكتوبر 2026">27 Oct 2026</span>
+                              <span class="sales-total">$325.00</span>
+                              <span class="status failed sales-status"><svg class="icon" aria-hidden="true"><use href="#i-error" /></svg><span data-ar="فشل الدفع">Payment failed</span></span>
+                              <div class="row-actions sales-action"><a class="icon-btn" href="#" aria-label="View order #1038" title="View"><svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg></a><button class="icon-btn refund-btn" type="button" aria-label="Refund order #1038" title="Refund" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-undo" /></svg></button></div>
+                            </div>
+                            <div class="sales-row">
+                              <span class="font-bold tabular-nums">#1035</span>
+                              <span class="order-email">lina.haddad@example.com</span>
+                              <span class="sales-cell-muted sales-wide-only" data-ar="25 أكتوبر 2026">25 Oct 2026</span>
+                              <span class="sales-total">$54.00</span>
+                              <span class="status closed sales-status"><svg class="icon" aria-hidden="true"><use href="#i-credit-card" /></svg><span data-ar="تم الاسترداد">Refunded</span></span>
+                              <div class="row-actions sales-action"><a class="icon-btn" href="#" aria-label="View order #1035" title="View"><svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg></a><button class="icon-btn refund-btn" type="button" aria-label="Refund order #1035" title="Refund" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-undo" /></svg></button></div>
+                            </div>
+                            <div class="sales-row">
+                              <span class="font-bold tabular-nums">#1031</span>
+                              <span class="order-email">omar.tazi@example.com</span>
+                              <span class="sales-cell-muted sales-wide-only" data-ar="22 أكتوبر 2026">22 Oct 2026</span>
+                              <span class="sales-total">$90.00</span>
+                              <span class="status active sales-status"><svg class="icon" aria-hidden="true"><use href="#i-local-shipping" /></svg><span data-ar="تم الشحن">Shipped</span></span>
+                              <div class="row-actions sales-action"><a class="icon-btn" href="#" aria-label="View order #1031" title="View"><svg class="icon" aria-hidden="true"><use href="#i-visibility" /></svg></a><button class="icon-btn refund-btn" type="button" aria-label="Refund order #1031" title="Refund"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-undo" /></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="pager">
+                          <p class="pager-range" data-ar="1 – 10 من 1,204">1 – 10 of 1,204</p>
+                          <nav class="pager-pages" aria-label="Pages">
+                            <button class="icon-btn" type="button" aria-label="Previous page" disabled><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-left" /></svg></button>
+                            <button class="pager-page" type="button" aria-label="Page 1 of 121" aria-current="page">1</button>
+                            <button class="pager-page" type="button" aria-label="Page 2 of 121">2</button>
+                            <button class="pager-page" type="button" aria-label="Page 3 of 121">3</button>
+                            <span class="pager-gap" aria-hidden="true">…</span>
+                            <button class="pager-page" type="button" aria-label="Page 121 of 121">121</button>
+                            <span class="pager-compact" data-ar="الصفحة 1 من 121">Page 1 of 121</span>
+                            <button class="icon-btn" type="button" aria-label="Next page"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
+                          </nav>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+{{FOOTER:9}}
+            </div>
+          </div>
+          <p class="demo-caption">Sara is signed in, and she is an admin. Names and emails are made up.</p>
+        </section>
+
+        <!-- ================= 02 ================= -->
+        <section class="demo-section" id="parts">
+          <h2 class="demo-title">02 · Parts</h2>
+          <p class="demo-lead">"Show parts" puts the numbers on the page. 7 and 8 are on the Orders tab.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>#</th><th>Part</th><th>Its job</th><th>Data</th></tr></thead>
+              <tbody>
+                <tr><td><span class="part-number">1</span></td><td><b>Header</b></td><td>The shared header. The user menu has "Admin" for admins only (section 07)</td><td><code>roles</code> of the current user</td></tr>
+                <tr><td><span class="part-number">2</span></td><td><b>Title</b></td><td>"Admin"</td><td></td></tr>
+                <tr><td><span class="part-number">3</span></td><td><b>Tabs</b></td><td>Users, Orders. Each tab has its own address: <code>/admin/users</code>, <code>/admin/orders</code></td><td>the user count on desktop</td></tr>
+                <tr><td><span class="part-number">4</span></td><td><b>Search</b></td><td>Find a user by name or email</td><td><code>GET /api/admin/users?search=</code></td></tr>
+                <tr><td><span class="part-number">5</span></td><td><b>Users</b></td><td>Avatar and name, email, role, joined; change the role, delete. Newest first, 10 a page</td><td><code>GET /api/admin/users?pageIndex&amp;pageSize=10</code></td></tr>
+                <tr><td><span class="part-number">6</span></td><td><b>Pages</b></td><td>The shop's paginator</td><td><code>Pagination.count</code></td></tr>
+                <tr><td><span class="part-number">7</span></td><td><b>Status</b></td><td>Show one status, or all (skinet's "Filter by status")</td><td><code>GET /api/admin/orders?status=</code></td></tr>
+                <tr><td><span class="part-number">8</span></td><td><b>Orders</b></td><td>skinet's table: number, buyer email, date, total, status, View and Refund. Newest first, 10 a page</td><td>skinet's <code>GET /api/admin/orders</code>, <code>POST /api/admin/orders/refund/{id}</code></td></tr>
+                <tr><td><span class="part-number">9</span></td><td><b>Footer</b></td><td>The shared footer</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">Names, emails, numbers and amounts come from the API: never translated. Role and status words are the app's own words, in en, fr and ar.</p>
+        </section>
+
+        <!-- ================= 03 ================= -->
+        <section class="demo-section" id="layout">
+          <h2 class="demo-title">03 · Layout</h2>
+          <p class="demo-lead">The settings page's layout: the tabs in a column on the start side from lg, above the panel on phones. The panel is a title, the tools, the list, the pages.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Size</th><th>From</th></tr></thead>
+              <tbody>
+                <tr><td>Tabs</td><td>the settings tabs: 4 equal columns on phones (2 used), a 224px column from lg</td><td>Foundations 22, <code>.settings-nav</code></td></tr>
+                <tr><td>Search</td><td>input and button, 44px, 448px at most from md</td><td>Shop page, <code>.shop-search</code></td></tr>
+                <tr><td>Row list</td><td>rows <code>py-3 px-4</code>, a line between rows, one border around</td><td>Orders page, section 05, <code>.sales-list</code></td></tr>
+                <tr><td>Avatar</td><td>40px, initials when there is no photo</td><td>Foundations 21, <code>.avatar</code></td></tr>
+                <tr><td>Role menu, Status filter</td><td>outlined button 44px with the arrow, then the selection list</td><td>Foundations 23 (like the shop's Sort)</td></tr>
+                <tr><td>Delete, View, Refund</td><td>round icon buttons, 40px</td><td>shared icon button</td></tr>
+                <tr><td>Status</td><td>the order status chip</td><td>Orders page, section 00</td></tr>
+                <tr><td>Pages</td><td>10 a page</td><td>Shop page, <code>.pager</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="notes">
+            <li>The list is <code>.sales-list</code> with its own columns in <code>--row-columns</code>. The Sales page sets its 7 columns the same way.</li>
+            <li>Long emails are cut with "…" (<code>truncate</code>); the full email is in the row's user page later, or the <code>title</code>.</li>
+          </ul>
+        </section>
+
+        <!-- ================= 04 ================= -->
+        <section class="demo-section" id="users">
+          <h2 class="demo-title">04 · Users</h2>
+          <p class="demo-lead">Who has an account, and what they may do. The admin finds a user, changes their role, or deletes them.</p>
+          <ul class="notes">
+            <li><b>Search</b> reads the name and the email, on Search or Enter (like the shop). The count says "3 users" for the result; the list goes back to page 1.</li>
+            <li><b>Role</b> is the shared menu (button + selection list, choose one, Foundations 23): Admin, User. Picking the other value opens the confirmation dialog (section 06). Nothing changes before the admin confirms.</li>
+            <li><b>Delete</b> is the round <code>delete</code> icon button at the end of the row, with an <code>aria-label</code> that says the name. It opens the confirmation dialog, danger type.</li>
+            <li><b>The admin's own row</b> has a "You" tag, the role as words (no menu) and no Delete. The backend refuses it too (400): an admin can't delete or demote themselves, so there is always one admin.</li>
+            <li><b>Joined</b> is the account's date (<code>AppUser.CreatedAt</code>, new).</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>admin-users.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="admin-users.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 05 ================= -->
+        <section class="demo-section" id="orders">
+          <h2 class="demo-title">05 · Orders</h2>
+          <p class="demo-lead">skinet's admin table: every order of the shop, with two actions. The statuses are the Orders page's (section 00), never new ones.</p>
+          <ul class="notes">
+            <li><b>Status filter:</b> All, Waiting for payment, Payment failed, Preparing, Shipped, Delivered, Refunded. The button says the value ("Status: Refunded").</li>
+            <li><b>View</b> (<code>visibility</code>) opens the order page (Orders page, section 04, as the buyer sees it) on <code>/admin/orders/:id</code>.</li>
+            <li><b>Refund</b> (<code>undo</code>, the error color) opens the confirmation dialog. It is disabled when the order is Refunded, and when nothing was paid (Waiting for payment, Payment failed): skinet's backend refuses those too.</li>
+            <li>Icon buttons, as in skinet: two 40px buttons keep the columns readable at 1024px. Each has an <code>aria-label</code> with the number and a <code>title</code> for the mouse.</li>
+          </ul>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>admin-orders.css</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="admin-orders.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 06 ================= -->
+        <section class="demo-section" id="actions">
+          <h2 class="demo-title">06 · Actions and empty lists</h2>
+          <p class="demo-lead">The three dialogs are the shared confirmation dialog. Its design is <a class="underline" href="index.html#confirmation-dialog">Foundations 24</a>; this page only gives its words.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Change a role</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Type:</b> normal. <b>Icon:</b> <span>security</span></li>
+                <li><b>Title:</b> <span data-ar="جعل عائشة بن علي مشرفة؟">Make Aicha Benali an admin?</span></li>
+                <li><b>Message:</b> <span data-ar="سترى كل المستخدمين والطلبات، ويمكنها تغيير الأدوار.">She will see every user and order, and can change roles.</span></li>
+                <li><b>Buttons:</b> <span data-ar="إلغاء، جعلها مشرفة">Cancel, Make admin</span></li>
+              </ul>
+              <figcaption class="demo-caption">Back to User: "Make Youssef Amrani a user?" · "He will lose the Admin page." · Cancel, Make user.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Delete a user</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Type:</b> danger. <b>Icon:</b> <span>delete</span></li>
+                <li><b>Title:</b> <span data-ar="حذف عمر التازي؟">Delete Omar Tazi?</span></li>
+                <li><b>Message:</b> <span data-ar="يُحذف حسابه ومنتجاته. تبقى طلباته للحسابات. لا يمكن التراجع.">His account and products are deleted. His orders stay, for the accounts. This can't be undone.</span></li>
+                <li><b>Buttons:</b> <span data-ar="إلغاء، حذف المستخدم">Cancel, Delete user</span></li>
+              </ul>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Refund an order</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li><b>Type:</b> danger. <b>Icon:</b> <span>undo</span></li>
+                <li><b>Title:</b> <span data-ar="استرداد الطلب #1042؟">Refund order #1042?</span></li>
+                <li><b>Message:</b> <span data-ar="تُرد 170.00 دولار كاملة إلى بطاقة المشتري عبر Stripe.">$170.00 goes back to the buyer's card with Stripe, the whole order.</span></li>
+                <li><b>Buttons:</b> <span data-ar="إلغاء، استرداد">Cancel, Refund</span></li>
+              </ul>
+              <figcaption class="demo-caption">After it: a toast "Order #1042 refunded" (Foundations 19), the chip becomes Refunded, the button is disabled.</figcaption>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Search, no match</span>
+              <div class="empty-state">
+                <svg class="icon" aria-hidden="true"><use href="#i-search-off" /></svg>
+                <h2 class="empty-title" data-ar="لا يوجد مستخدم يطابق «zineb»">No user matches “zineb”</h2>
+                <p class="empty-lead" data-ar="تحقق من الإملاء. البحث يقرأ الاسم والبريد الإلكتروني.">Check the spelling. The search reads the name and the email.</p>
+                <button class="btn" type="button" data-ar="مسح البحث">Clear search</button>
+              </div>
+            </figure>
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">Status filter, no orders</span>
+              <div class="empty-state">
+                <svg class="icon" aria-hidden="true"><use href="#i-receipt-long" /></svg>
+                <h2 class="empty-title" data-ar="لا طلبات مستردة">No refunded orders</h2>
+                <button class="btn" type="button" data-ar="عرض كل الطلبات">Show all orders</button>
+              </div>
+              <figcaption class="demo-caption">skinet: "No orders available for this filter". Here: the status in the title, and a way out.</figcaption>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">Not an admin</span>
+              <p class="text-sm">A user who opens <code>/admin</code> gets the 403 page (<a class="underline" href="errors.html">Error pages</a>, "No access"). A guest goes to Log in first. The backend checks the role on every admin endpoint (<code>[Authorize(Roles = "Admin")]</code>, as skinet).</p>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 07 ================= -->
+        <section class="demo-section" id="admin-link">
+          <h2 class="demo-title">07 · The Admin link</h2>
+          <p class="demo-lead">The user menu (the avatar's drop-down) gets one row, for admins only: Admin, in its own group above Log out. A user never sees it.</p>
+          <div class="demo-grid">
+            <figure class="demo-example" data-ui>
+              <span class="demo-label">User menu, an admin</span>
+              <div class="flex w-fit flex-col rounded-lg border border-outline-variant bg-surface-container p-1 shadow-lg">
+                <div class="user-menu">
+                  <div class="user-card">
+                    <span class="avatar" aria-hidden="true">SB</span>
+                    <div class="user-text"><p class="user-name">Sara Benali</p><p class="user-email">sara.benali@example.com</p></div>
+                  </div>
+                  <hr class="divider my-1" />
+                  <a class="menu-row" href="#"><svg class="icon menu-icon" aria-hidden="true"><use href="#i-person" /></svg><span data-ar="الملف الشخصي">Profile</span></a>
+                  <a class="menu-row" href="#"><svg class="icon menu-icon" aria-hidden="true"><use href="#i-settings" /></svg><span data-ar="التفضيلات">Preferences</span></a>
+                  <a class="menu-row" href="#"><svg class="icon menu-icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-ar="الأمان">Security</span></a>
+                  <a class="menu-row" href="#"><svg class="icon menu-icon" aria-hidden="true"><use href="#i-key" /></svg><span data-ar="مفاتيح API">API keys</span></a>
+                  <a class="menu-row" href="#">
+                    <svg class="icon menu-icon" aria-hidden="true">
+                      <use href="#i-package" />
+                    </svg>
+                    <span data-ar="طلباتي">My orders</span>
+                  </a>
+                  <a class="menu-row" href="#">
+                    <svg class="icon menu-icon" aria-hidden="true">
+                      <use href="#i-sell" />
+                    </svg>
+                    <span data-ar="المبيعات">Sales</span>
+                  </a>
+                  <a class="menu-row" href="#">
+                    <svg class="icon menu-icon" aria-hidden="true">
+                      <use href="#i-group" />
+                    </svg>
+                    <span data-ar="أتابعهم">Following</span>
+                  </a>
+                  <hr class="divider my-1" />
+                  <a class="menu-row" href="#"><svg class="icon menu-icon" aria-hidden="true"><use href="#i-security" /></svg><span data-ar="الإدارة">Admin</span></a>
+                  <hr class="divider my-1" />
+                  <button class="menu-row logout" type="button"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-logout" /></svg><span data-ar="تسجيل الخروج">Log out</span></button>
+                </div>
+              </div>
+              <figcaption class="demo-caption">The app's user menu (Profile to Sales), the Following row (Following page) and the Admin row with its separator. Rows h-12 text-base, icon 20 muted.</figcaption>
+            </figure>
+            <figure class="demo-example">
+              <span class="demo-label">Rules</span>
+              <ul class="flex list-disc flex-col gap-1.5 ps-5 text-sm">
+                <li>Shown when the current user's <code>roles</code> has "Admin" (the account endpoint returns the roles; skinet's <code>isAdmin</code>).</li>
+                <li>Icon <code>security</code> (a shield): the app has it already.</li>
+                <li>Its own group: it is not about your account, like Log out.</li>
+                <li>Phones: the sidenav (Home page, section 04, signed in) gets the same row, after Settings, for admins only.</li>
+                <li>Hiding the link is not the protection: the route guard and the backend check the role.</li>
+              </ul>
+            </figure>
+          </div>
+          <div class="code-grid">
+            <figure class="code-block">
+              <figcaption class="code-head"><b>user-menu.css · as in the app</b><button class="btn copy-btn" type="button" data-copy>Copy</button></figcaption>
+              <pre><code data-region="user-menu.css"></code></pre>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= 08 ================= -->
+        <section class="demo-section" id="phone">
+          <h2 class="demo-title">08 · Phone</h2>
+          <p class="demo-lead">
+            The same page, 390px wide. Use the tabs in the phone. A table can't fit a phone, so each row becomes a small card: the
+            pattern of the Sales list (Orders page, sections 05 and 08). Nothing scrolls sideways.
+          </p>
+          <div class="phone-row">
+            <div class="phone"><div id="phone-screen" class="phone-screen"></div></div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th>Part</th><th>Phone</th><th>lg 1024</th></tr></thead>
+                <tbody>
+                  <tr><td>Tabs</td><td>icon above the word, in the 4-column grid</td><td>a column on the start side</td></tr>
+                  <tr><td>Search</td><td>full width; under 18rem the button goes under the field</td><td></td></tr>
+                  <tr><td>User row</td><td>line 1: avatar, name, Delete at the end · line 2: email under the name · line 3: role menu, joined at the end</td><td>five columns</td></tr>
+                  <tr><td>Order row</td><td>line 1: number, status at the end · line 2: buyer email, total at the end · line 3: View and Refund. The date hides (the order page has it)</td><td>six columns</td></tr>
+                  <tr><td>Column names</td><td>hidden</td><td>a head row</td></tr>
+                  <tr><td>Pages</td><td>arrows and "Page 1 of 13"</td><td>numbers from sm</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 09 ================= -->
+        <section class="demo-section" id="arabic">
+          <h2 class="demo-title">09 · Arabic</h2>
+          <ol class="rules">
+            <li><b>The columns run right to left</b>: the name on the right, the actions on the left. Grid and <code>justify-self-end</code> flip with no extra CSS.</li>
+            <li><b>Emails, numbers and amounts stay left to right</b> inside their cells.</li>
+            <li><b>The Refund arrow flips</b> (<code>flip-rtl</code>), like the pager's arrows. The shield and the eye don't.</li>
+            <li><b>The email under the name</b> on phones uses <code>ps-13</code>, so it lines up with the name on both sides.</li>
+          </ol>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="demo-section" id="changes">
+          <h2 class="demo-title">10 · Changes to today's files</h2>
+          <p class="demo-lead">Nothing of this exists yet. skinet has <code>AdminController</code>, <code>admin.component</code>, <code>admin-guard</code>, <code>is-admin</code> and <code>admin.service</code> to start from.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>File</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td><code>app.routes.ts</code></td><td>new <code>admin</code> with children <code>users</code> (default) and <code>orders</code>, <code>admin/orders/:id</code>; auth guard + admin guard</td></tr>
+                <tr><td><code>features/admin/</code></td><td>new: the page (settings layout and tabs), <code>users</code>, <code>orders</code></td></tr>
+                <tr><td><code>core/guards/admin-guard</code></td><td>new: not an admin → the 403 page</td></tr>
+                <tr><td><code>layout/header/user-menu</code></td><td>the Admin row (section 07), admins only; the sidenav too</td></tr>
+                <tr><td><code>shared/models/user.ts</code></td><td><code>User</code> gets <code>roles: string[]</code></td></tr>
+                <tr><td>backend roles</td><td>Identity roles "Admin" and "User" (no Seller); every new account is User; one admin seeded</td></tr>
+                <tr><td>backend <code>AppUser</code></td><td>new <code>CreatedAt</code> ("Joined", and "Member since" on the seller profile)</td></tr>
+                <tr><td>backend <code>AdminController</code></td><td><code>[Authorize(Roles = "Admin")]</code>. Users: <code>GET /api/admin/users?search&amp;pageIndex&amp;pageSize</code>, <code>PUT /api/admin/users/{id}/role</code>, <code>DELETE /api/admin/users/{id}</code>; both refuse the admin's own id. Orders: skinet's <code>GET /api/admin/orders</code>, <code>GET /api/admin/orders/{id}</code>, <code>POST /api/admin/orders/refund/{id}</code></td></tr>
+                <tr><td><code>Orders page</code>, <code>.sales-list</code></td><td>its columns are a variable, <code>--row-columns</code>, so the admin lists reuse it</td></tr>
+                <tr><td><code>public/icons</code></td><td>add <code>receipt_long</code> and <code>undo</code>, and the status icons of the Orders page</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Key</th><th>en</th><th>fr</th><th>ar</th></tr></thead>
+              <tbody>
+                <tr><td><code>admin.title</code></td><td>Admin</td><td>Administration</td><td>الإدارة</td></tr>
+                <tr><td><code>admin.users</code></td><td>Users</td><td>Utilisateurs</td><td>المستخدمون</td></tr>
+                <tr><td><code>admin.orders</code></td><td>Orders</td><td>Commandes</td><td>الطلبات</td></tr>
+                <tr><td><code>admin.userCount</code></td><td>{{count}} users</td><td>{{count}} utilisateurs</td><td>{{count}} مستخدمًا</td></tr>
+                <tr><td><code>admin.search</code></td><td>Search by name or email</td><td>Rechercher par nom ou e-mail</td><td>ابحث بالاسم أو البريد الإلكتروني</td></tr>
+                <tr><td><code>admin.col.user</code> / <code>email</code> / <code>role</code> / <code>joined</code></td><td>User / Email / Role / Joined</td><td>Utilisateur / E-mail / Rôle / Inscrit le</td><td>المستخدم / البريد الإلكتروني / الدور / تاريخ الانضمام</td></tr>
+                <tr><td><code>admin.col.number</code> / <code>buyerEmail</code> / <code>date</code> / <code>total</code> / <code>status</code></td><td>No. / Buyer email / Date / Total / Status</td><td>N° / E-mail de l'acheteur / Date / Total / Statut</td><td>الرقم / بريد المشتري / التاريخ / المجموع / الحالة</td></tr>
+                <tr><td><code>admin.role.Admin</code></td><td>Admin</td><td>Admin</td><td>مشرف</td></tr>
+                <tr><td><code>admin.role.User</code></td><td>User</td><td>Utilisateur</td><td>مستخدم</td></tr>
+                <tr><td><code>admin.you</code></td><td>You</td><td>Vous</td><td>أنت</td></tr>
+                <tr><td><code>admin.status</code></td><td>Status: {{value}}</td><td>Statut : {{value}}</td><td>الحالة: {{value}}</td></tr>
+                <tr><td><code>admin.view</code></td><td>View order #{{id}}</td><td>Voir la commande n° {{id}}</td><td>عرض الطلب #{{id}}</td></tr>
+                <tr><td><code>admin.refund</code></td><td>Refund</td><td>Rembourser</td><td>استرداد</td></tr>
+                <tr><td><code>admin.deleteUser</code></td><td>Delete user</td><td>Supprimer l'utilisateur</td><td>حذف المستخدم</td></tr>
+                <tr><td><code>userMenu.admin</code></td><td>Admin</td><td>Administration</td><td>الإدارة</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">The status words are the Orders page's keys (<code>orders.status.*</code>), not new ones.</p>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="demo-section" id="components">
+          <h2 class="demo-title">11 · Components</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead><tr><th>Part</th><th>Owner</th></tr></thead>
+              <tbody>
+                <tr><td>Header, footer</td><td>Home page, Profile and settings</td></tr>
+                <tr><td>Tabs, settings layout</td><td>Foundations 22, Profile and settings</td></tr>
+                <tr><td>Avatar 40</td><td>Foundations 21</td></tr>
+                <tr><td>Search, paginator, empty state</td><td>Shop page</td></tr>
+                <tr><td>Row list, status chip</td><td>Orders page</td></tr>
+                <tr><td>Role menu, status filter</td><td>Foundations 23</td></tr>
+                <tr><td>Confirmation dialog</td><td>Foundations 24</td></tr>
+                <tr><td>User menu with the Admin row</td><td>this page, section 07 (the app's CSS)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+{{SCRIPT}}
