@@ -1,8 +1,8 @@
-/* Source of playground.css. Don't edit playground.css: run `node build.mjs` (see README.md). */
+/* Source of index.css. Don't edit index.css: run `node build.mjs` (see README.md). */
 
 @import "tailwindcss" source(none);
 @import "./theme.css";
-@source "./playground.html";
+@source "./index.html";
 
 /* ---- Layout of the demo page itself ---- */
 @layer components {

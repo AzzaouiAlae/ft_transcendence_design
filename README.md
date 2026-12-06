@@ -2,25 +2,25 @@
 
 | File | What it is |
 |---|---|
-| `playground.html` | the Foundations page (sections 01–17). Open it in a browser |
+| `index.html` | the Foundations page (sections 01–17). Open it in a browser |
 | `home.html` | the home page design: the page, its parts, and the CSS for each Angular file |
 | `theme.css` | the theme, copied from `client/src/styles.css`. Both pages import it |
-| `playground.src.css`, `home.src.css` | the styles of each page, written like the project (`@apply`) |
-| `playground.css`, `home.css` | **generated**. Don't edit them |
+| `index.src.css`, `home.src.css` | the styles of each page, written like the project (`@apply`) |
+| `index.css`, `home.css` | **generated**. Don't edit them |
 | `build.mjs` | turns each `*.src.css` into its `.css`, and copies the CSS regions of `home.src.css` into the code blocks of `home.html` |
 
 The same pages are online as an artifact (there, `index.html` is
-`playground.html`): https://claude.ai/artifact/Kac9fN2iv7X8mdiQqB7qhw
+`index.html`): https://claude.ai/artifact/Kac9fN2iv7X8mdiQqB7qhw
 
 ## Open it
 
 ```bash
-xdg-open AI-md-files/how-to-design-with-style/examples/playground.html
+xdg-open AI-md-files/how-to-design-with-style/examples/index.html
 xdg-open AI-md-files/how-to-design-with-style/examples/home.html
 ```
 
 - Add `?dark` to the address to open a page in dark mode
-  (`playground.html?dark`). `home.html` also takes `?ar` (Arabic) and
+  (`index.html?dark`). `home.html` also takes `?ar` (Arabic) and
   `?parts` (the numbered parts).
 - The "orange / blue / purple" buttons change `--color-primary` while the
   page runs. That's section 01: one token, every orange thing changes.

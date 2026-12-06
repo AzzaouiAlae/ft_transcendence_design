@@ -2157,10 +2157,6 @@
       const partsButton = document.getElementById("parts-button");
       const mock = document.getElementById("mock");
 
-      // On disk the Foundations page is playground.html; in the artifact it is index.html.
-      if (location.protocol === "file:") {
-        document.querySelectorAll("[data-foundations]").forEach((link) => link.setAttribute("href", "playground.html"));
-      }
 
       // Phone: a copy of the page, in a 390px frame.
       const phoneScreen = document.getElementById("phone-screen");

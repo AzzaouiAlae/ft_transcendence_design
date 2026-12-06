@@ -1,4 +1,4 @@
-// Builds playground.css, home.css, profile.css, auth.css and errors.css from their *.src.css files with the project's
+// Builds index.css, home.css, profile.css, auth.css and errors.css from their *.src.css files with the project's
 // own Tailwind (client/node_modules). Run from anywhere:
 //   node AI-md-files/how-to-design-with-style/examples/build.mjs           (all of them)
 //   node AI-md-files/how-to-design-with-style/examples/build.mjs profile   (one)
@@ -17,7 +17,7 @@ const tailwind = require("@tailwindcss/postcss");
 // This folder has no node_modules, so point the import at the client's Tailwind.
 const tailwindIndex = path.join(client, "node_modules/tailwindcss/index.css");
 
-const pages = process.argv.length > 2 ? process.argv.slice(2) : ["docs", "playground", "home", "shop", "profile", "auth", "errors", "product", "product-form", "orders", "checkout", "messages", "seller-profile", "admin", "about", "notifications", "following"];
+const pages = process.argv.length > 2 ? process.argv.slice(2) : ["docs", "index", "home", "shop", "profile", "auth", "errors", "product", "product-form", "orders", "checkout", "messages", "seller-profile", "admin", "about", "notifications", "following"];
 
 for (const page of pages) {
   const from = path.join(here, `${page}.src.css`);
@@ -48,7 +48,7 @@ async function writeSprite(html) {
 // Each page's HTML shows parts of its *.src.css in code blocks: copy each
 // "/* #region name */ … /* #endregion */" into <code data-region="name">.
 // The Foundations also show the account page's components, so they read profile.src.css too.
-const regionSources = { playground: ["playground", "profile"], notifications: ["notifications", "profile"], following: ["following", "profile"] };
+const regionSources = { playground: ["index", "profile"], notifications: ["notifications", "profile"], following: ["following", "profile"] };
 
 for (const page of pages) {
   const htmlPath = path.join(here, `${page}.html`);
